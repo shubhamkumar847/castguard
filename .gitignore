@@ -1,0 +1,41 @@
+# Ignore raw, interim, and restricted third-party source datasets (e.g., IMD, GEFSv12 raw GRIB2/NetCDF)
+data/raw/
+data/interim/
+# Protect IMD-derived datasets (matched_cases.csv and derived event summaries pending C5 owner clearance)
+data/processed/
+*.grib2
+*.nc
+*.grd
+*.idx
+
+# Environment variables, keys, and secrets (allow .env.example template only)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Pre-remediation workspace backups
+backups/
+
+# Future Phase 3 verification stores and binary ML artifacts (pending C5)
+*.parquet
+*.zarr/
+data/restricted/
+artifacts/models/
+*.lgb
+*.pkl
+*.joblib
+
+# Python, test, and OS artifacts
+__pycache__/
+*.py[cod]
+.venv/
+*.pytest_cache/
+*.log
+*.pid
+START_BACKEND/logs/*.log
+START_BACKEND/logs/*.pid
+reports/api_tests/*.xml
+reports/api_tests/live_probe.txt

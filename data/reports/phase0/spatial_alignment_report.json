@@ -1,0 +1,119 @@
+{
+  "generated_utc": "2026-12-02T10:58:07.755912+00:00",
+  "imd_grid": {
+    "shape_lat_lon": [
+      129,
+      135
+    ],
+    "lat_range_asc": [
+      6.5,
+      38.5
+    ],
+    "lon_range_asc": [
+      66.5,
+      100.0
+    ],
+    "step_deg": [
+      0.25,
+      0.25
+    ],
+    "conventions": "CF-1.0",
+    "valid_mainland_cells": 4964,
+    "masked_cells": 12451,
+    "valid_fraction": 0.2850416307780649,
+    "constant_mask_across_2019": true,
+    "perimeter_valid_counts": {
+      "lat_6.5N": 0,
+      "lat_38.5N": 0,
+      "lon_66.5E": 0,
+      "lon_100.0E": 0
+    }
+  },
+  "gefsv12_0p25_grid": {
+    "shape_lat_lon": [
+      721,
+      1440
+    ],
+    "grid_type": "regular_ll",
+    "shape_of_earth_code": 6,
+    "i_scans_positively": 1,
+    "j_scans_positively": 0,
+    "lat_range_desc": [
+      90.0,
+      -90.0
+    ],
+    "lon_range_asc": [
+      0.0,
+      359.75
+    ],
+    "step_deg": [
+      0.25,
+      0.25
+    ]
+  },
+  "gefsv12_0p50_grid": {
+    "shape_lat_lon": [
+      361,
+      720
+    ],
+    "step_deg": [
+      0.5,
+      0.5
+    ],
+    "direct_overlap_with_imd_nodes": [
+      65,
+      68
+    ]
+  },
+  "exact_lattice_registration_0p25": {
+    "gefs_lat_indices_range": [
+      206,
+      334
+    ],
+    "gefs_lon_indices_range": [
+      266,
+      400
+    ],
+    "max_lat_coord_diff_deg": 0.0,
+    "max_lon_coord_diff_deg": 0.0,
+    "aligned_shape": [
+      129,
+      135
+    ]
+  },
+  "regional_mask_diagnostics": {
+    "north_bengal_sikkim_bhutan_box_26_28N_88_90E": {
+      "total_0p25_cells": 81,
+      "imd_valid_cells": 55,
+      "imd_masked_cells": 26,
+      "valid_fraction": 0.6790123456790124
+    },
+    "central_india_core_box_20_24N_76_82E": {
+      "total_0p25_cells": 425,
+      "imd_valid_cells": 425,
+      "imd_masked_cells": 0,
+      "valid_fraction": 1.0
+    },
+    "brahmaputra_region_box_24_30N_88_97E": {
+      "total_0p25_cells": 925,
+      "imd_valid_cells": 463,
+      "imd_masked_cells": 462,
+      "valid_fraction": 0.5005405405405405
+    }
+  },
+  "empirical_lead1_comparison_2019070900_c00_vs_20190710": {
+    "forecast_nan_in_valid_imd": 0,
+    "obs_nan_in_valid_imd": 0,
+    "all_india_cosine_mean_fcst_mm": 15.318226323139063,
+    "all_india_cosine_mean_obs_mm": 13.667882572515685,
+    "cellwise_mae_mm": 12.2725118275057,
+    "cellwise_bias_fcst_minus_obs_mm": 1.7021146608146451,
+    "cellwise_max_abs_err_mm": 213.15089599609377
+  },
+  "external_dependencies": {
+    "basin_boundary_file_present": false,
+    "required_for_basin_or_subbasin_aggregation": [
+      "Authoritative basin/sub-basin polygon vector file (GeoJSON/Shapefile, e.g., CWC / India-WRIS or HydroBASINS) approved by project owner."
+    ]
+  }
+}

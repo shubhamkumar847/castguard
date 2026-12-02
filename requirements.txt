@@ -1,0 +1,56 @@
+# CASTGUARD — Verified Python Dependencies (Phase 0 + Phase 1 Foundation)
+# Verified Python runtime: 3.11.9 (Windows win_amd64)
+# Note: eccodes==2.50.1 provides native win_amd64 binary wheels on Windows;
+#       eccodeslib does NOT provide Windows wheels and must NOT be added directly.
+
+# --- Phase 0 Scientific / Verification Dependencies (Preserved) ---
+attrs==26.1.0
+certifi==2026.11.20
+cffi==2.1.1
+cfgrib==0.9.15.1
+cftime==1.6.6.1
+click==8.5.1
+colorama==0.4.6
+eccodes==2.50.1
+findlibs==0.1.5
+iniconfig==2.3.1
+netCDF4==1.7.5.1.post1
+numpy==2.4.6
+packaging==26.4
+pandas==3.1.2
+pluggy==1.7.0
+pycparser==3.12
+Pygments==2.21.0
+pytest==9.2.0
+python-dateutil==4.0.0
+scipy==1.17.1
+tzdata==2026.6
+xarray==2026.9.0
+
+# --- Phase 3 ML Training & Calibration Dependencies ---
+cloudpickle==3.1.3
+joblib==1.6.0
+lightgbm==4.7.0
+narwhals==2.30.0
+pyyaml==6.0.4
+scikit-learn==1.9.1
+threadpoolctl==3.8.0
+
+# --- Phase 1 Backend Foundation Dependencies ---
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+fastapi==0.165.0
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.29.0
+idna==3.20
+opentelemetry-api==1.45.3
+pydantic==2.14.4
+pydantic_core==2.50.5
+pydantic-settings==2.16.3
+python-dotenv==1.2.4
+starlette==1.10.0
+typing_extensions==4.16.0
+typing-inspection==0.4.5
+uvicorn==0.55.0

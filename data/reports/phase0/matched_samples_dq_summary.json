@@ -1,0 +1,219 @@
+{
+  "schema_version": "phase0_matched_v1",
+  "deterministic_inputs": {
+    "issue_dates_utc": [
+      "2019070800",
+      "2019070900",
+      "2019071000"
+    ],
+    "lead_days_core": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "core_members": [
+      "c00",
+      "p01",
+      "p02",
+      "p03",
+      "p04"
+    ],
+    "imd_file": "ind2019_rfp25.nc"
+  },
+  "counts": {
+    "matched_events_count": 12,
+    "valid_cells_per_event": 4964,
+    "matched_grid_cell_rows": 59568,
+    "unique_case_ids": 59568,
+    "duplicate_case_ids": 0,
+    "excluded_log_entries": 60,
+    "masked_imd_cell_events_excluded": 149412
+  },
+  "data_quality": {
+    "nan_in_forecast_members": 0,
+    "nan_in_imd_observations": 0,
+    "negative_obs_count": 0,
+    "negative_fcst_count": 0,
+    "min_preclamp_6h_minus_3h_diff_mm": -0.10000000000000009,
+    "global_quantization_clamped_cell_events": 3210427,
+    "india_valid_min_preclamp_6h_minus_3h_diff_mm": -0.08999999999999997,
+    "india_valid_quantization_clamped_cell_events": 9561,
+    "obs_min_mm": 0.0,
+    "obs_max_mm": 374.2556,
+    "fcst_ens_mean_min_mm": 0.0,
+    "fcst_ens_mean_max_mm": 240.286,
+    "mean_ens_std_mm": 6.777483291364492
+  },
+  "idx_ensemble_coverage_audit": {
+    "days1_to_10_idx_files_checked": 21,
+    "all_checked_idx_cover_leads_1_to_9": true,
+    "note": "Upstream Days:1-10 .idx files confirm full 0-240h (Lead 1-9) availability across all 5 core members (and 11 Wed members); local Phase 0 GRIB2s for p01..p04 were byte-range subsetted to 0-102h (Leads 1-4) in 0.2.",
+    "files": [
+      {
+        "file": "Days_1-10__apcp_sfc_2019070800_c00.grib2.idx",
+        "init_utc": "2019070800",
+        "member": "c00",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      },
+      {
+        "file": "Days_1-10__apcp_sfc_2019070800_p01.grib2.idx",
+        "init_utc": "2019070800",
+        "member": "p01",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      },
+      {
+        "file": "Days_1-10__apcp_sfc_2019070800_p02.grib2.idx",
+        "init_utc": "2019070800",
+        "member": "p02",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      },
+      {
+        "file": "Days_1-10__apcp_sfc_2019070800_p03.grib2.idx",
+        "init_utc": "2019070800",
+        "member": "p03",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      },
+      {
+        "file": "Days_1-10__apcp_sfc_2019070800_p04.grib2.idx",
+        "init_utc": "2019070800",
+        "member": "p04",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      },
+      {
+        "file": "Days_1-10__apcp_sfc_2019070900_c00.grib2.idx",
+        "init_utc": "2019070900",
+        "member": "c00",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      },
+      {
+        "file": "Days_1-10__apcp_sfc_2019070900_p01.grib2.idx",
+        "init_utc": "2019070900",
+        "member": "p01",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      },
+      {
+        "file": "Days_1-10__apcp_sfc_2019070900_p02.grib2.idx",
+        "init_utc": "2019070900",
+        "member": "p02",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      },
+      {
+        "file": "Days_1-10__apcp_sfc_2019070900_p03.grib2.idx",
+        "init_utc": "2019070900",
+        "member": "p03",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      },
+      {
+        "file": "Days_1-10__apcp_sfc_2019070900_p04.grib2.idx",
+        "init_utc": "2019070900",
+        "member": "p04",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      },
+      {
+        "file": "Days_1-10__apcp_sfc_2019071000_c00.grib2.idx",
+        "init_utc": "2019071000",
+        "member": "c00",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      },
+      {
+        "file": "Days_1-10__apcp_sfc_2019071000_p01.grib2.idx",
+        "init_utc": "2019071000",
+        "member": "p01",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      },
+      {
+        "file": "Days_1-10__apcp_sfc_2019071000_p02.grib2.idx",
+        "init_utc": "2019071000",
+        "member": "p02",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      },
+      {
+        "file": "Days_1-10__apcp_sfc_2019071000_p03.grib2.idx",
+        "init_utc": "2019071000",
+        "member": "p03",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      },
+      {
+        "file": "Days_1-10__apcp_sfc_2019071000_p04.grib2.idx",
+        "init_utc": "2019071000",
+        "member": "p04",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      },
+      {
+        "file": "Days_1-10__apcp_sfc_2019071000_p05.grib2.idx",
+        "init_utc": "2019071000",
+        "member": "p05",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      },
+      {
+        "file": "Days_1-10__apcp_sfc_2019071000_p06.grib2.idx",
+        "init_utc": "2019071000",
+        "member": "p06",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      },
+      {
+        "file": "Days_1-10__apcp_sfc_2019071000_p07.grib2.idx",
+        "init_utc": "2019071000",
+        "member": "p07",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      },
+      {
+        "file": "Days_1-10__apcp_sfc_2019071000_p08.grib2.idx",
+        "init_utc": "2019071000",
+        "member": "p08",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      },
+      {
+        "file": "Days_1-10__apcp_sfc_2019071000_p09.grib2.idx",
+        "init_utc": "2019071000",
+        "member": "p09",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      },
+      {
+        "file": "Days_1-10__apcp_sfc_2019071000_p10.grib2.idx",
+        "init_utc": "2019071000",
+        "member": "p10",
+        "message_count": 80,
+        "covers_0_240h_leads_1_to_9": true
+      }
+    ]
+  },
+  "artifacts": {
+    "matched_cases_csv": {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\processed\\phase0\\matched_cases.csv",
+      "bytes": 32637049,
+      "sha256": "fa86f7920a3015328d99710d18ec5cf774f8a52d126045bc74a53754906deaa1"
+    },
+    "matched_events_summary_csv": {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\processed\\phase0\\matched_events_summary.csv",
+      "bytes": 2242,
+      "sha256": "62f9775961adba3aec4aa5c5da9f68d49f1140c0b5b40ed67ffbd25eb26676a8"
+    },
+    "excluded_cases_csv": {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\reports\\phase0\\excluded_cases.csv",
+      "bytes": 11044,
+      "sha256": "ea6da9a960e529e2c69bf7ad7fbca005691d117cd34e75c9682fcaa40b4a7c7b"
+    }
+  }
+}

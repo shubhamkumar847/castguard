@@ -1,0 +1,55 @@
+{
+  "handoff_version": "phase7_handoff_v1",
+  "phase": "Phase 7 — API Architecture, Trusted Case Replay, Model Serving & Frontend Handoff (7.1–7.12)",
+  "subphases": [
+    "7.1",
+    "7.2",
+    "7.3",
+    "7.4",
+    "7.5",
+    "7.6",
+    "7.7",
+    "7.8",
+    "7.9",
+    "7.10",
+    "7.11",
+    "7.12"
+  ],
+  "software_status": "IMPLEMENTED_WITH_LIMITATIONS",
+  "scientific_approval_status": "BLOCKED_C4_C5_OPEN",
+  "production_readiness_status": "BLOCKED_FAIL_CLOSED_ABSTAIN_ACTIVE",
+  "authentication_status": "ABSENT_DEPLOYMENT_BLOCKED_FOR_RESTRICTED_CASES",
+  "phase6_remediations_verified": [
+    "REM-01 (P6-ENG-002 path & traceback sanitization)",
+    "REM-02 (P6-INT-001 component readiness telemetry)",
+    "REM-03 (P6-INT-002 distinct 400/404/422/503/500 safe error handling)"
+  ],
+  "preserved_decisions": {
+    "C1": "APPROVED — GEFSv12_reforecast, 2000–2019, 00 UTC, 5 members",
+    "C2": "APPROVED — Lead Days 1–9, 03:00–03:00 UTC lossless",
+    "C3": "APPROVED — Indian mainland 0.25 deg, 4,964 cells",
+    "C4": "OPEN",
+    "C5": "OPEN",
+    "P5-SPLIT-POLICY": "PROPOSED",
+    "P5-LGBM-CFG": "PROPOSED",
+    "P6-THRESHOLD-POLICY": "PROPOSED",
+    "AUD-013": "UNRESOLVED",
+    "ADV-OOD": "DEFERRED"
+  },
+  "endpoints": [
+    "GET /api/v1/health",
+    "GET /api/v1/reliability/readiness",
+    "GET /api/v1/metadata/contract",
+    "POST /api/v1/reliability/score"
+  ],
+  "verification": {
+    "phase7_tests_passed": 11,
+    "phase7_tests_failed": 0,
+    "combined_backend_tests_passed": 143,
+    "combined_backend_tests_failed": 0,
+    "openapi_endpoints_count": 4,
+    "pip_check_broken": 0,
+    "dotenv_exists": false,
+    "scientific_skill_claimed": false
+  }
+}

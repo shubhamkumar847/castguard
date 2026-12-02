@@ -1,0 +1,18 @@
+{
+  "schema_version": "4.4_label_schema_v1",
+  "primary_keys": [
+    "event_id",
+    "cell_index"
+  ],
+  "fields": {
+    "event_id": "string",
+    "cell_index": "integer (0..17414)",
+    "issue_time_utc": "ISO-8601 UTC datetime (00Z only)",
+    "lead_day": "integer (1..9)",
+    "formula_id": "enum(T1, T2, T3b)",
+    "tau_mm": "float > 0.0 mm/day",
+    "y_bust": "integer enum(0, 1)",
+    "y_bust_under": "nullable integer enum(0, 1) (T3b only)",
+    "config_digest": "sha256 hex"
+  }
+}

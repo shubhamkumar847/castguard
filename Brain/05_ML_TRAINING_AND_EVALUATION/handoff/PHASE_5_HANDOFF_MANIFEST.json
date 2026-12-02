@@ -1,0 +1,41 @@
+{
+  "handoff_version": "phase5_handoff_v1",
+  "phase": "Phase 5 — ML Training, Baselines, Calibration & Model Artifact Management",
+  "subphases": ["5.1", "5.2", "5.3", "5.4", "5.5", "5.6", "5.7", "5.8", "5.9", "5.10"],
+  "software_status": "COMPLETE_SYNTHETIC_VERIFIED",
+  "scientific_approval_status": "PROPOSED_PENDING_PROJECT_OWNER",
+  "data_readiness_status": "BLOCKED",
+  "production_readiness_status": "BLOCKED",
+  "approved_baseline_preserved": {
+    "C1": "OPTION A — GEFSv12 Reforecast, 2000–2019, 00 UTC, c00 + p01–p04",
+    "C2": "OPTION A — Lead Days 1–9, 03:00–03:00 UTC lossless",
+    "C3": "OPTION A — Indian mainland 0.25 deg, 4,964 grid cells",
+    "C4": "OPEN (no approved target or tau threshold)",
+    "C5": "OPEN (no multi-year bulk IMD observation dataset)",
+    "AUD-013": "UNRESOLVED"
+  },
+  "pending_phase5_proposals": [
+    "P5-SPLIT-POLICY (60/20/20 + >=9d purge gap in backend/model_training/splitting.py)",
+    "P5-LGBM-CFG (backend/model_training/configs/lightgbm_config.yaml)"
+  ],
+  "upstream_contracts": {
+    "feature_schema_version": "4.7_feature_schema_v1",
+    "model_input_feature_count": 19,
+    "quality_metadata_feature_count": 9,
+    "target_contract_version": "4.1_target_spec_v1",
+    "label_contract_version": "4.4_label_schema_v1"
+  },
+  "verification": {
+    "phase5_tests_passed": 23,
+    "phase5_tests_failed": 0,
+    "combined_backend_tests_passed": 111,
+    "combined_backend_tests_failed": 0,
+    "synthetic_validation_bundle": {
+      "bundle_id": "synth_validation_v0_1_0",
+      "bundle_sha256": "7e4d5c926e62292c6e2c4a4b8e527b70791b91b0b8450a297b8d1134266c9165",
+      "registry_tag": "v0.1.0-synth",
+      "is_synthetic_non_production": true,
+      "scientific_skill_claimed": false
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "handoff_version": "phase6_handoff_v1",
+  "phase": "Phase 6 — Runtime Reliability Decision Engine (6.1–6.12)",
+  "subphases": [
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.4",
+    "6.5",
+    "6.6",
+    "6.7",
+    "6.8",
+    "6.9",
+    "6.10",
+    "6.11",
+    "6.12"
+  ],
+  "software_status": "IMPLEMENTED_WITH_LIMITATIONS",
+  "scientific_approval_status": "BLOCKED_C4_OPEN",
+  "production_readiness_status": "BLOCKED_FAIL_CLOSED_ABSTAIN_ACTIVE",
+  "advanced_ood_stretch_status": "DEFERRED",
+  "preserved_decisions": {
+    "C1": "APPROVED — GEFSv12_reforecast, 2000–2019, 00 UTC, 5 members (c00, p01–p04)",
+    "C2": "APPROVED — Lead Days 1–9, 03:00–03:00 UTC lossless",
+    "C3": "APPROVED — Indian mainland 0.25 deg, 4,964 valid cells (129x135 bounding lattice)",
+    "C4": "OPEN",
+    "C5": "OPEN",
+    "P5-SPLIT-POLICY": "PROPOSED",
+    "P5-LGBM-CFG": "PROPOSED",
+    "P6-THRESHOLD-POLICY": "PROPOSED",
+    "AUD-013": "UNRESOLVED"
+  },
+  "api_endpoints": [
+    "POST /api/v1/reliability/score",
+    "GET /api/v1/reliability/readiness",
+    "GET /api/v1/metadata/contract"
+  ],
+  "verification": {
+    "phase6_tests_passed": 21,
+    "phase6_tests_failed": 0,
+    "combined_backend_tests_passed": 132,
+    "combined_backend_tests_failed": 0,
+    "synthetic_artifact_used_for_tests": "data/reports/phase5_synthetic_validation/bundle_v0_1_0_synth",
+    "scientific_skill_claimed": false,
+    "pip_check_broken": 0,
+    "dotenv_exists": false
+  }
+}

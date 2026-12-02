@@ -1,0 +1,21 @@
+# CASTGUARD Phase 6.5 — Default Decision Threshold Policy Artifact
+# STATUS: PROPOSED (C4 remains OPEN; production TRUST/CAUTION remains blocked)
+
+policy_id: "castguard_default_threshold_policy"
+policy_version: "6.5_threshold_policy_v1"
+approval_status: "PROPOSED"
+c4_approved_by_owner: false
+approval_reference: "PENDING_PROJECT_OWNER_C4"
+effective_date_utc: null
+is_synthetic_non_production: true
+theta_caution: 0.50
+selection_method: "UNSET_PENDING_C4_VALIDATION_ONLY"
+selection_rationale: "Placeholder default policy requiring formal Project Owner C4 sign-off on validation data only."
+validation_dataset_split: "validation"
+validation_split_manifest_sha256: null
+validation_partition_sha256: null
+validation_sample_count: 0
+validation_positive_prevalence: null
+target_version: "4.1_target_spec_v1"
+calibration_version: "5.6_probability_calibration_v1"
+uncertainty_notes: "No threshold selected scientifically while C4 and C5 remain OPEN."

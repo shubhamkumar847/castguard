@@ -1,0 +1,31 @@
+{
+  "review_version": "5.8_calibration_review_v1",
+  "is_synthetic_non_production": true,
+  "n_bins": 10,
+  "sparse_bin_threshold": 5,
+  "valid_sample_count": 17,
+  "missing_excluded_count": 1,
+  "uncalibrated": {
+    "ece": 0.016878048993704108,
+    "mce": 0.026285855532335645,
+    "brier_score": 0.00032206576864815664
+  },
+  "calibrated": {
+    "ece": 0.007450514171383619,
+    "mce": 0.01167607098487411,
+    "brier_score": 6.304418804663358e-05
+  },
+  "calibrated_sparse_bins": [],
+  "calibrated_empty_bins": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "bins_csv_sha256": "5685fcee480b60a93bfec22e39f3c9dee6da43df25bd9b0f9f25170f37ac485b",
+  "diagram_png_sha256": "792e6a0b94a493885b847b08dd0aa148fb3d5a27bb2fb58701316df256b8a906"
+}

@@ -1,0 +1,27 @@
+# CASTGUARD Phase 5.4 — LightGBM Training Configuration
+# STATUS: PROPOSED (Pending Project Owner approval under P5-LGBM-CFG / C4 / C5)
+
+config_version: "5.4_lightgbm_config_v1"
+status: "PROPOSED"
+approval_id: "P5-LGBM-CFG"
+owner_approval_required: true
+feature_schema_version: "4.7_feature_schema_v1"
+
+hyperparameters:
+  objective: "binary"
+  metric: "binary_logloss"
+  boosting_type: "gbdt"
+  n_estimators: 80
+  learning_rate: 0.05
+  num_leaves: 15
+  max_depth: 5
+  min_child_samples: 10
+  subsample: 0.8
+  colsample_bytree: 0.8
+  reg_lambda: 1.0
+  random_seed: 42
+  early_stopping_rounds: 15
+
+production_gates:
+  min_train_valid_samples: 500
+  min_val_valid_samples: 150
