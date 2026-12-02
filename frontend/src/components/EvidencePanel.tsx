@@ -1,8 +1,5 @@
 import type { ReliabilityResponse } from '../types/reliability';
-import {
-  extractPrimaryFeatures,
-  REASON_CODE_DESCRIPTIONS,
-} from '../utils/formatters';
+import { extractPrimaryFeatures } from '../utils/formatters';
 
 interface EvidencePanelProps {
   response: ReliabilityResponse;
@@ -29,12 +26,7 @@ export function EvidencePanel({ response }: EvidencePanelProps) {
   return (
     <article className="card" aria-label="Reliability evidence and reason codes">
       <div className="card__header">
-        <div>
-          <h2 className="card__title">Evidence Signals &amp; Reason Codes</h2>
-          <p className="card__subtitle">
-            Issue-time (t0) diagnostic scales supporting {response.state}
-          </p>
-        </div>
+        <h2 className="card__title">Evidence Signals</h2>
         {sourceComplete === false && (
           <span className="pill pill--offline">MISSING DATA ≠ LOW RISK</span>
         )}
@@ -58,7 +50,7 @@ export function EvidencePanel({ response }: EvidencePanelProps) {
                 </div>
                 <div className="scale-labels">
                   <span>0</span>
-                  <span>DEMO RULE ≥ {meta.rule}</span>
+                  <span>RULE ≥ {meta.rule}</span>
                   <span>{meta.max.toFixed(1)}</span>
                 </div>
               </div>
@@ -76,19 +68,15 @@ export function EvidencePanel({ response }: EvidencePanelProps) {
 
       <div>
         <h3 className="metric-tile__label" style={{ marginBottom: '8px' }}>
-          Triggered Reason Codes
+          Reason Codes
         </h3>
-        <ul className="reason-list">
+        <div className="reason-chips">
           {response.reason_codes.map((code) => (
-            <li className="reason-item" key={code}>
-              <div className="reason-item__code">{code}</div>
-              <p className="reason-item__desc">
-                {REASON_CODE_DESCRIPTIONS[code] ??
-                  'Engine reason code returned by reliability evaluator.'}
-              </p>
-            </li>
+            <span className="pill" key={code}>
+              {code}
+            </span>
           ))}
-        </ul>
+        </div>
       </div>
     </article>
   );

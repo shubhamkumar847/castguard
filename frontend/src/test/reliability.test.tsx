@@ -137,7 +137,7 @@ describe('CASTGUARD safety & reliability invariants', () => {
     fireEvent.click(screen.getByRole('button', { name: /Use Mocked Preview/i }));
 
     await waitFor(() => {
-      expect(screen.getByText('MOCKED UI PREVIEW')).toBeInTheDocument();
+      expect(screen.getAllByText('MOCKED UI PREVIEW').length).toBeGreaterThanOrEqual(1);
     });
 
     // Filtering to ABSTAIN narrows the multi-case table to the 2 ABSTAIN scenarios.

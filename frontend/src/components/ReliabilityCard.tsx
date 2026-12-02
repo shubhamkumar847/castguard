@@ -39,22 +39,10 @@ export function ReliabilityCard({
       aria-label="Forecast reliability assessment"
     >
       <div className="card__header">
-        <div>
-          <h2 className="card__title">Reliability / Output</h2>
-          <p className="card__subtitle">{meta.headline}</p>
-        </div>
+        <span className="result-state-word">{response.state}</span>
         <span className={`state-badge state-badge--${response.state}`}>
           <StateIcon size={14} aria-hidden="true" />
           {meta.badgeText}
-        </span>
-      </div>
-
-      <div className="result-state-headline">
-        <span className="result-state-word">{response.state}</span>
-        <span className="card__subtitle">
-          {pBust.withheld
-            ? 'Probability withheld · review required'
-            : 'Deterministic demo state · advisory only'}
         </span>
       </div>
 
@@ -109,7 +97,7 @@ export function ReliabilityCard({
       </div>
 
       <div className="pbust-readout-bar">
-        <span className="pbust-panel__label">P(BUST) — Forecast-Error Probability</span>
+        <span className="pbust-panel__label">P(BUST)</span>
         <span className="pbust-panel__value" data-testid="pbust-value">
           {pBust.display}
         </span>
@@ -117,12 +105,8 @@ export function ReliabilityCard({
 
       {pBust.withheld ? (
         <div className="abstain-lock" role="status">
-          <Lock size={16} aria-hidden="true" style={{ flexShrink: 0, marginTop: '2px' }} />
-          <span>
-            Probability withheld because CASTGUARD abstained (<code>state = ABSTAIN</code>).
-            Abstention indicates missing data or out-of-scope conditions — never interpret it as
-            low risk.
-          </span>
+          <Lock size={15} aria-hidden="true" style={{ flexShrink: 0, marginTop: '2px' }} />
+          <span>Score withheld (<code>ABSTAIN</code>) — missing data or out-of-scope.</span>
         </div>
       ) : (
         <div
@@ -137,16 +121,11 @@ export function ReliabilityCard({
             className="pbust-meter__fill"
             style={{
               width: `${pBust.percent ?? 0}%`,
-              backgroundColor:
-                response.state === 'TRUST' ? '#6ee7b7' : '#fde68a',
+              backgroundColor: response.state === 'TRUST' ? '#6ee7b7' : '#fde68a',
             }}
           />
         </div>
       )}
-
-      <p className="card__subtitle" style={{ color: '#ffffff' }}>
-        {meta.guidance}
-      </p>
 
       <dl className="detail-pairs">
         <div className="detail-pair">
@@ -156,7 +135,7 @@ export function ReliabilityCard({
           </dd>
         </div>
         <div className="detail-pair">
-          <dt>Forecast Variable & Value</dt>
+          <dt>Variable &amp; Value</dt>
           <dd>
             {response.variable} ({forecastValueLabel})
           </dd>
@@ -166,7 +145,7 @@ export function ReliabilityCard({
           <dd>{formatUtcTimestamp(response.issue_time)}</dd>
         </div>
         <div className="detail-pair">
-          <dt>Valid Window & Lead</dt>
+          <dt>Valid &amp; Lead</dt>
           <dd>
             {formatUtcTimestamp(response.valid_time)}
             {leadHours !== null ? ` (+${leadHours}h)` : ''}

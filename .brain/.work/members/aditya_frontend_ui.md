@@ -11,10 +11,10 @@
   - `frontend/src/api/client.ts` (`/api/v1/health`, `/api/v1/cases`, `/api/v1/reliability/score` with `expected_feature_schema_version: "1.0"`, structured `{"error", "message"}` handling, and `ABSTAIN` probability withholding guard)
   - `frontend/src/types/reliability.ts` and `frontend/src/utils/formatters.ts`
   - `frontend/src/data/previewScenarios.ts` (explicitly labeled `MOCKED_UI_PREVIEW` scenarios for `TRUST`, `CAUTION`, `ABSTAIN` missing/OOD, and `STALE_DATA_WARNING`)
-  - `frontend/src/components/AdvisoryBanner.tsx`, `OverviewBar.tsx`, `FilterToolbar.tsx`, `HeroStudy.tsx` (editorial hero + procedural ensemble particle sphere), `ReliabilityCard.tsx` (semicircular SVG `P(BUST)` arc gauge), `BasinMap.tsx` (multi-pin Leaflet map), `CaseComparisonTable.tsx` (multi-case & source comparison table), `EvidencePanel.tsx` (signal threshold scales + reason codes), `ChartsPanel.tsx` (Chart.js), `ProvenancePanel.tsx` (Complete Data Record JSON inspector/Copy/Export), `ResearchSections.tsx` (Model Spec / Evaluation / Sources monograph chapters), and `StateFeedback.tsx` (loading, empty, offline/error, stale-data states)
-  - `frontend/src/styles/tokens.css` and `frontend/src/styles/app.css` (Swiss Editorial Paper + Electric Ultramarine `#1700ff` Data Workspace + Obsidian Footer)
+  - `frontend/src/components/AdvisoryBanner.tsx`, `OverviewBar.tsx`, `FilterToolbar.tsx`, `ReliabilityCard.tsx` (semicircular SVG `P(BUST)` arc gauge), `BasinMap.tsx` (multi-pin Leaflet map), `CaseComparisonTable.tsx` (multi-case & source comparison table), `EvidencePanel.tsx` (signal threshold scales + reason-code chips), `ChartsPanel.tsx` (Chart.js), `ProvenancePanel.tsx` (compact JSON/Provenance inspector with Copy/Export), and `StateFeedback.tsx` (loading, empty, offline/error, stale-data states)
+  - `frontend/src/styles/tokens.css` and `frontend/src/styles/app.css` (data-first Electric Ultramarine `#1700ff` console without editorial prose blocks)
   - `frontend/src/test/reliability.test.tsx` and `frontend/README.md`
-  - Visual verification screenshots: `.brain/.work/members/evidence/aditya_ui_hero.png` and `.brain/.work/members/evidence/aditya_ui_preview.png` (captured from `vite preview` at `http://127.0.0.1:3000/?mode=preview`, labeled `MOCKED UI PREVIEW`)
+  - Visual verification screenshot: `.brain/.work/members/evidence/aditya_ui_preview.png` (captured from `vite preview` at `http://127.0.0.1:3000/?mode=preview`, labeled `MOCKED UI PREVIEW`)
 
 ## Commands & verification evidence
 

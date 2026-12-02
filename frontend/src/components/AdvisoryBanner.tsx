@@ -13,24 +13,23 @@ export function AdvisoryBanner({ origin, fixtureType, health }: AdvisoryBannerPr
   return (
     <section className="advisory-banner" aria-label="Advisory and provenance notice">
       <div className="advisory-banner__lead">
-        <ShieldAlert size={18} aria-hidden="true" />
+        <ShieldAlert size={16} aria-hidden="true" />
         <span>
-          <strong>ADVISORY ONLY:</strong> CASTGUARD evaluates <em>forecast reliability</em> (
-          <code>P(BUST)</code> = forecast-error probability). It does <strong>not</strong> predict
-          flood probability or issue official warnings.
+          <strong>ADVISORY ONLY:</strong> <code>P(BUST)</code> = forecast-error probability (not
+          flood probability).
         </span>
       </div>
 
       <div className="advisory-banner__pills">
         <span className={`pill ${isMocked ? 'pill--mocked' : 'pill--synthetic'}`}>
-          <FlaskConical size={13} aria-hidden="true" />
+          <FlaskConical size={12} aria-hidden="true" />
           {isMocked ? 'MOCKED UI PREVIEW' : `DATA: ${fixtureType}`}
         </span>
         <span className="pill pill--advisory">
-          <AlertTriangle size={13} aria-hidden="true" />
-          MODEL TRAINING: {health?.model_training ?? 'NOT_AUTHORIZED'}
+          <AlertTriangle size={12} aria-hidden="true" />
+          TRAINING: {health?.model_training ?? 'NOT_AUTHORIZED'}
         </span>
-        <span className="pill">LIVE INGESTION: {health?.live_ingestion ?? 'NOT_AUTHORIZED'}</span>
+        <span className="pill">INGESTION: {health?.live_ingestion ?? 'NOT_AUTHORIZED'}</span>
       </div>
     </section>
   );
