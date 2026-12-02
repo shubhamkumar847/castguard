@@ -489,13 +489,6 @@ export function ScientificView({
         </div>
         <pre className="raw-json">{rawJsonText}</pre>
       </section>
-
-      <div style={{ display: 'flex', justifyContent: 'center' }}>
-        <button type="button" className="btn btn--inline" onClick={onBackToFarmer}>
-          <ArrowLeft size={16} aria-hidden="true" />
-          Return to Dashboard
-        </button>
-      </div>
     </div>
   );
 }
