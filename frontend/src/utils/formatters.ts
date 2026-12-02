@@ -1,46 +1,50 @@
 import type { ReliabilityResponse, ReliabilityState } from '../types/reliability';
 
-export interface StateMeta {
+export interface FarmerStateCopy {
   state: ReliabilityState;
+  badgeLabel: string;
   headline: string;
-  guidance: string;
-  badgeText: string;
-  colorVar: string;
+  explanation: string;
+  nextStep: string;
 }
 
-export const STATE_META: Record<ReliabilityState, StateMeta> = {
+export const FARMER_STATE_COPY: Record<ReliabilityState, FarmerStateCopy> = {
   TRUST: {
     state: 'TRUST',
-    headline: 'Within Supported Reliability Envelope',
-    guidance:
-      'Forecast inputs are complete, within supported regime bounds, and show low ensemble disagreement. Continue normal hydrological review.',
-    badgeText: 'TRUST · LOW BUST RISK',
-    colorVar: 'var(--status-trust)',
+    badgeLabel: 'Consistent in this check',
+    headline: 'This forecast looks consistent in our check',
+    explanation:
+      'Available forecast signals agree with each other in this check. This does not guarantee exact weather outcomes.',
+    nextStep:
+      'You can use the forecast for routine field planning, while still checking official IMD weather updates.',
   },
   CAUTION: {
     state: 'CAUTION',
-    headline: 'Elevated Forecast Disagreement Detected',
-    guidance:
-      'Forecast spread or inter-model disagreement is elevated. Cross-check upstream gauges and secondary NWP products before relying on this guidance.',
-    badgeText: 'CAUTION · REVIEW ADVISED',
-    colorVar: 'var(--status-caution)',
+    badgeLabel: 'Use with extra caution',
+    headline: 'Use this forecast with extra caution',
+    explanation:
+      'Forecast signals disagree more than usual for this window, so weather outcomes may differ from the forecast.',
+    nextStep:
+      'Wait for the next forecast update or verify with another trusted source before major field work (such as spraying, irrigation, or harvesting).',
   },
   ABSTAIN: {
     state: 'ABSTAIN',
-    headline: 'Reliability Score Withheld (Abstained)',
-    guidance:
-      'CASTGUARD cannot issue a calibrated forecast-error probability because inputs are incomplete or outside supported scope. Do not treat abstention as low risk.',
-    badgeText: 'ABSTAIN · SCORE WITHHELD',
-    colorVar: 'var(--status-abstain)',
+    badgeLabel: 'Cannot assess reliably',
+    headline: 'We can’t assess this forecast reliably with the information available.',
+    explanation:
+      'Required forecast information is missing or outside what this check supports. Never treat this as safe or low risk.',
+    nextStep:
+      'Do not rely on this check for field decisions. Follow official IMD weather and flood warnings.',
   },
 };
 
-export const REASON_CODE_DESCRIPTIONS: Record<string, string> = {
-  NO_ELEVATED_SIGNAL: 'Ensemble spread, model disagreement, and regime distance are below caution thresholds.',
-  ELEVATED_DISAGREEMENT: 'Ensemble spread (>= 1.5) or inter-model disagreement (>= 2.0) exceeds nominal stability bounds.',
-  INPUT_INCOMPLETE: 'Required forecast or ensemble source fields are missing or marked incomplete at issue time.',
-  OUT_OF_SUPPORTED_SCOPE: 'Out-of-distribution (OOD) score (>= 0.8) exceeds the supported regime envelope.',
-  STALE_DATA_WARNING: 'Forecast issue time exceeds freshness window; inspect timestamps before operational use.',
+export const PLAIN_REASON_EXPLANATIONS: Record<string, string> = {
+  NO_ELEVATED_SIGNAL: 'Forecast signals are within normal synthetic check limits.',
+  ELEVATED_DISAGREEMENT:
+    'Different forecast indicators disagree more than usual for this time window.',
+  INPUT_INCOMPLETE: 'Some required forecast data was missing at issue time.',
+  OUT_OF_SUPPORTED_SCOPE:
+    'Conditions fall outside what this prototype check is designed to cover.',
 };
 
 export function computeLeadHours(issueTime: string, validTime: string): number | null {
@@ -52,39 +56,27 @@ export function computeLeadHours(issueTime: string, validTime: string): number |
   return Math.round((validMs - issueMs) / (1000 * 60 * 60));
 }
 
-export function formatUtcTimestamp(iso: string): string {
+export function formatReadableDateTime(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) {
     return iso;
   }
-  return `${date.toISOString().replace('T', ' ').slice(0, 16)} UTC`;
+  return date.toLocaleString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
+    timeZone: 'UTC',
+  }) + ' UTC';
 }
 
-/**
- * Enforces the CASTGUARD invariant: ABSTAIN never displays a numeric P(BUST).
- */
-export function formatPBust(response: ReliabilityResponse): {
-  display: string;
-  withheld: boolean;
-  percent: number | null;
-} {
-  if (
-    response.state === 'ABSTAIN' ||
-    response.abstained === true ||
-    response.p_bust === null ||
-    response.p_bust === undefined ||
-    Number.isNaN(response.p_bust)
-  ) {
-    return { display: 'WITHHELD (ABSTAIN)', withheld: true, percent: null };
+export function formatExpertPBust(response: ReliabilityResponse): string {
+  if (response.state === 'ABSTAIN' || response.abstained || response.p_bust === null) {
+    return 'null (withheld — no trained probability issued)';
   }
-
-  const clamped = Math.max(0, Math.min(1, response.p_bust));
-  const percent = Math.round(clamped * 100);
-  return {
-    display: `${percent}% (${clamped.toFixed(2)})`,
-    withheld: false,
-    percent,
-  };
+  return `${response.p_bust}`;
 }
 
 export function extractPrimaryFeatures(

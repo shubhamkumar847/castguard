@@ -1,53 +1,46 @@
 # Aditya — Frontend + UI
 
-- Branch: `feature/aditya-frontend-ui` (synced with `origin/main` at `25de89e`)
-- Status: `IMPLEMENTED` / `TESTING` (independent work complete; awaiting upstream `P0`/`P1`/`P2`/`P3` dependencies and human PR review)
-- Scope: Frontend, UI, UX states, accessibility, API usage, visual validation, and frontend handoff
+- Branch: `feature/aditya-frontend-ui` (synced with `origin/main` at `ffe7e09`)
+- Status: `TESTING` (P4.1 core Farmer View + Expert disclosure implemented & unit-tested; P4.2–P4.4 gated on upstream backend/data/translation dependencies)
+- Scope: Farmer-first plain-language UI, Expert details disclosure, UX states (loading, empty, offline/error, abstention), accessibility (`18px` body, `>=44–48px` touch targets, icon+text state pills), API integration (`?api=` override + schema v1.0), visual validation, and frontend handoff
+
+## Restructured Phase P4 Plan (Per Aditya Handoff Authority)
+
+| Sub-item | Deliverable | Status | Blocker / Dependency |
+|---|---|---|---|
+| **P4.1** | Mobile-first Farmer View + Expert Details `<details>` + `p_bust: null` safety + `?api=` support + unit tests | `TESTING` | Live E2E check against Python backend blocked locally on Windows Python `3.10.11` (`fromisoformat('...Z')` in `backend/castguard/cases.py`) |
+| **P4.2** | Village / district location selector (replacing raw case IDs) | `BLOCKED` | Needs backend (`P1`) & data-owner (`P2`) location lookup metadata |
+| **P4.3** | Simple multi-day forecast / reliability row | `BLOCKED` | Needs multi-window API & verified forecast fields (cannot invent weather values) |
+| **P4.4** | Active Hindi, Bengali, Nepali translations | `BLOCKED` | Needs native & domain-expert translation review before enabling disabled selector options |
+
+### Proposed Shared `.brain` Updates (For Team Review — Not Silently Edited)
+
+- In `.brain/.work/phase_register.csv` (`P4` row): update blocker from `"API contract OPEN"` to `"P4.1 Farmer-first synthetic replay UI ready for review; P4.2-P4.4 blocked on location metadata, multi-day API, and reviewed translations"`, and set `status` to `TESTING` once Gate 4 review begins.
+- In `.brain/.work/shared/capability_ledger.md`: note `Frontend synthetic replay dashboard` now serves a lightweight React/Vite Farmer-first view (`frontend/src/`) alongside `frontend/index.html` entry point, tested with Vitest (`6/6`) and headless Edge screenshots.
 
 ## Owned deliverables
 
-- React + TypeScript + Vite operations console in `frontend/`:
-  - `frontend/src/App.tsx` and `frontend/src/main.tsx` (supports live synthetic replay API, multi-case batch scoring, and `?mode=preview` / `MOCKED_UI_PREVIEW` mode)
-  - `frontend/src/api/client.ts` (`/api/v1/health`, `/api/v1/cases`, `/api/v1/reliability/score` with `expected_feature_schema_version: "1.0"`, structured `{"error", "message"}` handling, and `ABSTAIN` probability withholding guard)
-  - `frontend/src/types/reliability.ts` and `frontend/src/utils/formatters.ts`
-  - `frontend/src/data/previewScenarios.ts` (explicitly labeled `MOCKED_UI_PREVIEW` scenarios for `TRUST`, `CAUTION`, `ABSTAIN` missing/OOD, and `STALE_DATA_WARNING`)
-  - `frontend/src/components/AdvisoryBanner.tsx`, `OverviewBar.tsx`, `FilterToolbar.tsx`, `ReliabilityCard.tsx` (semicircular SVG `P(BUST)` arc gauge), `BasinMap.tsx` (multi-pin Leaflet map), `CaseComparisonTable.tsx` (multi-case & source comparison table), `EvidencePanel.tsx` (signal threshold scales + reason-code chips), `ChartsPanel.tsx` (Chart.js), `ProvenancePanel.tsx` (compact JSON/Provenance inspector with Copy/Export), and `StateFeedback.tsx` (loading, empty, offline/error, stale-data states)
-  - `frontend/src/styles/tokens.css` and `frontend/src/styles/app.css` (data-first Electric Ultramarine `#1700ff` console without editorial prose blocks)
-  - `frontend/src/test/reliability.test.tsx` and `frontend/README.md`
-  - Visual verification screenshot: `.brain/.work/members/evidence/aditya_ui_preview.png` (captured from `vite preview` at `http://127.0.0.1:3000/?mode=preview`, labeled `MOCKED UI PREVIEW`)
+- `frontend/index.html`, `frontend/package.json`, `frontend/vite.config.ts`, `frontend/tsconfig*.json`, `frontend/README.md`
+- `frontend/src/App.tsx`, `frontend/src/main.tsx`, `frontend/src/api/client.ts`, `frontend/src/types/reliability.ts`, `frontend/src/utils/formatters.ts`
+- `frontend/src/components/FarmerHeader.tsx` (brand, synthetic-only notice, honest pending-review language selector), `LocationCaseBar.tsx` (truthful village-lookup notice + case selector), `FarmerResultCard.tsx` (plain-language `TRUST`/`CAUTION`/`ABSTAIN` answer + IMD guidance), `ExpertDetails.tsx` (collapsed `<details>` with `p_bust: null`, `lat/lon`, `evidence`, `reason_codes`, `provenance`, raw JSON + Copy), `StateFeedback.tsx` (loading, empty cases, connection error + retry)
+- `frontend/src/styles/tokens.css` & `frontend/src/styles/app.css` (calm green/earth light theme, `18px` body font, Indic font fallbacks)
+- `frontend/src/test/reliability.test.tsx` & `frontend/src/test/setup.ts`
+- Visual evidence: `.brain/.work/members/evidence/aditya_ui_preview.png` (1280px desktop) and `.brain/.work/members/evidence/aditya_ui_mobile.png` (520px mobile, verified against ephemeral Node mock matching `backend/castguard/responses.py`)
 
 ## Commands & verification evidence
 
-- `npm --prefix frontend test` (`vitest run`): `7 passed (7)` in `src/test/reliability.test.tsx` (verifies `ABSTAIN` probability withholding, lead-time calculation, `expected_feature_schema_version: "1.0"`, structured backend errors, multi-case filtering, and offline recovery).
-- `npm --prefix frontend run build` (`tsc -b && vite build`): strict TypeScript check and Vite production bundle succeeded.
-- `vite preview --port 3000` + headless Microsoft Edge visual & DOM verification (`http://127.0.0.1:3000/?mode=preview`): rendered `CASTGUARD Operations Console`, 5-scenario comparison table, Leaflet map, and advisory banners (`aditya_ui_preview.png`).
-- `python .brain/tools/validate_brain.py`: `PASS`.
-- `python scripts/check_causality.py`: `PASS`.
+- `npm --prefix frontend install`: pruned unused `leaflet`/`chart.js` packages; 185 packages audited.
+- `npm --prefix frontend test` (`vitest run`): `6 passed (6)` in `src/test/reliability.test.tsx` (verifies `CAUTION` with `p_bust: null` never displays `%`/`0%`, collapsed Expert details, `ABSTAIN` & `TRUST` plain-language copy, disabled unreviewed translations, truthful empty states, API offline error without mocked data substitution, empty cases list, structured `{"error", "message"}` handling, and `?api=` URL validation).
+- `npm --prefix frontend run build` (`tsc -b && vite build`): passed (`dist/assets/index-*.js` `163.64 kB` / `52.70 kB` gzip; CSS `6.27 kB` / `1.84 kB` gzip).
+- Headless Microsoft Edge visual check (`vite preview --port 3000` + ephemeral `demo-001` API stub): captured desktop (`aditya_ui_preview.png`) and mobile (`aditya_ui_mobile.png`) screenshots cleanly.
+- `python .brain/tools/validate_brain.py` & `python scripts/check_causality.py`: `PASS`.
 
-## Dependencies and handoffs
+## Limitations & dependencies
 
-- Inputs received (`25de89e` on `main`):
-  - Layered synthetic replay API (`backend/castguard/server.py`, `responses.py`, `scoring.py`, `cases.py`)
-  - CORS allowlist (`CASTGUARD_ALLOWED_ORIGIN` defaulting to `http://localhost:3000,http://127.0.0.1:3000`)
-  - Aligned `.brain/.work/contracts/v1/response.schema.json` (`case_id`, `abstained`, `ABSTAIN` conditional invariant)
-  - Structured error responses `{"error", "message"}`
-- Remaining upstream dependencies (`OPEN`):
-  - **Backend (`P1` / `main`):** Fix Python 3.10 `datetime.fromisoformat('...Z')` incompatibility in `backend/castguard/cases.py` (causes 3 `ValueError` failures in `tests/test_synthetic_replay_unittest.py` on Python `3.10.11` and blocks running `python -m castguard` locally unless Python 3.11+ is used); add multi-cycle historical trajectory and source-comparison endpoints (v1 currently scores one `case_id` at a time).
-  - **Parinidhi (`P0`/`P2`):** Frozen basin GeoJSON boundaries, real forecast/verification variable/product catalog, and real calibrated model outputs (`NOT_AUTHORIZED` until Gate 0–3 pass).
-  - **Priyanshu (`P3`) & Shubham (`P5`):** Security/advisory-language review (`P3`) and verified demo screenshot integration (`P5`).
-
-## Member-owned finalization checklist
-
-- [x] Artifact scope is defined
-- [x] Relevant tests/checks are run and recorded
-- [x] Evidence and limitations are linked
-- [x] Live browser visual/DOM verification recorded against `vite preview` (`MOCKED_UI_PREVIEW`)
-- [ ] Live E2E check against running Python backend (blocked locally on Python 3.10 `fromisoformat('...Z')` bug in `backend/castguard/cases.py`)
-- [ ] Reviewer/approval is recorded (Priyanshu / Rupanjan / Project Owner)
-- [x] Branch is synced with `origin/main` (`25de89e`)
-- [x] Feature branch commit created on `feature/aditya-frontend-ui`
-- [ ] PR opened and merged to `main`
+- Live local Python backend execution (`python -m castguard`) remains blocked on Python `3.10.11` due to `datetime.fromisoformat('2026-01-10T00:00:00Z')` in `backend/castguard/cases.py` (Python 3.11+ required or `'Z'` normalization by backend owner).
+- Synthetic mode returns `p_bust: null` for all states; no calibrated probability, real forecast values, village names, multi-day outlook, or non-English translations are active yet.
+- Reviewer approval (`P3` Priyanshu security/advisory check, `P1` backend alignment, Project Owner Gate 4) remains `PENDING`.
 
 ## Next action
 
-Once the backend Python 3.10 ISO-datetime fix (or Python 3.11+ environment) is available, run live backend + frontend E2E verification, push `feature/aditya-frontend-ui`, and open a PR to `main`.
+Run live E2E verification against the Python backend in a Python 3.11+ environment (or after backend `'Z'` parsing fix), request Priyanshu/Rupanjan review on `feature/aditya-frontend-ui`, and open a PR into `main`.

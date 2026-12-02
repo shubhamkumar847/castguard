@@ -1,29 +1,38 @@
 :root {
-  --paper: #ffffff;
-  --paper-soft: #f5f4ff;
-  --blue: #1700ff;
-  --blue-deep: #1100c8;
-  --blue-ink-soft: #6c62a8;
-  --blue-rule: rgba(23, 0, 255, 0.22);
-  --blue-rule-strong: #1700ff;
+  --bg-page: #f6f7f2;
+  --bg-card: #ffffff;
+  --bg-muted: #edf1eb;
+  --bg-notice: #eef3ed;
 
-  --on-blue: #ffffff;
-  --on-blue-muted: #c4bcff;
-  --on-blue-rule: rgba(255, 255, 255, 0.26);
-  --on-blue-surface: rgba(10, 0, 140, 0.36);
+  --border-soft: #cfd8cc;
+  --border-strong: #92a692;
 
-  --obsidian: #05050a;
+  --text-primary: #132219;
+  --text-secondary: #374a3e;
+  --text-muted: #55685b;
 
-  --status-trust: #10b981;
-  --status-trust-bg: rgba(16, 185, 129, 0.18);
-  --status-caution: #fbbf24;
-  --status-caution-bg: rgba(251, 191, 36, 0.18);
-  --status-abstain: #e9d5ff;
-  --status-abstain-bg: rgba(233, 213, 255, 0.16);
-  --status-danger: #fda4af;
-  --status-danger-bg: rgba(244, 63, 94, 0.22);
+  --brand-green: #146c43;
+  --brand-green-hover: #0f5434;
 
-  --font-display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
-  --font-sans: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --trust-fg: #0f5132;
+  --trust-bg: #e8f5ee;
+  --trust-border: #75b798;
+
+  --caution-fg: #663c00;
+  --caution-bg: #fef3c7;
+  --caution-border: #d99b26;
+
+  --abstain-fg: #3b2f63;
+  --abstain-bg: #f1eff8;
+  --abstain-border: #8b7cb8;
+
+  --error-fg: #842029;
+  --error-bg: #f8d7da;
+  --error-border: #d47b83;
+
+  --font-sans: 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-md: 12px;
+  --radius-lg: 16px;
 }

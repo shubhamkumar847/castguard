@@ -1,14 +1,27 @@
 import type { CasesResponse, HealthResponse, ReliabilityResponse } from '../types/reliability';
 
-const ENV_API_BASE =
-  typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_BASE_URL
-    ? import.meta.env.VITE_API_BASE_URL
-    : '';
-const DEFAULT_FILE_ORIGIN =
-  typeof window !== 'undefined' && window.location.protocol === 'file:'
-    ? 'http://127.0.0.1:8000'
-    : '';
-const API_BASE = (ENV_API_BASE || DEFAULT_FILE_ORIGIN).replace(/\/$/, '');
+export function resolveApiBase(): string {
+  if (typeof window !== 'undefined') {
+    const rawParam = new URLSearchParams(window.location.search).get('api')?.trim();
+    if (rawParam) {
+      try {
+        const parsed = new URL(rawParam);
+        if (
+          (parsed.protocol === 'http:' || parsed.protocol === 'https:') &&
+          !parsed.username &&
+          !parsed.password
+        ) {
+          return `${parsed.origin}${parsed.pathname.replace(/\/+$/, '')}`;
+        }
+      } catch {
+        // Ignore invalid ?api= query override and fall back cleanly.
+      }
+    }
+  }
+
+  const envBase = (import.meta.env.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, '');
+  return envBase;
+}
 
 export class ApiError extends Error {
   status: number;
@@ -25,9 +38,10 @@ export class ApiError extends Error {
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 8000);
+  const apiBase = resolveApiBase();
 
   try {
-    const res = await fetch(`${API_BASE}${path}`, {
+    const res = await fetch(`${apiBase}${path}`, {
       ...init,
       signal: controller.signal,
       headers: {
@@ -37,7 +51,16 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
     });
 
     const text = await res.text();
-    const data = text ? (JSON.parse(text) as Record<string, unknown>) : {};
+    let data: Record<string, unknown> = {};
+    try {
+      data = text ? (JSON.parse(text) as Record<string, unknown>) : {};
+    } catch {
+      throw new ApiError(
+        `The service returned an unexpected response (HTTP ${res.status}).`,
+        res.status,
+        'INVALID_RESPONSE',
+      );
+    }
 
     if (!res.ok) {
       const code = typeof data.error === 'string' ? data.error : undefined;
@@ -56,10 +79,12 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
       throw err;
     }
     if (err instanceof DOMException && err.name === 'AbortError') {
-      throw new ApiError('Request timed out waiting for CASTGUARD API.', 408, 'TIMEOUT');
+      throw new ApiError('The check took too long to respond.', 408, 'TIMEOUT');
     }
     throw new ApiError(
-      err instanceof Error ? err.message : 'Unable to reach CASTGUARD backend API.',
+      err instanceof Error
+        ? err.message
+        : 'Could not reach the CASTGUARD service.',
       0,
       'NETWORK_ERROR',
     );
@@ -85,7 +110,6 @@ export async function scoreReliabilityCase(caseId: string): Promise<ReliabilityR
     }),
   });
 
-  // Defensive client-side enforcement of the ABSTAIN probability invariant.
   if (response.state === 'ABSTAIN') {
     return {
       ...response,

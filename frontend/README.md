@@ -1,25 +1,22 @@
-# CASTGUARD Frontend Dashboard (React + TypeScript + Leaflet + Chart.js)
+# CASTGUARD Frontend (Farmer-First Replay UI)
 
 Owner: **Aditya** (`feature/aditya-frontend-ui`, Phase P4)
 
-## Scope & Safety Boundary
+## Design & Honesty Scope
 
-- Evaluates forecast reliability (`TRUST`, `CAUTION`, `ABSTAIN`) and `P(BUST)` (**forecast-error probability**, never flood probability).
-- Displays `advisory_only` and data-origin badges (`SYNTHETIC_REPLAY_ONLY` vs `MOCKED_UI_PREVIEW`) at all times.
-- Withholds numeric `P(BUST)` whenever `state === "ABSTAIN"`.
-- Distinguishes missing data (`source_complete = false`) from low risk.
+- **Default Farmer View:** Answers *"Can I rely on this forecast enough to make a decision for my field?"* in plain language (`TRUST`, `CAUTION`, `ABSTAIN`) with one practical next-step sentence and clear **official IMD warning** guidance.
+- **No fabricated probabilities or data:** Respects `p_bust: null` across synthetic mode (never converts `null` into `%` or `0%`), keeps raw `lat/lon`, `reason_codes`, `evidence`, `provenance`, and JSON inside a collapsed **Expert details** `<details>` disclosure, and uses truthful pending/empty states for unbacked features (multi-day outlook, village/district lookup, and pending-review Hindi/Bengali/Nepali translations).
+- **Lightweight & Accessible:** High-contrast green/earth light theme, `18px` body text, `>= 44–48px` touch targets, Indic-script font fallbacks, and zero external requests (no external map tiles, charts, or CDN fonts; production JS is `~52.7 kB` gzipped).
 
 ## Local Development
 
-1. Start the CASTGUARD synthetic replay backend from the repository root (`castguard/`):
+1. Start the CASTGUARD synthetic replay backend (`http://127.0.0.1:8000`):
 
 ```bash
-PYTHONPATH=backend python -m castguard
+PYTHONPATH=backend python3 -m castguard
 ```
 
-The backend listens on `http://127.0.0.1:8000` with CORS allowed for `http://localhost:3000,http://127.0.0.1:3000` (`CASTGUARD_ALLOWED_ORIGIN`).
-
-2. Install and run the frontend dev server on port `3000` (also proxies `/api/*` to `http://127.0.0.1:8000`):
+2. Run the frontend dev server on port `3000` (proxies `/api/*` to `http://127.0.0.1:8000`; also supports `?api=http://127.0.0.1:8000` override):
 
 ```bash
 cd frontend
@@ -27,17 +24,9 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`.
-
-3. Run automated frontend tests and production build:
+3. Run automated tests and production build:
 
 ```bash
 npm test
 npm run build
 ```
-
-## Contract Alignment (`main` commit `25de89e`)
-
-- Aligns with `.brain/.work/contracts/v1/response.schema.json` (`case_id`, `abstained`, `p_bust: null` when `ABSTAIN`).
-- Sends `expected_feature_schema_version: "1.0"` on `POST /api/v1/reliability/score` and parses structured `{"error", "message"}` error payloads.
-- Configured on port `3000` (`server.port` and `preview.port` in `vite.config.ts`) to match the backend's default `CASTGUARD_ALLOWED_ORIGIN`.
