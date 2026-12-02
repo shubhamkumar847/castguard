@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CASTGUARD issue-time feature vector",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "feature_version",
+    "availability_cutoff",
+    "features"
+  ],
+  "properties": {
+    "feature_version": {
+      "type": "string"
+    },
+    "availability_cutoff": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "features": {
+      "type": "object"
+    },
+    "missingness": {
+      "type": "object"
+    }
+  }
+}

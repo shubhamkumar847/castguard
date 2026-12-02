@@ -1,0 +1,29 @@
+{
+  "fixture_type": "SYNTHETIC_REPLAY_ONLY",
+  "case_id": "demo-001",
+  "issue_time": "2026-01-10T00:00:00Z",
+  "valid_time": "2026-01-11T00:00:00Z",
+  "variable": "temperature",
+  "location": {
+    "lat": 26.5,
+    "lon": 88.7
+  },
+  "forecast": {
+    "value": 18.0,
+    "provider": "DEMO_FIXTURE",
+    "product": "SYNTHETIC_NWP",
+    "run_id": "demo-run-001"
+  },
+  "features": {
+    "ensemble_spread": 1.8,
+    "model_disagreement": 2.1,
+    "source_complete": true,
+    "ood_score": 0.12
+  },
+  "expected_state": "CAUTION",
+  "verification": {
+    "value": null,
+    "available_after_issue_time": true
+  },
+  "note": "Illustrative fixture for interface and causality tests only; not a scientific result."
+}

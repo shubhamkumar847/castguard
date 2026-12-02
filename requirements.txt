@@ -1,0 +1,2 @@
+# Synthetic prototype uses Python standard library only.
+# Real data/ML dependencies require a separately approved environment.

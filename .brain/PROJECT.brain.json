@@ -1,0 +1,98 @@
+{
+  "format": "project-brain",
+  "version": "1.1",
+  "project": "CASTGUARD",
+  "team": "HexArk",
+  "purpose": "Forecast Reliability Intelligence: estimate when an existing forecast may exceed a variable-specific verification-error threshold.",
+  "lifecycle": "RESEARCH / EVIDENCE-GATED FOUNDATION",
+  "overall_status": "FOUNDATION READY / MODEL NOT VERIFIED",
+  "integration_branch": "main",
+  "product_boundary": {
+    "does": [
+      "score forecast reliability by supported scope",
+      "provide TRUST, CAUTION, or ABSTAIN states",
+      "support human review with evidence and provenance"
+    ],
+    "does_not": [
+      "issue a new weather forecast",
+      "issue official warnings",
+      "predict flood probability",
+      "claim measured performance or production certification"
+    ]
+  },
+  "invariants": [
+    "P(BUST) is not flood probability",
+    "future verification cannot enter t0 features",
+    "ABSTAIN returns no probability",
+    "no invented thresholds, counts, metrics, or results",
+    "historical replay precedes live ingestion"
+  ],
+  "authorizations": {
+    "model_training": "NOT_AUTHORIZED",
+    "live_ingestion": "NOT_AUTHORIZED",
+    "production_deployment": "NOT_AUTHORIZED"
+  },
+  "source_of_truth": [
+    ".ORG_research/attachments/",
+    "docs/ if present",
+    ".work/shared/",
+    "member workstreams",
+    "merged main branch"
+  ],
+  "open_decisions": [
+    "basin",
+    "forecast product and exact version",
+    "verification source",
+    "variable statistic",
+    "bust threshold",
+    "spatial support",
+    "evaluation split",
+    "production scope"
+  ],
+  "team_branches": {
+    "priyanshu": "feature/priyanshu-security-testing",
+    "rupanjan": "feature/rupanjan-backend",
+    "parinidhi": "feature/parinidhi-data-ml",
+    "aditya": "feature/aditya-frontend-ui",
+    "shubham": "feature/shubham-ppt"
+  },
+  "quality_target": "High submission readiness without unsupported performance claims",
+  "final_assets": [
+    "deliverables/CASTGUARD_Paradigm_Shift_2026_FINAL.pptx",
+    "deliverables/CASTGUARD_Paradigm_Shift_2026_FINAL.pdf"
+  ],
+  "validation": [
+    "tools/validate_brain.py",
+    "SHA256SUMS.txt",
+    "scripts/run_replay.py",
+    "scripts/check_causality.py",
+    "tests/test_synthetic_replay.py"
+  ],
+  "model_readiness": "SPECIFIED_BUT_NOT_EMPIRICALLY_VERIFIED",
+  "hard_gates": [
+    "freeze scope",
+    "build permitted matched sample",
+    "lock target and threshold",
+    "run chronological replay",
+    "calibrate and test abstention",
+    "document limitations",
+    "real data access",
+    "actual branch/PR/merge evidence"
+  ],
+  "prototype_readiness": "RUNNABLE_SYNTHETIC_REPLAY_ONLY",
+  "research_corpus": {
+    "status": "LITERATURE CORPUS ADDED / CASTGUARD MODEL NOT VERIFIED",
+    "index": ".brain/.research/PAPER_CORPUS_INDEX.md",
+    "provenance": ".brain/.research/PAPER_ACCESS_AND_PROVENANCE.md",
+    "papers_directory": ".brain/.research/papers/",
+    "included_pdf_count": 3,
+    "manual_download_required": [
+      "Cahill et al. (2024), DOI 10.1175/WAF-D-23-0125.1"
+    ],
+    "preprint_labels_required": [
+      "Vannitsem et al. (2021) included file is an author preprint",
+      "Asch et al. (2026) is PREPRINT, NOT PEER-REVIEWED"
+    ]
+  },
+  "research_access_status": "AUTHORITATIVE RECORDS VERIFIED; THREE PDFs INCLUDED; CAHILL PDF MANUAL DOWNLOAD REQUIRED"
+}

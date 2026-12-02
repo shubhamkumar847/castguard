@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CASTGUARD trusted replay case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "issue_time",
+    "valid_time",
+    "variable",
+    "location",
+    "features",
+    "forecast",
+    "fixture_type"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "issue_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "variable": {
+      "type": "string"
+    },
+    "location": {
+      "type": "object"
+    },
+    "features": {
+      "type": "object"
+    },
+    "forecast": {
+      "type": "object"
+    },
+    "fixture_type": {
+      "type": "string",
+      "enum": [
+        "SYNTHETIC_REPLAY_ONLY",
+        "REAL_REPLAY"
+      ]
+    },
+    "verification": {
+      "type": [
+        "object",
+        "null"
+      ]
+    }
+  }
+}

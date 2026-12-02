@@ -1,0 +1,56 @@
+{
+  "format": "castguard-brain",
+  "version": "1.0",
+  "project": "CASTGUARD",
+  "team": "HexArk",
+  "event": "Paradigm Shift Hackathon 2026",
+  "language": "en",
+  "purpose": "Forecast Reliability Intelligence: estimate when an existing forecast may fail its variable-specific verification-error threshold.",
+  "product_boundary": {
+    "does": [
+      "scores forecast reliability by location, variable and lead time",
+      "uses issue-time-available forecast and provenance evidence",
+      "supports human review with TRUST, CAUTION and ABSTAIN states"
+    ],
+    "does_not": [
+      "issue an independent weather forecast",
+      "issue official weather warnings",
+      "predict flood probability",
+      "claim production certification or measured performance"
+    ]
+  },
+  "core_definition": "P(BUST) = probability that the forecast exceeds a predefined, variable-specific verification-error threshold.",
+  "invariants": [
+    "Ensemble spread is supporting evidence, not P(BUST).",
+    "Verification after issue time t0 must not enter the t0 decision.",
+    "ABSTAIN is valid when evidence is insufficient or out of distribution.",
+    "Official forecasts and warnings remain authoritative.",
+    "No invented numerical thresholds or performance metrics."
+  ],
+  "states": {
+    "TRUST": "Reliability evidence supports use of the forecast at this lead time.",
+    "CAUTION": "Use with explicit review because reliability is degrading or conditional.",
+    "ABSTAIN": "Do not force a number because evidence is insufficient or unfamiliar."
+  },
+  "source_of_truth": [
+    "docs/",
+    "evidence/",
+    "deliverables/CASTGUARD_Paradigm_Shift_2026_FINAL.pptx",
+    "deliverables/CASTGUARD_Paradigm_Shift_2026_FINAL.pdf"
+  ],
+  "open_submission_fields": [
+    "Problem Statement ID",
+    "Problem Statement Title",
+    "Theme",
+    "PS Category",
+    "Team ID",
+    "Institution",
+    "Presenter"
+  ],
+  "legacy_links": [
+    "https://adishxm.github.io/Veyra-Know-When-Forecasts-May-Fail-VERSION-3/",
+    "https://github.com/adishxm/Veyra-Know-When-Forecasts-May-Fail-VERSION-3",
+    "https://youtu.be/nA_bHFrwFGg",
+    "https://bit.ly/4xZX89n"
+  ]
+}
