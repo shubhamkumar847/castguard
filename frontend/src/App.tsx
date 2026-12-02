@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Shield } from 'lucide-react';
+import { ArrowDown, Shield } from 'lucide-react';
 import { fetchCases, fetchHealth, scoreReliabilityCase } from './api/client';
 import { AdvisoryBanner } from './components/AdvisoryBanner';
 import { BasinMap } from './components/BasinMap';
@@ -7,9 +7,11 @@ import { CaseComparisonTable, type AssessmentItem } from './components/CaseCompa
 import { ChartsPanel } from './components/ChartsPanel';
 import { EvidencePanel } from './components/EvidencePanel';
 import { FilterToolbar } from './components/FilterToolbar';
+import { HeroStudy } from './components/HeroStudy';
 import { OverviewBar } from './components/OverviewBar';
 import { ProvenancePanel } from './components/ProvenancePanel';
 import { ReliabilityCard } from './components/ReliabilityCard';
+import { ResearchSections } from './components/ResearchSections';
 import {
   BackendErrorAlert,
   EmptyFilterState,
@@ -27,6 +29,47 @@ const DEFAULT_FILTERS: FilterState = {
   leadHours: 'ALL',
   state: 'ALL',
 };
+
+const CHAPTER_LINKS: Array<[string, string, string]> = [
+  ['overview', '00', 'Project overview'],
+  ['data', '01', 'Data workspace'],
+  ['method', '02', 'Model specification'],
+  ['evaluation', '03', 'Evaluation'],
+  ['sources', '04', 'Sources'],
+];
+
+function useActiveChapter(): string {
+  const [chapter, setChapter] = useState('overview');
+
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      let current = 'overview';
+      const threshold = typeof window !== 'undefined' ? window.innerHeight * 0.35 : 300;
+      for (const [id] of CHAPTER_LINKS) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < threshold) {
+          current = id;
+        }
+      }
+      setChapter(current);
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return chapter;
+}
 
 export function App() {
   const isFileOrigin =
@@ -47,6 +90,7 @@ export function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const [backendError, setBackendError] = useState<string | null>(null);
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
+  const activeChapter = useActiveChapter();
 
   const loadLiveReplay = useCallback(async (preferredCaseId?: string) => {
     setLoading(true);
@@ -165,113 +209,159 @@ export function App() {
   const fixtureType = activeResponse ? extractFixtureType(activeResponse) : 'SYNTHETIC_REPLAY_ONLY';
 
   return (
-    <div className="app-shell">
-      <AdvisoryBanner origin={origin} fixtureType={fixtureType} health={health} />
-
-      <header className="header-bar">
-        <div className="brand-lockup">
-          <span className="brand-lockup__eyebrow">Team HexArk · Forecast Reliability Intelligence</span>
-          <h1>
-            <Shield size={24} color="#38bdf8" aria-hidden="true" />
-            CASTGUARD Operations Console
-          </h1>
-          <p className="brand-lockup__sub">
-            Decision-support reliability layer evaluating when NWP guidance warrants extra scrutiny.
-          </p>
+    <div>
+      <header className="site-header">
+        <a className="site-brand" href="#overview">
+          <Shield size={18} aria-hidden="true" />
+          Castguard <span className="brand-index">/ RESEARCH</span>
+        </a>
+        <span className="header-description">
+          An investigation into forecast reliability · Team HexArk
+        </span>
+        <div className="header-actions">
+          <a className="header-link" href="#data">
+            Explore the data <ArrowDown size={13} aria-hidden="true" />
+          </a>
         </div>
       </header>
 
-      <OverviewBar
-        response={activeResponse}
-        health={health}
-        backendError={backendError}
-        origin={origin}
-        isStale={isStale}
-      />
+      <nav
+        className={`chapter-rail ${activeChapter === 'data' ? 'on-blue' : ''}`}
+        aria-label="Research chapters"
+      >
+        {CHAPTER_LINKS.map(([id, num, label]) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            className={activeChapter === id ? 'active' : undefined}
+            aria-label={`${num}: ${label}`}
+          >
+            {num}
+          </a>
+        ))}
+      </nav>
 
-      <FilterToolbar
-        origin={origin}
-        onOriginChange={(nextOrigin) => {
-          setFilters(DEFAULT_FILTERS);
-          setOrigin(nextOrigin);
-        }}
-        cases={cases}
-        selectedCaseId={selectedCaseId}
-        onCaseChange={(caseId) => {
-          setSelectedCaseId(caseId);
-        }}
-        previewScenarios={MOCKED_PREVIEW_SCENARIOS}
-        selectedPreviewId={selectedPreviewId}
-        onPreviewChange={setSelectedPreviewId}
-        filters={filters}
-        onFilterChange={setFilters}
-        availableVariables={availableVariables}
-        availableProviders={availableProviders}
-        availableProducts={availableProducts}
-        onRefresh={() => {
-          if (origin === 'SYNTHETIC_REPLAY_LIVE_API') {
-            void loadLiveReplay(selectedCaseId);
-          }
-        }}
-        loading={loading}
-      />
-
-      {origin === 'SYNTHETIC_REPLAY_LIVE_API' && backendError && (
-        <BackendErrorAlert
-          message={backendError}
-          onRetry={() => void loadLiveReplay(selectedCaseId)}
-          onSwitchToPreview={() => setOrigin('MOCKED_UI_PREVIEW')}
+      <main>
+        <HeroStudy
+          issueTime={activeResponse?.issue_time}
+          lat={activeResponse?.location.lat}
+          lon={activeResponse?.location.lon}
         />
-      )}
 
-      {isStale && activeResponse && <StaleDataBanner issueTime={activeResponse.issue_time} />}
+        <section className="data-lab chapter" id="data" aria-label="CASTGUARD Operations Console">
+          <div className="lab-topline">
+            <span>01 / THE DATA WORKSPACE</span>
+            <span className="lab-mode-dot">
+              <i />
+              {origin === 'MOCKED_UI_PREVIEW' ? 'MOCKED UI PREVIEW MODE' : 'SYNTHETIC REPLAY API'}
+            </span>
+          </div>
 
-      {loading ? (
-        <LoadingDashboardSkeleton />
-      ) : allItems.length === 0 ? null : !activeItem || !activeResponse ? (
-        <EmptyFilterState onReset={() => setFilters(DEFAULT_FILTERS)} />
-      ) : (
-        <main style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <section className="dashboard-grid">
-            <ReliabilityCard
-              response={activeResponse}
-              providerLabel={providerLabel}
-              productLabel={productLabel}
-              forecastValueLabel={forecastValueLabel}
-            />
-            <BasinMap
-              response={activeResponse}
-              allResponses={filteredItems.map((i) => i.response)}
-              onSelectCase={(caseId) => {
-                const match = filteredItems.find((i) => i.response.case_id === caseId);
-                if (match) handleSelectItem(match.id);
-              }}
-            />
-          </section>
+          <AdvisoryBanner origin={origin} fixtureType={fixtureType} health={health} />
 
-          <CaseComparisonTable
-            items={filteredItems}
-            totalCount={allItems.length}
-            selectedId={activeItem.id}
-            onSelect={handleSelectItem}
+          <div className="lab-title-row">
+            <div>
+              <h1>
+                The evidence.
+                <br />
+                <span>In full resolution.</span>
+              </h1>
+              <p className="lab-title-sub">
+                CASTGUARD Operations Console — Forecast Reliability Intelligence
+              </p>
+            </div>
+            <div className="lab-title-aside">
+              Inspect issue-time inputs, review calibrated or demo reliability states, and verify
+              every reason code back to source provenance.
+              <br />
+              <a href="#response">FULL DATA RECORD ↓</a>
+            </div>
+          </div>
+
+          <OverviewBar
+            response={activeResponse}
+            health={health}
+            backendError={backendError}
+            origin={origin}
+            isStale={isStale}
           />
 
-          <section className="dashboard-grid">
-            <EvidencePanel response={activeResponse} />
-            <ProvenancePanel response={activeResponse} />
-          </section>
+          <FilterToolbar
+            origin={origin}
+            onOriginChange={(nextOrigin) => {
+              setFilters(DEFAULT_FILTERS);
+              setOrigin(nextOrigin);
+            }}
+            cases={cases}
+            selectedCaseId={selectedCaseId}
+            onCaseChange={(caseId) => setSelectedCaseId(caseId)}
+            previewScenarios={MOCKED_PREVIEW_SCENARIOS}
+            selectedPreviewId={selectedPreviewId}
+            onPreviewChange={setSelectedPreviewId}
+            filters={filters}
+            onFilterChange={setFilters}
+            availableVariables={availableVariables}
+            availableProviders={availableProviders}
+            availableProducts={availableProducts}
+            onRefresh={() => {
+              if (origin === 'SYNTHETIC_REPLAY_LIVE_API') {
+                void loadLiveReplay(selectedCaseId);
+              }
+            }}
+            loading={loading}
+          />
 
-          <ChartsPanel response={activeResponse} />
-        </main>
-      )}
+          {origin === 'SYNTHETIC_REPLAY_LIVE_API' && backendError && (
+            <BackendErrorAlert
+              message={backendError}
+              onRetry={() => void loadLiveReplay(selectedCaseId)}
+              onSwitchToPreview={() => setOrigin('MOCKED_UI_PREVIEW')}
+            />
+          )}
 
-      <footer className="footer-disclaimer">
-        <span>
-          CASTGUARD complements official forecasts and hydrological warnings. Future verification
-          is used solely for post-hoc evaluation and never enters t0 scoring.
-        </span>
-        <span className="mono">Branch: feature/aditya-frontend-ui · Owner: Aditya (P4)</span>
-      </footer>
+          {isStale && activeResponse && <StaleDataBanner issueTime={activeResponse.issue_time} />}
+
+          {loading ? (
+            <LoadingDashboardSkeleton />
+          ) : allItems.length === 0 ? null : !activeItem || !activeResponse ? (
+            <EmptyFilterState onReset={() => setFilters(DEFAULT_FILTERS)} />
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              <section className="dashboard-grid">
+                <ReliabilityCard
+                  response={activeResponse}
+                  providerLabel={providerLabel}
+                  productLabel={productLabel}
+                  forecastValueLabel={forecastValueLabel}
+                />
+                <EvidencePanel response={activeResponse} />
+              </section>
+
+              <BasinMap
+                response={activeResponse}
+                allResponses={filteredItems.map((i) => i.response)}
+                onSelectCase={(caseId) => {
+                  const match = filteredItems.find((i) => i.response.case_id === caseId);
+                  if (match) handleSelectItem(match.id);
+                }}
+              />
+
+              <CaseComparisonTable
+                items={filteredItems}
+                totalCount={allItems.length}
+                selectedId={activeItem.id}
+                onSelect={handleSelectItem}
+              />
+
+              <ChartsPanel response={activeResponse} />
+            </div>
+          )}
+        </section>
+
+        {activeResponse && <ProvenancePanel response={activeResponse} />}
+
+        <ResearchSections />
+      </main>
     </div>
   );
 }

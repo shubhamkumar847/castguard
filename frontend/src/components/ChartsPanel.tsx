@@ -37,7 +37,6 @@ export function ChartsPanel({ response }: ChartsPanelProps) {
     typeof features.model_disagreement === 'number' ? features.model_disagreement : 0;
   const ood = typeof features.ood_score === 'number' ? features.ood_score : 0;
 
-  // Illustrative cycle context anchored at active t0; withheld on ABSTAIN.
   const cycleLabels = ['t0 - 24h', 't0 - 12h', 't0 (Active)', 't0 + 12h (Projected)'];
   const activeScore = pBust.withheld ? null : Number((response.p_bust ?? 0).toFixed(2));
   const trajectorySeries = pBust.withheld
@@ -50,8 +49,8 @@ export function ChartsPanel({ response }: ChartsPanelProps) {
       {
         label: 'P(BUST) — Forecast-Error Probability',
         data: trajectorySeries,
-        borderColor: '#38bdf8',
-        backgroundColor: 'rgba(56, 189, 248, 0.25)',
+        borderColor: '#ffffff',
+        backgroundColor: 'rgba(255, 255, 255, 0.28)',
         tension: 0.25,
         spanGaps: false,
         pointRadius: 5,
@@ -66,16 +65,16 @@ export function ChartsPanel({ response }: ChartsPanelProps) {
       y: {
         min: 0,
         max: 1,
-        ticks: { color: '#94a3b8' },
-        grid: { color: 'rgba(148,163,184,0.12)' },
+        ticks: { color: '#c4bcff' },
+        grid: { color: 'rgba(255,255,255,0.14)' },
       },
       x: {
-        ticks: { color: '#94a3b8' },
-        grid: { color: 'rgba(148,163,184,0.08)' },
+        ticks: { color: '#c4bcff' },
+        grid: { color: 'rgba(255,255,255,0.08)' },
       },
     },
     plugins: {
-      legend: { labels: { color: '#e2e8f0' } },
+      legend: { labels: { color: '#ffffff' } },
     },
   };
 
@@ -85,14 +84,14 @@ export function ChartsPanel({ response }: ChartsPanelProps) {
       {
         label: 'Observed at t0',
         data: [spread, disagreement, ood],
-        backgroundColor: ['#38bdf8', '#f59e0b', '#a78bfa'],
-        borderRadius: 6,
+        backgroundColor: ['#ffffff', '#fde68a', '#ddd6fe'],
+        borderRadius: 0,
       },
       {
         label: 'Prototype Safety Trigger',
         data: [1.5, 2.0, 0.8],
-        backgroundColor: 'rgba(148, 163, 184, 0.28)',
-        borderRadius: 6,
+        backgroundColor: 'rgba(255, 255, 255, 0.28)',
+        borderRadius: 0,
       },
     ],
   };
@@ -103,16 +102,16 @@ export function ChartsPanel({ response }: ChartsPanelProps) {
     scales: {
       y: {
         beginAtZero: true,
-        ticks: { color: '#94a3b8' },
-        grid: { color: 'rgba(148,163,184,0.12)' },
+        ticks: { color: '#c4bcff' },
+        grid: { color: 'rgba(255,255,255,0.14)' },
       },
       x: {
-        ticks: { color: '#94a3b8' },
-        grid: { color: 'rgba(148,163,184,0.08)' },
+        ticks: { color: '#c4bcff' },
+        grid: { color: 'rgba(255,255,255,0.08)' },
       },
     },
     plugins: {
-      legend: { labels: { color: '#e2e8f0' } },
+      legend: { labels: { color: '#ffffff' } },
     },
   };
 
@@ -123,7 +122,7 @@ export function ChartsPanel({ response }: ChartsPanelProps) {
           <div>
             <h2 className="card__title">Cycle Reliability Trajectory</h2>
             <p className="card__subtitle">
-              Active t0 point paired with illustrative prior-cycle context (null = withheld/unissued)
+              Active t0 point paired with illustrative prior-cycle context (null = withheld)
             </p>
           </div>
           <span className="pill pill--mocked">ILLUSTRATIVE CONTEXT</span>
@@ -136,9 +135,9 @@ export function ChartsPanel({ response }: ChartsPanelProps) {
       <article className="card">
         <div className="card__header">
           <div>
-            <h2 className="card__title">Source & Signal Comparison</h2>
+            <h2 className="card__title">Signal vs Prototype Thresholds</h2>
             <p className="card__subtitle">
-              Active diagnostic features against deterministic prototype thresholds
+              Active diagnostic features against deterministic prototype triggers
             </p>
           </div>
           <span className="pill pill--synthetic">SYNTHETIC THRESHOLDS</span>
