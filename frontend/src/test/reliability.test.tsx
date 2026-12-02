@@ -239,4 +239,55 @@ describe('CASTGUARD Full Specification (§1–§6) Verification', () => {
     window.history.replaceState({}, '', '/?api=http://user:pass@127.0.0.1:8000');
     expect(resolveApiBase()).toBe('');
   });
+
+  it('activates non-technical Kishan Mode with plain IST guidance across languages and exits cleanly', async () => {
+    const sample = makeResponse({ state: 'CAUTION', p_bust: null });
+
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = String(input);
+      if (url.endsWith('/api/v1/health')) {
+        return new Response(JSON.stringify(SYNTHETIC_HEALTH), { status: 200 });
+      }
+      if (url.endsWith('/api/v1/cases')) {
+        return new Response(JSON.stringify({ cases: ['demo-001'] }), { status: 200 });
+      }
+      return new Response(JSON.stringify(sample), { status: 200 });
+    });
+
+    render(<App />);
+    await waitFor(() => {
+      expect(screen.getByTestId('reliability-badge')).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByTestId('kishan-mode-toggle'));
+
+    expect(screen.getByTestId('kishan-mode-shell')).toBeInTheDocument();
+    expect(screen.getByTestId('permanent-mode-badge')).toHaveTextContent('SIMPLE FARMER VIEW');
+    expect(screen.getByTestId('kishan-reliability-badge')).toHaveTextContent(
+      'Cannot check reliably yet (Demo)',
+    );
+    expect(screen.getByTestId('kishan-advice-box')).toHaveTextContent(
+      /Check your local IMD \/ Block agriculture or Panchayat/i,
+    );
+    // Technical nav tabs are hidden in Kishan Mode so non-technical users aren't overwhelmed
+    expect(screen.queryByRole('button', { name: 'Provenance' })).not.toBeInTheDocument();
+
+    // Check past rainfall example inside Kishan Mode
+    fireEvent.change(screen.getByLabelText(/Choose a check/i), {
+      target: { value: VERIFIED_SMOKE_OPTION_ID },
+    });
+    expect(screen.getByText(/42\.4 mm/i)).toBeInTheDocument();
+    expect(screen.getByText(/43\.5 mm/i)).toBeInTheDocument();
+
+    // Switch to Bengali in Kishan Mode
+    fireEvent.change(screen.getByLabelText(/Language/i), { target: { value: 'bn' } });
+    expect(screen.getByTestId('kishan-reliability-badge')).toHaveTextContent(
+      TRANSLATIONS.bn.kishan.badges.ABSTAIN.label,
+    );
+
+    // Exit Kishan Mode and confirm workstation navigation tabs return
+    fireEvent.click(screen.getByTestId('kishan-mode-toggle'));
+    expect(screen.queryByTestId('kishan-mode-shell')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Provenance/i })).toBeInTheDocument();
+  });
 });

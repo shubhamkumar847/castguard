@@ -4,6 +4,7 @@ import { AppHeader } from './components/AppHeader';
 import { ScientificView } from './components/ScientificView';
 import { ScreenCaseHistory } from './components/ScreenCaseHistory';
 import { ScreenDashboard, VERIFIED_SMOKE_OPTION_ID } from './components/ScreenDashboard';
+import { ScreenKishan } from './components/ScreenKishan';
 import { ScreenMethodology } from './components/ScreenMethodology';
 import { ScreenProvenance } from './components/ScreenProvenance';
 import {
@@ -38,8 +39,16 @@ function resolveInitialScreen(): AppScreen {
   return 'dashboard';
 }
 
+function resolveInitialKishanMode(): boolean {
+  if (typeof window === 'undefined') {
+    return false;
+  }
+  return new URLSearchParams(window.location.search).get('mode')?.trim().toLowerCase() === 'kishan';
+}
+
 export function App() {
   const [activeScreen, setActiveScreen] = useState<AppScreen>(() => resolveInitialScreen());
+  const [kishanMode, setKishanMode] = useState<boolean>(() => resolveInitialKishanMode());
   const [largeText, setLargeText] = useState<boolean>(false);
   const [highContrast, setHighContrast] = useState<boolean>(false);
   const [language, setLanguage] = useState<LanguageCode>(() => resolveInitialLanguage());
@@ -129,6 +138,7 @@ export function App() {
   }, [runCheck]);
 
   const switchScreen = useCallback((screen: AppScreen) => {
+    setKishanMode(false);
     setActiveScreen(screen);
     if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -162,6 +172,8 @@ export function App() {
         onLanguageChange={setLanguage}
         activeScreen={activeScreen}
         onScreenChange={switchScreen}
+        kishanMode={kishanMode}
+        onToggleKishanMode={() => setKishanMode((v) => !v)}
         largeText={largeText}
         onToggleLargeText={() => setLargeText((v) => !v)}
         highContrast={highContrast}
@@ -170,8 +182,8 @@ export function App() {
       />
 
       <main className="page-shell">
-        {activeScreen === 'dashboard' && (
-          <ScreenDashboard
+        {kishanMode ? (
+          <ScreenKishan
             health={health}
             cases={cases}
             selectedRecordId={selectedRecordId}
@@ -181,33 +193,51 @@ export function App() {
             error={error}
             emptyCases={emptyCases}
             response={response}
+            onExitKishanMode={() => setKishanMode(false)}
             t={t}
           />
-        )}
+        ) : (
+          <>
+            {activeScreen === 'dashboard' && (
+              <ScreenDashboard
+                health={health}
+                cases={cases}
+                selectedRecordId={selectedRecordId}
+                onSelectRecord={handleSelectRecord}
+                onRefresh={handleRefresh}
+                loading={loading}
+                error={error}
+                emptyCases={emptyCases}
+                response={response}
+                t={t}
+              />
+            )}
 
-        {activeScreen === 'history' && (
-          <ScreenCaseHistory cases={cases} activeResponse={response} health={health} />
-        )}
+            {activeScreen === 'history' && (
+              <ScreenCaseHistory cases={cases} activeResponse={response} health={health} />
+            )}
 
-        {activeScreen === 'provenance' && <ScreenProvenance activeResponse={response} />}
+            {activeScreen === 'provenance' && <ScreenProvenance activeResponse={response} />}
 
-        {activeScreen === 'methodology' && <ScreenMethodology />}
+            {activeScreen === 'methodology' && <ScreenMethodology />}
 
-        {activeScreen === 'research' && (
-          <ScientificView
-            health={health}
-            cases={cases}
-            selectedCaseId={selectedReplayId}
-            onCaseChange={(id) => {
-              setSelectedReplayId(id);
-              void runCheck(id);
-            }}
-            onRefreshBackend={() => void runCheck(selectedReplayId)}
-            loading={loading}
-            error={error}
-            response={response}
-            onBackToFarmer={() => switchScreen('dashboard')}
-          />
+            {activeScreen === 'research' && (
+              <ScientificView
+                health={health}
+                cases={cases}
+                selectedCaseId={selectedReplayId}
+                onCaseChange={(id) => {
+                  setSelectedReplayId(id);
+                  void runCheck(id);
+                }}
+                onRefreshBackend={() => void runCheck(selectedReplayId)}
+                loading={loading}
+                error={error}
+                response={response}
+                onBackToFarmer={() => switchScreen('dashboard')}
+              />
+            )}
+          </>
         )}
       </main>
 
@@ -216,25 +246,27 @@ export function App() {
           <div>
             <strong>CASTGUARD</strong> synthetic replay prototype · Advisory only · Branch:{' '}
             <code>feature/aditya-frontend-ui</code>
-            <div className="footer-meta-row" style={{ marginTop: '4px' }}>
-              <span>
-                Model: <strong>deterministic_safety_demo (NOT_A_TRAINED_MODEL)</strong>
-              </span>
-              <span>
-                Archive: <strong>dataset_v1 (1,220 clean days)</strong>
-              </span>
-              <span>
-                Threshold: <strong>OPEN_UNSET (ABSTAIN)</strong>
-              </span>
-            </div>
+            {!kishanMode && (
+              <div className="footer-meta-row" style={{ marginTop: '4px' }}>
+                <span>
+                  Model: <strong>deterministic_safety_demo (NOT_A_TRAINED_MODEL)</strong>
+                </span>
+                <span>
+                  Archive: <strong>dataset_v1 (1,220 clean days)</strong>
+                </span>
+                <span>
+                  Threshold: <strong>OPEN_UNSET (ABSTAIN)</strong>
+                </span>
+              </div>
+            )}
           </div>
 
           <button
             type="button"
             className="footer-version-link"
-            onClick={() => switchScreen(activeScreen === 'research' ? 'dashboard' : 'research')}
+            onClick={() => switchScreen(activeScreen === 'research' && !kishanMode ? 'dashboard' : 'research')}
           >
-            {activeScreen === 'research' ? 'Back to Dashboard' : 'Scientific Version'}
+            {activeScreen === 'research' && !kishanMode ? 'Back to Dashboard' : 'Scientific Version'}
           </button>
         </div>
       </footer>

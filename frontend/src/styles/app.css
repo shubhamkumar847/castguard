@@ -50,6 +50,8 @@ html.theme-high-contrast .glossary-item,
 html.theme-high-contrast .disclaimer-strip,
 html.theme-high-contrast .abstain-reason-box,
 html.theme-high-contrast .next-step-box,
+html.theme-high-contrast .kishan-advice-box,
+html.theme-high-contrast .imd-box,
 html.theme-high-contrast .field select,
 html.theme-high-contrast .btn,
 html.theme-high-contrast .state-pill {
@@ -61,7 +63,9 @@ html.theme-high-contrast .state-pill {
 html.theme-high-contrast .record-item,
 html.theme-high-contrast .glossary-item,
 html.theme-high-contrast .disclaimer-strip,
-html.theme-high-contrast .next-step-box {
+html.theme-high-contrast .next-step-box,
+html.theme-high-contrast .kishan-advice-box,
+html.theme-high-contrast .imd-box {
   background: #ffffff;
   color: #000000;
 }
@@ -467,6 +471,118 @@ summary:focus-visible {
   border-color: var(--noaa-gold);
   color: #0b1f36;
   font-weight: 700;
+}
+
+.chip-btn--kishan {
+  border-color: #34d399;
+}
+
+.chip-btn--kishan.chip-btn--active {
+  background: #10b981;
+  border-color: #34d399;
+  color: #052e16;
+}
+
+/* ==========================================================================
+   Kishan Mode (Zero-jargon, large-button friendly farmer layout)
+   ========================================================================== */
+.kishan-shell {
+  max-width: 780px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.kishan-hero-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.kishan-hero-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #047857;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kishan-hero-head h2 {
+  font-size: 1.25rem;
+  color: var(--noaa-dark-blue);
+}
+
+.kishan-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.kishan-btn {
+  min-height: 54px;
+  font-size: 1.08rem;
+  background: #047857;
+  border-color: #047857;
+}
+
+.kishan-btn:hover:not(:disabled) {
+  background: #065f46;
+}
+
+.kishan-question {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--noaa-dark-blue);
+}
+
+.kishan-badge {
+  font-size: 1.1rem;
+  padding: 12px 18px;
+}
+
+.kishan-summary {
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.kishan-advice-box {
+  background: #ecfdf5;
+  border: 2px solid #10b981;
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  font-size: 1.04rem;
+  color: #064e3b;
+}
+
+.kishan-info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 0;
+}
+
+.kishan-safety-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.96rem;
+}
+
+.kishan-switch-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 4px;
 }
 
 .lang-box-inline {

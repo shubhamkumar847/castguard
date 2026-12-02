@@ -2,6 +2,41 @@ import type { AppScreen, ReliabilityState } from '../types/reliability';
 
 export type LanguageCode = 'en' | 'bn' | 'hi' | 'ne';
 
+export interface KishanStrings {
+  modeButton: string;
+  exitButton: string;
+  headerBadge: string;
+  title: string;
+  subtitle: string;
+  selectLabel: string;
+  demoOptionSuffix: string;
+  pastExampleLabel: string;
+  checkButton: string;
+  question: string;
+  badges: Record<
+    ReliabilityState,
+    {
+      label: string;
+      summary: string;
+      advice: string;
+    }
+  >;
+  whyLabel: string;
+  whySynthetic: string;
+  whyPastExample: string;
+  whereLabel: string;
+  whereValue: string;
+  whenLabel: string;
+  rainLabel: string;
+  rainMissing: string;
+  rainPastPrefix: string;
+  rainPastVs: string;
+  rainPastUnit: string;
+  safetyTitle: string;
+  safetyBody: string;
+  switchBackHint: string;
+}
+
 export interface GlossaryEntry {
   term: string;
   plain: string;
@@ -63,6 +98,7 @@ export interface LanguageStrings {
   backendReasonCodes: Record<string, string>;
   glossaryTitle: string;
   glossary: GlossaryEntry[];
+  kishan: KishanStrings;
   errorTitle: string;
   errorHint: string;
   tryAgain: string;
@@ -184,6 +220,49 @@ export const TRANSLATIONS: Record<LanguageCode, LanguageStrings> = {
         technical: 'IMD daily grid date D represents 24h accumulated rainfall ending 03:00 UTC (08:30 IST) on date D, despite NetCDF metadata stamping 00:00Z.',
       },
     ],
+    kishan: {
+      modeButton: 'Kishan Mode',
+      exitButton: 'Exit Kishan Mode',
+      headerBadge: 'SIMPLE FARMER VIEW',
+      title: 'Kishan Weather Trust Helper',
+      subtitle: 'Simple guide to check if today’s rain forecast looks steady before farm work.',
+      selectLabel: 'Choose a check',
+      demoOptionSuffix: 'Demo Sample Check',
+      pastExampleLabel: 'Past Rain Example (10 Jul 2019 — near Jalpaiguri)',
+      checkButton: 'Check Now',
+      question: 'Should I trust this weather forecast for my field today?',
+      badges: {
+        TRUST: {
+          label: 'Forecast looks steady',
+          summary: 'Weather signs match each other in this check.',
+          advice: 'You can plan normal field work, and still listen to local IMD radio/TV updates.',
+        },
+        CAUTION: {
+          label: 'Be extra careful before big farm work',
+          summary: 'Weather signs do not fully agree, so actual rain may differ.',
+          advice: 'Wait for the next update before spraying fertiliser, pesticide, or harvesting.',
+        },
+        ABSTAIN: {
+          label: 'Cannot check reliably yet (Demo)',
+          summary: 'This is only a sample check — do not use it to decide farm work.',
+          advice: 'Check your local IMD / Block agriculture or Panchayat weather notice before spraying, irrigation, or harvesting.',
+        },
+      },
+      whyLabel: 'Simple reason:',
+      whySynthetic: 'Live local village trust scoring is not active yet — this screen is showing a practice sample.',
+      whyPastExample: 'This is a real past rain comparison for checking records, not today’s live village check.',
+      whereLabel: 'Place',
+      whereValue: 'One small spot near Jalpaiguri (26.5°N, 88.75°E — not the whole river basin)',
+      whenLabel: 'Time period (Local Time)',
+      rainLabel: 'Rain details',
+      rainMissing: 'Rain amount is not included in this practice sample.',
+      rainPastPrefix: 'Forecast rain:',
+      rainPastVs: '· Actual rain measured:',
+      rainPastUnit: 'mm',
+      safetyTitle: 'Important safety rule for farmers:',
+      safetyBody: 'Always follow official IMD weather and flood bulletins and local Panchayat instructions.',
+      switchBackHint: 'Want full technical tables & science data?',
+    },
     errorTitle: 'Could not reach the backend reliability service.',
     errorHint:
       'Ensure the backend API is running on port 8000, or consult Historical Verified Records & IMD official bulletins directly.',
@@ -306,6 +385,49 @@ export const TRANSLATIONS: Record<LanguageCode, LanguageStrings> = {
         technical: 'IMD দৈনিক গ্রিড তারিখ D বোঝায় ওই দিনের 03:00 UTC (08:30 IST)-তে শেষ হওয়া ২৪ ঘণ্টা।',
       },
     ],
+    kishan: {
+      modeButton: 'কিষাণ মোড',
+      exitButton: 'সাধারণ ড্যাশবোর্ডে ফিরুন',
+      headerBadge: 'সহজ কৃষক সংস্করণ',
+      title: 'কৃষক আবহাওয়া আস্থা সহায়িকা',
+      subtitle: 'মাঠের কাজের আগে আজকের বৃষ্টির পূর্বাভাস কতটা ভরসাযোগ্য তা দেখার সহজ উপায়।',
+      selectLabel: 'কোনটি দেখতে চান বাছুন',
+      demoOptionSuffix: 'অনুশীলন নমুনা',
+      pastExampleLabel: 'আগের বৃষ্টির আসল উদাহরণ (১০ জুলাই ২০১৯ — জলপাইগুড়ি)',
+      checkButton: 'এখনই যাচাই করুন',
+      question: 'আজ মাঠের কাজের জন্য কি এই আবহাওয়ার পূর্বাভাসের ওপর ভরসা করা যায়?',
+      badges: {
+        TRUST: {
+          label: 'পূর্বাভাস স্থিতিশীল মনে হচ্ছে',
+          summary: 'এই যাচাইয়ে আবহাওয়ার সংকেতগুলো মিলছে।',
+          advice: 'সাধারণ চাষের কাজ করতে পারেন, তবে সরকারি IMD খবরও দেখুন।',
+        },
+        CAUTION: {
+          label: 'বড় কাজের আগে অতিরিক্ত সতর্ক থাকুন',
+          summary: 'আবহাওয়ার সংকেতে অমিল আছে, বাস্তব বৃষ্টি ভিন্ন হতে পারে।',
+          advice: 'সার বা কীটনাশক স্প্রে ও ফসল কাটার আগে পরের আপডেটের অপেক্ষা করুন।',
+        },
+        ABSTAIN: {
+          label: 'এখনও নির্ভরযোগ্য যাচাই সম্ভব নয় (নমুনা)',
+          summary: 'এটি কেবল একটি নমুনা যাচাই — মাঠের বড় সিদ্ধান্তের জন্য ব্যবহার করবেন না।',
+          advice: 'স্প্রে, সেচ বা ফসল কাটার আগে আপনার ব্লক/পঞ্চায়েত ও সরকারি IMD আবহাওয়া বার্তা দেখুন।',
+        },
+      },
+      whyLabel: 'সহজ কারণ:',
+      whySynthetic: 'লাইভ গ্রামের আস্থা যাচাই এখনও চালু হয়নি — এটি অনুশীলন নমুনা দেখাচ্ছে।',
+      whyPastExample: 'এটি অতীতের একটি আসল বৃষ্টির তুলনা, আজকের লাইভ পূর্বাভাস নয়।',
+      whereLabel: 'স্থান',
+      whereValue: 'জলপাইগুড়ির কাছের একটি ছোট বিন্দু (সমগ্র তিস্তা অববাহিকা নয়)',
+      whenLabel: 'সময়সীমা (স্থানীয় সময়)',
+      rainLabel: 'বৃষ্টির তথ্য',
+      rainMissing: 'এই অনুশীলন নমুনায় বৃষ্টির পরিমাণ দেওয়া নেই।',
+      rainPastPrefix: 'পূর্বাভাস:',
+      rainPastVs: '· আসল বৃষ্টি:',
+      rainPastUnit: 'মিমি',
+      safetyTitle: 'কৃষকদের জন্য জরুরি পরামর্শ:',
+      safetyBody: 'সবসময় সরকারি IMD আবহাওয়া ও বন্যার সতর্কবার্তা এবং স্থানীয় প্রশাসনের নির্দেশ মেনে চলুন।',
+      switchBackHint: 'সম্পূর্ণ বৈজ্ঞানিক তথ্য ও টেবিল দেখতে চান?',
+    },
     errorTitle: 'ব্যাকএন্ড নির্ভরযোগ্যতা সেবার সাথে সংযোগ করা যায়নি।',
     errorHint:
       'পোর্ট 8000-এ ব্যাকএন্ড চালু আছে কি না দেখুন, অথবা পূর্ববর্তী যাচাইকৃত নথি ও সরকারি IMD বুলেটিন দেখুন।',
@@ -422,6 +544,49 @@ export const TRANSLATIONS: Record<LanguageCode, LanguageStrings> = {
         technical: 'IMD दैनिक तिथि D = 03:00 UTC (08:30 IST) पर समाप्त 24 घंटे।',
       },
     ],
+    kishan: {
+      modeButton: 'किसान मोड',
+      exitButton: 'सामान्य डैशबोर्ड पर जाएं',
+      headerBadge: 'सरल किसान दृश्य',
+      title: 'किसान मौसम भरोसा सहायक',
+      subtitle: 'खेती के काम से पहले आज के बारिश पूर्वानुमान की जांच करने का आसान तरीका।',
+      selectLabel: 'जांच के लिए चुनें',
+      demoOptionSuffix: 'अभ्यास नमूना',
+      pastExampleLabel: 'पिछली बारिश का असली उदाहरण (10 जुलाई 2019 — जलपाईगुड़ी)',
+      checkButton: 'अभी जांचें',
+      question: 'क्या आज खेत के काम के लिए इस मौसम पूर्वानुमान पर भरोसा किया जा सकता है?',
+      badges: {
+        TRUST: {
+          label: 'पूर्वानुमान स्थिर लग रहा है',
+          summary: 'इस जांच में मौसम के संकेत आपस में मिल रहे हैं।',
+          advice: 'आप सामान्य खेती का काम कर सकते हैं, साथ ही आधिकारिक IMD समाचार भी देखें।',
+        },
+        CAUTION: {
+          label: 'बड़े काम से पहले अतिरिक्त सावधानी रखें',
+          summary: 'मौसम संकेतों में अंतर है, वास्तविक बारिश अलग हो सकती है।',
+          advice: 'दवा/खाद छिड़काव या कटाई से पहले अगले अपडेट का इंतजार करें।',
+        },
+        ABSTAIN: {
+          label: 'अभी भरोसेमंद जांच उपलब्ध नहीं (नमूना)',
+          summary: 'यह केवल अभ्यास नमूना है — खेती का बड़ा फैसला इस पर न लें।',
+          advice: 'सिंचाई, छिड़काव या कटाई से पहले अपने ब्लॉक/पंचायत और सरकारी IMD सूचना जरूर देखें।',
+        },
+      },
+      whyLabel: 'सरल कारण:',
+      whySynthetic: 'लाइव गांव-स्तर की जांच अभी चालू नहीं है — यह केवल एक नमूना दिखा रहा है।',
+      whyPastExample: 'यह पुराने रिकॉर्ड की असली तुलना है, आज का लाइव पूर्वानुमान नहीं।',
+      whereLabel: 'स्थान',
+      whereValue: 'जलपाईगुड़ी के पास एक छोटा बिंदु (पूरा बेसिन नहीं)',
+      whenLabel: 'समय अवधि (स्थानीय समय)',
+      rainLabel: 'बारिश जानकारी',
+      rainMissing: 'इस अभ्यास नमूने में बारिश की मात्रा शामिल नहीं है।',
+      rainPastPrefix: 'अनुमानित बारिश:',
+      rainPastVs: '· वास्तविक बारिश:',
+      rainPastUnit: 'मिमी',
+      safetyTitle: 'किसानों के लिए जरूरी सलाह:',
+      safetyBody: 'हमेशा सरकारी IMD मौसम व बाढ़ सूचनाओं और स्थानीय प्रशासन का पालन करें।',
+      switchBackHint: 'पूरा तकनीकी और वैज्ञानिक डेटा देखना चाहते हैं?',
+    },
     errorTitle: 'बैकएंड सेवा से संपर्क नहीं हो सका।',
     errorHint: 'पोर्ट 8000 पर बैकएंड जांचें या ऐतिहासिक रिकॉर्ड व IMD बुलेटिन देखें।',
     tryAgain: 'पुनः प्रयास करें',
@@ -535,6 +700,49 @@ export const TRANSLATIONS: Record<LanguageCode, LanguageStrings> = {
         technical: 'IMD दैनिक मिति D = 03:00 UTC (08:30 IST) सम्मको २४ घण्टा।',
       },
     ],
+    kishan: {
+      modeButton: 'किसान मोड',
+      exitButton: 'सामान्य ड्यासबोर्डमा फर्कनुहोस्',
+      headerBadge: 'सरल किसान दृश्य',
+      title: 'किसान मौसम विश्वास सहयोगी',
+      subtitle: 'खेतको कामअघि आजको वर्षा पूर्वानुमान कत्तिको भरपर्दो छ हेर्ने सरल तरिका।',
+      selectLabel: 'जाँचको लागि छान्नुहोस्',
+      demoOptionSuffix: 'अभ्यास नमुना',
+      pastExampleLabel: 'विगतको वास्तविक वर्षा उदाहरण (१० जुलाई २०१९)',
+      checkButton: 'अहिले जाँच्नुहोस्',
+      question: 'के आज खेतको कामका लागि यो मौसम पूर्वानुमानमा भर पर्न सकिन्छ?',
+      badges: {
+        TRUST: {
+          label: 'पूर्वानुमान स्थिर देखिन्छ',
+          summary: 'यस जाँचमा मौसम संकेतहरू मिल्दोजुल्दो छन्।',
+          advice: 'सामान्य खेती काम गर्न सक्नुहुन्छ, तर आधिकारिक IMD सूचना पनि हेर्नुहोस्।',
+        },
+        CAUTION: {
+          label: 'ठूलो कामअघि थप सावधानी अपनाउनुहोस्',
+          summary: 'संकेतहरूमा भिन्नता छ, वास्तविक वर्षा फरक हुन सक्छ।',
+          advice: 'मल/विषादी छर्कने वा बाली भित्र्याउने कामअघि अर्को अपडेट पर्खनुहोस्।',
+        },
+        ABSTAIN: {
+          label: 'अहिले भरपर्दो जाँच उपलब्ध छैन (नमुना)',
+          summary: 'यो अभ्यास नमुना मात्र हो — ठूलो निर्णयका लागि प्रयोग नगर्नुहोस्।',
+          advice: 'सिँचाइ, छर्कने वा बाली भित्र्याउनुअघि स्थानीय IMD र कृषि/पञ्चायत सूचना हेर्नुहोस्।',
+        },
+      },
+      whyLabel: 'सरल कारण:',
+      whySynthetic: 'प्रत्यक्ष गाउँ-स्तर जाँच अझै सक्रिय छैन — अभ्यास नमुना देखाइँदैछ।',
+      whyPastExample: 'यो विगतको वास्तविक वर्षाको तुलना हो, आजको प्रत्यक्ष पूर्वानुमान होइन।',
+      whereLabel: 'स्थान',
+      whereValue: 'जलपाइगुडी नजिकको एउटा सानो बिन्दु (पूरा बेसिन होइन)',
+      whenLabel: 'समय अवधि (स्थानीय समय)',
+      rainLabel: 'वर्षा विवरण',
+      rainMissing: 'यस अभ्यास नमुनामा वर्षाको मात्रा राखिएको छैन।',
+      rainPastPrefix: 'अनुमानित वर्षा:',
+      rainPastVs: '· वास्तविक वर्षा:',
+      rainPastUnit: 'मिमी',
+      safetyTitle: 'किसानका लागि महत्वपूर्ण सल्लाह:',
+      safetyBody: 'सधैं आधिकारिक IMD मौसम तथा बाढी सूचना र स्थानीय प्रशासनको निर्देशन पालना गर्नुहोस्।',
+      switchBackHint: 'पूर्ण प्राविधिक र वैज्ञानिक डेटा हेर्न चाहनुहुन्छ?',
+    },
     errorTitle: 'ब्याकएन्ड सेवासँग जडान हुन सकेन।',
     errorHint: 'पोर्ट 8000 मा ब्याकएन्ड जाँच गर्नुहोस् वा ऐतिहासिक रेकर्ड हेर्नुहोस्।',
     tryAgain: 'पुनः प्रयास गर्नुहोस्',

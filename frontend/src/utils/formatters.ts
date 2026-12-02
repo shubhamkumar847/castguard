@@ -35,6 +35,24 @@ export function formatDualTimestamp(iso: string): { utc: string; ist: string } {
   return { utc, ist };
 }
 
+export function formatSimpleIstTime(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) {
+    return iso;
+  }
+  return (
+    date.toLocaleString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+      timeZone: 'Asia/Kolkata',
+    }) + ' IST'
+  );
+}
+
 export function formatPointLabel(lat?: number | null, lon?: number | null): string {
   if (typeof lat !== 'number' || typeof lon !== 'number') {
     return 'point: 26.5°N, 88.75°E';

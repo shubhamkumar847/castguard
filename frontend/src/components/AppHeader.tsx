@@ -13,6 +13,7 @@ import {
   Radio,
   ShieldAlert,
   ShieldCheck,
+  Sprout,
   Type,
   X,
 } from 'lucide-react';
@@ -27,6 +28,8 @@ interface AppHeaderProps {
   onLanguageChange: (lang: LanguageCode) => void;
   activeScreen: AppScreen;
   onScreenChange: (screen: AppScreen) => void;
+  kishanMode: boolean;
+  onToggleKishanMode: () => void;
   largeText: boolean;
   onToggleLargeText: () => void;
   highContrast: boolean;
@@ -54,6 +57,8 @@ export function AppHeader({
   onLanguageChange,
   activeScreen,
   onScreenChange,
+  kishanMode,
+  onToggleKishanMode,
   largeText,
   onToggleLargeText,
   highContrast,
@@ -72,36 +77,42 @@ export function AppHeader({
   return (
     <>
       <header className="agency-banner" role="banner">
-        <div className="agency-top-strip">
-          <div className="agency-top-left">
-            <span className="agency-seal-text">CASTGUARD WORKSTATION</span>
-            <span className="agency-divider" aria-hidden="true">
-              •
-            </span>
-            <span className="agency-sub-text">
-              IMD &amp; CWC SUPPORT PROTOTYPE (DOES NOT ISSUE FORECASTS OR WARNINGS)
-            </span>
+        {!kishanMode && (
+          <div className="agency-top-strip">
+            <div className="agency-top-left">
+              <span className="agency-seal-text">CASTGUARD WORKSTATION</span>
+              <span className="agency-divider" aria-hidden="true">
+                •
+              </span>
+              <span className="agency-sub-text">
+                IMD &amp; CWC SUPPORT PROTOTYPE (DOES NOT ISSUE FORECASTS OR WARNINGS)
+              </span>
+            </div>
+            <div className="agency-top-right">
+              <span className="agency-telemetry-chip">
+                <Radio size={11} className="telemetry-icon text-accent" aria-hidden="true" />
+                <span className="telemetry-key">POINT:</span> 26.5°N, 88.75°E (0.25°)
+              </span>
+              <span className="agency-telemetry-chip">
+                <ShieldCheck size={11} className="telemetry-icon text-accent" aria-hidden="true" />
+                <span className="telemetry-key">NWP:</span> GEFSv12 c00
+              </span>
+              <span className="agency-telemetry-chip">
+                <Activity size={11} className="telemetry-icon text-accent" aria-hidden="true" />
+                <span className="telemetry-key">P(BUST):</span> WITHHELD (ABSTAIN)
+              </span>
+            </div>
           </div>
-          <div className="agency-top-right">
-            <span className="agency-telemetry-chip">
-              <Radio size={11} className="telemetry-icon text-accent" aria-hidden="true" />
-              <span className="telemetry-key">POINT:</span> 26.5°N, 88.75°E (0.25°)
-            </span>
-            <span className="agency-telemetry-chip">
-              <ShieldCheck size={11} className="telemetry-icon text-accent" aria-hidden="true" />
-              <span className="telemetry-key">NWP:</span> GEFSv12 c00
-            </span>
-            <span className="agency-telemetry-chip">
-              <Activity size={11} className="telemetry-icon text-accent" aria-hidden="true" />
-              <span className="telemetry-key">P(BUST):</span> WITHHELD (ABSTAIN)
-            </span>
-          </div>
-        </div>
+        )}
 
         <div className="agency-main-bar">
           <div className="brand-group">
             <div className="brand-icon-wrapper">
-              <ShieldAlert size={24} className="brand-icon" aria-hidden="true" />
+              {kishanMode ? (
+                <Sprout size={24} className="brand-icon" aria-hidden="true" />
+              ) : (
+                <ShieldAlert size={24} className="brand-icon" aria-hidden="true" />
+              )}
             </div>
             <div className="brand-text-block">
               <div className="brand-title-row">
@@ -111,7 +122,11 @@ export function AppHeader({
                   role="status"
                   data-testid="permanent-mode-badge"
                 >
-                  {isSynthetic ? t.modeSyntheticBadge : t.modeValidatedBadge}
+                  {kishanMode
+                    ? t.kishan.headerBadge
+                    : isSynthetic
+                      ? t.modeSyntheticBadge
+                      : t.modeValidatedBadge}
                 </span>
               </div>
               <span className="brand-subtitle">{t.subtitle}</span>
@@ -123,47 +138,63 @@ export function AppHeader({
               <span className={`status-dot ${isOnline ? '' : 'offline'}`} aria-hidden="true" />
               <span>{isOnline ? 'GATEWAY LIVE' : 'GATEWAY OFFLINE'}</span>
             </span>
-            <span className="status-badge status-utc">
-              <Clock size={13} color="#02bfe7" aria-hidden="true" />
-              <span>UTC:</span> {utcClock || '--:--:--'}
-              <span>· IST:</span> {istClock || '--:--'}
-            </span>
+            {!kishanMode && (
+              <span className="status-badge status-utc">
+                <Clock size={13} color="#02bfe7" aria-hidden="true" />
+                <span>UTC:</span> {utcClock || '--:--:--'}
+                <span>· IST:</span> {istClock || '--:--'}
+              </span>
+            )}
           </div>
         </div>
       </header>
 
       <nav className="dropdown-nav" aria-label="CASTGUARD sections">
-        <div className="mobile-nav-header">
-          <button
-            type="button"
-            className="mobile-menu-btn"
-            onClick={() => setMobileMenuOpen((v) => !v)}
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? <X size={17} /> : <Menu size={17} />}
-            <span>Workstation Navigation</span>
-          </button>
-          <span className="mobile-current-view">{t.nav[activeScreen]}</span>
-        </div>
-
-        <div className={`nav-items-container ${mobileMenuOpen ? 'mobile-open' : ''}`}>
-          <div className="nav-tabs-strip">
-            {SCREEN_CONFIG.map(({ id, Icon, badge }) => (
-              <button
-                key={id}
-                type="button"
-                className={`nav-tab ${activeScreen === id ? 'nav-tab--active' : ''}`}
-                aria-current={activeScreen === id ? 'page' : undefined}
-                onClick={() => handleSelectScreen(id)}
-              >
-                <Icon size={15} className="nav-tab-icon" aria-hidden="true" />
-                <span>{t.nav[id]}</span>
-                {badge && <span className="nav-badge">{badge}</span>}
-              </button>
-            ))}
+        {!kishanMode && (
+          <div className="mobile-nav-header">
+            <button
+              type="button"
+              className="mobile-menu-btn"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X size={17} /> : <Menu size={17} />}
+              <span>Workstation Navigation</span>
+            </button>
+            <span className="mobile-current-view">{t.nav[activeScreen]}</span>
           </div>
+        )}
+
+        <div className={`nav-items-container ${kishanMode || mobileMenuOpen ? 'mobile-open' : ''}`}>
+          {!kishanMode && (
+            <div className="nav-tabs-strip">
+              {SCREEN_CONFIG.map(({ id, Icon, badge }) => (
+                <button
+                  key={id}
+                  type="button"
+                  className={`nav-tab ${activeScreen === id ? 'nav-tab--active' : ''}`}
+                  aria-current={activeScreen === id ? 'page' : undefined}
+                  onClick={() => handleSelectScreen(id)}
+                >
+                  <Icon size={15} className="nav-tab-icon" aria-hidden="true" />
+                  <span>{t.nav[id]}</span>
+                  {badge && <span className="nav-badge">{badge}</span>}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div className="nav-utilities-group">
+            <button
+              type="button"
+              className={`chip-btn chip-btn--kishan ${kishanMode ? 'chip-btn--active' : ''}`}
+              aria-pressed={kishanMode}
+              data-testid="kishan-mode-toggle"
+              onClick={onToggleKishanMode}
+            >
+              <Sprout size={14} aria-hidden="true" />
+              {kishanMode ? t.kishan.exitButton : t.kishan.modeButton}
+            </button>
             <button
               type="button"
               className={`chip-btn ${largeText ? 'chip-btn--active' : ''}`}
