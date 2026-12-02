@@ -1,0 +1,79 @@
+{
+  "manifest_version": "1.0",
+  "generated_utc": "2026-12-02T18:00:00Z",
+  "project": "CASTGUARD",
+  "gate_status": "PROVISIONAL_POINT_SCALE_SMOKE_TEST_ONLY_NOT_PASSED",
+  "model_training_status": "NOT_AUTHORIZED",
+  "bust_threshold_status": "OPEN_UNSET",
+  "skill_claimed": false,
+  "candidate_pairing": {
+    "forecast": "NOAA GEFSv12 retrospective reforecast control member c00 total precipitation (APCP / tp, kg m^-2 = mm)",
+    "verification": "IMD 0.25-deg daily gridded rainfall (ind2019_rfp25.nc, RAINFALL, mm)",
+    "spatial_support": "Single nearest 0.25-deg grid cell (26.5 N, 88.75 E) for provisional point-scale smoke test only; NOT a Teesta basin average"
+  },
+  "raw_artifacts": [
+    {
+      "id": "imd_2019_rfp25",
+      "local_gitignored_path": "data/raw/imd/ind2019_rfp25.nc",
+      "source_url": "https://www.imdpune.gov.in/cmpg/Griddata/RF25.php",
+      "source_page_url": "https://www.imdpune.gov.in/cmpg/Griddata/Rainfall_25_NetCDF.html",
+      "documentation_url": "https://developers.google.com/earth-engine/datasets/catalog/IMD_RAINFALL",
+      "http_method": "POST",
+      "request_payload": "RF25=2019",
+      "http_status": 200,
+      "content_disposition": "attachment; filename=RF25/ind2019_rfp25.nc",
+      "size_bytes": 25431832,
+      "sha256": "c551c563b3514d492a2de94c706c1c254d5826656738b4a8e7dbd83841344a5b",
+      "file_format": "NetCDF-3 classic (CDF\\x01), created by FERRET V6.82 20-Feb-26, CF-1.0",
+      "missing_value": -999.0,
+      "time_convention_note": "File TIME variable encodes midnight UTC date stamps (days since 1900-12-31 00:00:00; 43291.0 -> 2019-07-11T00:00:00Z) without time_bounds or cell_methods; official IMD/GEE documentation defines YYYY-MM-DD as 24h ending 08:30 IST (03:00 UTC) on that date.",
+      "access_terms": "Cite Pai et al. (2014), MAUSAM 65(1), 1-18; IMD disclaimer; GEE catalog notes non-commercial terms."
+    },
+    {
+      "id": "noaa_gefsv12_2019071000_c00_grib2",
+      "local_gitignored_path": "data/raw/gefsv12/2019071000/c00/apcp_sfc_2019071000_c00.grib2",
+      "source_url": "https://noaa-gefs-retrospective.s3.amazonaws.com/GEFSv12/reforecast/2019/2019071000/c00/Days:1-10/apcp_sfc_2019071000_c00.grib2",
+      "http_method": "GET",
+      "http_status": 200,
+      "size_bytes": 28169736,
+      "sha256": "d237fba3be2523c5542c8c6e3c9e1ae20646760f40091b3ce83f993699d98f9a",
+      "file_format": "WMO GRIB2 (DRT 5.3 complex packing + 2nd-order spatial differencing, PDT 4.11)",
+      "access_terms": "NOAA Open Data Dissemination (NODD): public open data, attribution requested, no implied endorsement."
+    },
+    {
+      "id": "noaa_gefsv12_2019071000_c00_idx",
+      "local_gitignored_path": "data/raw/gefsv12/2019071000/c00/apcp_sfc_2019071000_c00.grib2.idx",
+      "source_url": "https://noaa-gefs-retrospective.s3.amazonaws.com/GEFSv12/reforecast/2019/2019071000/c00/Days:1-10/apcp_sfc_2019071000_c00.grib2.idx",
+      "http_method": "GET",
+      "http_status": 200,
+      "size_bytes": 5962,
+      "sha256": "00b104a81475152c27e8cf3b9819a2d7cee79929fd145248b67579eadae02aae",
+      "file_format": "Text byte-offset GRIB2 index sidecar (80 messages)"
+    }
+  ],
+  "decoder_verification": {
+    "windows_host_blocker": "Windows Application Control policy blocked newly installed binaries in .venv (_netCDF4, _cffi_backend, unicodedata, grib_ls.exe) and pre-existing env_eccodes (_multiarray_umath); policy was not bypassed.",
+    "imd_decoder": "scipy.io.netcdf_file (base Python, NetCDF-3 classic)",
+    "gefs_custom_decoder": "Pure-Python WMO GRIB2 DRT 5.3 + NumPy (scripts/run_real_alignment_smoke.py)",
+    "gefs_standard_crosscheck": {
+      "tool": "ECMWF ecCodes 2.50.0 / python-eccodes 2.50.0 in WSL2 Ubuntu (~/.venvs/eccodes)",
+      "messages_compared": "1..10 (0-3h through 24-30h)",
+      "grid_points_per_message": 1038240,
+      "max_abs_diff_all_messages": 0.0,
+      "allclose_1e_12": true
+    }
+  },
+  "provisional_smoke_test_result": {
+    "output_gitignored_path": "data/processed/real_alignment_smoke_20190710_c00.json",
+    "case_id": "smoke-2019071000-c00-pt-26.5N-88.75E",
+    "forecast_issue_time_utc": "2019-07-10T00:00:00Z",
+    "valid_period_utc": "2019-07-10T03:00:00Z/2019-07-11T03:00:00Z",
+    "grid_cell": { "lat": 26.5, "lon": 88.75 },
+    "forecast_value_mm": 42.39,
+    "observed_value_mm": 43.4558,
+    "continuous_error_mm": -1.0658,
+    "bust_label": null,
+    "p_bust": null,
+    "abstained": true
+  }
+}

@@ -92,10 +92,14 @@ def _assert_matches_response_schema(testcase: unittest.TestCase, resp: dict) -> 
         testcase.assertIsNone(resp["p_bust"])
         testcase.assertIs(resp["abstained"], True)
     else:
-        testcase.assertIsInstance(resp["p_bust"], (int, float))
-        testcase.assertNotIsInstance(resp["p_bust"], bool)
-        testcase.assertGreaterEqual(resp["p_bust"], 0.0)
-        testcase.assertLessEqual(resp["p_bust"], 1.0)
+        testcase.assertIn("p_bust", resp)
+        if resp["p_bust"] is not None:
+            testcase.assertIsInstance(resp["p_bust"], (int, float))
+            testcase.assertNotIsInstance(resp["p_bust"], bool)
+            testcase.assertGreaterEqual(resp["p_bust"], 0.0)
+            testcase.assertLessEqual(resp["p_bust"], 1.0)
+        if resp["evidence"] and resp["evidence"][0].get("fixture_type") == "SYNTHETIC_REPLAY_ONLY":
+            testcase.assertIsNone(resp["p_bust"])
         testcase.assertIs(resp["abstained"], False)
 
     testcase.assertIsInstance(resp["evidence"], list)
@@ -125,7 +129,7 @@ class SyntheticReplayScoringTests(unittest.TestCase):
         )
         result = score_case(case)
         self.assertEqual(result["state"], "TRUST")
-        self.assertEqual(result["p_bust"], 0.20)
+        self.assertIsNone(result["p_bust"])
         self.assertFalse(result["abstained"])
         self.assertTrue(result["advisory_only"])
         self.assertEqual(result["reason_codes"], ["NO_ELEVATED_SIGNAL"])
@@ -141,7 +145,7 @@ class SyntheticReplayScoringTests(unittest.TestCase):
         )
         result = score_case(case)
         self.assertEqual(result["state"], "CAUTION")
-        self.assertEqual(result["p_bust"], 0.65)
+        self.assertIsNone(result["p_bust"])
         self.assertFalse(result["abstained"])
         self.assertEqual(result["reason_codes"], ["ELEVATED_DISAGREEMENT"])
 
@@ -156,7 +160,7 @@ class SyntheticReplayScoringTests(unittest.TestCase):
         )
         result = score_case(case)
         self.assertEqual(result["state"], "CAUTION")
-        self.assertEqual(result["p_bust"], 0.65)
+        self.assertIsNone(result["p_bust"])
         self.assertFalse(result["abstained"])
         self.assertEqual(result["reason_codes"], ["ELEVATED_DISAGREEMENT"])
 
@@ -373,7 +377,7 @@ class HttpApiTests(unittest.TestCase):
         self.assertEqual(status_trust, 200)
         _assert_matches_response_schema(self, trust)
         self.assertEqual(trust["state"], "TRUST")
-        self.assertEqual(trust["p_bust"], 0.20)
+        self.assertIsNone(trust["p_bust"])
         self.assertTrue(trust["advisory_only"])
 
         status_caution, _, caution = _http_request(
@@ -384,7 +388,7 @@ class HttpApiTests(unittest.TestCase):
         self.assertEqual(status_caution, 200)
         _assert_matches_response_schema(self, caution)
         self.assertEqual(caution["state"], "CAUTION")
-        self.assertEqual(caution["p_bust"], 0.65)
+        self.assertIsNone(caution["p_bust"])
         self.assertTrue(caution["advisory_only"])
 
         status_abstain, _, abstain = _http_request(

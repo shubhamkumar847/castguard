@@ -55,14 +55,15 @@ def evaluate_reliability(features: dict[str, Any]) -> ScoringResult:
     ensemble_spread = _to_float(features.get("ensemble_spread", 0.0), "ensemble_spread")
     model_disagreement = _to_float(features.get("model_disagreement", 0.0), "model_disagreement")
     if ensemble_spread >= 1.5 or model_disagreement >= 2.0:
+        # Synthetic mode withholds p_bust (null) because no trained model exists.
         return ScoringResult(
             state="CAUTION",
-            p_bust=0.65,
+            p_bust=None,
             reason_codes=("ELEVATED_DISAGREEMENT",),
         )
 
     return ScoringResult(
         state="TRUST",
-        p_bust=0.20,
+        p_bust=None,
         reason_codes=("NO_ELEVATED_SIGNAL",),
     )

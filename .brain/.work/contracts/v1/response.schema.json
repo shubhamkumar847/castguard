@@ -11,6 +11,7 @@
     "variable",
     "location",
     "state",
+    "p_bust",
     "abstained",
     "advisory_only",
     "evidence",
@@ -119,7 +120,10 @@
   "else": {
     "properties": {
       "p_bust": {
-        "type": "number",
+        "type": [
+          "number",
+          "null"
+        ],
         "minimum": 0,
         "maximum": 1
       },
