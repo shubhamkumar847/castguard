@@ -1,0 +1,38 @@
+{
+  "package_version": "5.9_artifact_packager_v1",
+  "bundle_id": "synth_validation_v0_1_0",
+  "created_at_utc": "2026-12-02T20:18:25.621680+00:00",
+  "is_synthetic_non_production": true,
+  "feature_schema_version": "4.7_feature_schema_v1",
+  "target_version": "4.1_target_spec_v1",
+  "label_version": "4.4_label_schema_v1",
+  "split_policy_version": "5.1_chronological_split_v1",
+  "config_digest": "d7e3f915142d5bad5d3e5f8bb63b4ed8ebf71975db1f2656aaf1795e01a71a3e",
+  "split_manifest_sha256": "3f38f1dbba4e86e37233b97f7eeed7350fd5cb2dfb8620e1a08f7cc2ab28c400",
+  "base_model_sha256": "c72077be4aeb64f917d56219bee4906a819dc54aa98e0f2b72e73450e760fd82",
+  "calibrator_sha256": "5bb31f9d082f0f62d3798d8fcca67d6fc54ffe177a9170761be5774eb976ccb7",
+  "comparison_report_sha256": "6fa8e6e40a3daa4b03d3e4445a36bcd96e6ee777bace184efc302960d4ad40cb",
+  "calibration_review_sha256": "13b50c00d27a1c7cea3dc0e332e43b4637adca02296f4236132710aa4bed7714",
+  "random_seed": 42,
+  "dependency_versions": {
+    "lightgbm": "4.7.0",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "yaml": "6.0.4"
+  },
+  "file_checksums": {
+    "split_manifest.json": "695296064dd0890e6129acf322fee84b96895c3d540639dc5e96cb1eaa9758fb",
+    "historical_baseline.json": "ea7e75f3eb49a709ff8864db146ea2f8326696fb600fc75597446f530f2585d5",
+    "spread_only_baseline.json": "2277ec058cf8c0701aa86a70fcf9311f4c1728ac3138fc9043a61bac3ee982c6",
+    "lightgbm_model.json": "c1cd13633d92ab1e8c0d4728b896fc6251d51983c1890828ba26ef1eae26b48e",
+    "lightgbm_booster.txt": "f288c2f64f7554e1fae4709bbfd499079d727a9234559e8b3b40fa427f7957b5",
+    "calibrator.json": "b3823903320578e3e63d9e018c3dc01811223b22c043a2ad1f89ba361aa60ef1",
+    "model_comparison_report.json": "1f3913e9c4d965aafbe8db8b786d044d9a254d1ad0ff7a65089a4697d37cf49e",
+    "calibration_review.json": "a2bf08e9e917ba9ae057dd2c46739f1c6f911d5ba2356c402e3b4d597d669ffc",
+    "calibration_bins.csv": "5685fcee480b60a93bfec22e39f3c9dee6da43df25bd9b0f9f25170f37ac485b",
+    "calibration_metrics.json": "feb90e907d6a30f38ef155bbd239441d220cf7bdf1c23380f82cb15ef5830d06",
+    "reliability_diagram.png": "792e6a0b94a493885b847b08dd0aa148fb3d5a27bb2fb58701316df256b8a906"
+  },
+  "package_sha256": "7e4d5c926e62292c6e2c4a4b8e527b70791b91b0b8450a297b8d1134266c9165"
+}

@@ -23,31 +23,107 @@ export interface ProvenanceItem {
   [key: string]: unknown;
 }
 
+export interface InlineForecastInput {
+  product: 'GEFSv12_reforecast';
+  issue_time_utc: string;
+  lead_day: number;
+  lat: number;
+  lon: number;
+  feature_available_utc: string;
+  member_precip_mm: {
+    c00: number;
+    p01: number;
+    p02: number;
+    p03: number;
+    p04: number;
+  };
+  extra_metadata_keys?: string[];
+}
+
 export interface ReliabilityResponse {
-  prediction_id: string;
-  case_id: string;
-  issue_time: string;
-  valid_time: string;
-  variable: string;
-  location: GeoLocation;
+  // Canonical FastAPI backend (backend/app) fields
+  decision?: ReliabilityState;
+  decision_label?: string;
+  calibrated?: boolean;
+  ood_detected?: boolean;
+  ood_reasons?: string[];
+  model_version?: string | null;
+  calibration_version?: string | null;
+  input_provenance_sha256?: string;
+  abstain_reason?: string | null;
+  safety_notice?: string;
+  correlation_id?: string | null;
+  status?: string;
+  decision_timestamp_utc?: string | null;
+  is_synthetic_non_production?: boolean;
+  feature_schema_version?: string;
+  explanation?: string | null;
+  limitations?: string[];
+
+  // Shared core & backward-compatible fields
+  prediction_id?: string;
+  case_id?: string | null;
+  issue_time?: string;
+  valid_time?: string;
+  variable?: string;
+  location?: GeoLocation;
   state: ReliabilityState;
   p_bust: number | null;
   abstained: boolean;
-  advisory_only: true;
+  advisory_only?: boolean;
   evidence: EvidenceItem[];
-  provenance: ProvenanceItem[];
+  provenance: ProvenanceItem[] | Record<string, unknown>;
   reason_codes: string[];
 }
 
 export interface HealthResponse {
   status: string;
-  mode: string;
-  model_training: string;
-  live_ingestion: string;
+  service?: string;
+  version?: string;
+  environment?: string;
+  timestamp_utc?: string;
+  // Legacy synthetic mode telemetry fields (optional)
+  mode?: string;
+  model_training?: string;
+  live_ingestion?: string;
+}
+
+export interface ReadinessResponse {
+  service_status: string;
+  ready_for_calibrated_scoring: boolean;
+  fallback_mode: string;
+  c4_approved: boolean;
+  c5_approved: boolean;
+  model_loaded: boolean;
+  calibration_loaded: boolean;
+  model_version: string | null;
+  calibration_version: string | null;
+  reason: string;
+  safety_notice: string;
+  status: 'ready' | 'not_ready';
+  api: string;
+  case_repository: string;
+  model: string;
+  calibrator: string;
+  threshold_policy: string;
+  scoring_ready: boolean;
+  registered_cases_count: number;
+}
+
+export interface ContractMetadataResponse {
+  service: string;
+  approved_c1: Record<string, unknown>;
+  approved_c2: Record<string, unknown>;
+  approved_c3: Record<string, unknown>;
+  open_gates: Record<string, string>;
+  approved_trust_wording: string;
+  safety_notice?: string;
 }
 
 export interface CasesResponse {
   cases: string[];
+  count?: number;
+  source?: string;
 }
 
 export interface EffectiveDecision {
@@ -62,6 +138,7 @@ export interface EffectiveDecision {
     | 'TRUST_VALIDATED'
     | 'CAUTION_VALIDATED'
     | 'ABSTAIN_BACKEND';
+  abstainReasonDetail?: string | null;
   pBustDisplay: string;
 }
 

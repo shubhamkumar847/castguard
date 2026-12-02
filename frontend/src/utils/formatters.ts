@@ -1,17 +1,45 @@
 import type {
   EffectiveDecision,
   HealthResponse,
+  ReadinessResponse,
   ReliabilityResponse,
   ReliabilityState,
 } from '../types/reliability';
 
-export function computeLeadHours(issueTime: string, validTime: string): number | null {
+export function computeLeadHours(issueTime?: string, validTime?: string): number | null {
+  if (!issueTime || !validTime) {
+    return null;
+  }
   const issueMs = Date.parse(issueTime);
   const validMs = Date.parse(validTime);
   if (Number.isNaN(issueMs) || Number.isNaN(validMs)) {
     return null;
   }
   return Math.round((validMs - issueMs) / (1000 * 60 * 60));
+}
+
+export function buildWindowFromLeadDay(issueTimeUtc: string, leadDay: number): {
+  startUtc: string;
+  endUtc: string;
+  leadHoursLabel: string;
+} {
+  const baseMs = Date.parse(issueTimeUtc);
+  if (Number.isNaN(baseMs)) {
+    return {
+      startUtc: issueTimeUtc,
+      endUtc: issueTimeUtc,
+      leadHoursLabel: `Day ${leadDay}`,
+    };
+  }
+  const startH = 3 + (leadDay - 1) * 24;
+  const endH = startH + 24;
+  const startUtc = new Date(baseMs + startH * 3600 * 1000).toISOString();
+  const endUtc = new Date(baseMs + endH * 3600 * 1000).toISOString();
+  return {
+    startUtc,
+    endUtc,
+    leadHoursLabel: `+${startH} to +${endH} h (Day ${leadDay})`,
+  };
 }
 
 export function formatDualTimestamp(iso: string): { utc: string; ist: string } {
@@ -84,20 +112,44 @@ export function extractFixtureType(response: ReliabilityResponse): string {
   if (first && typeof first.fixture_type === 'string') {
     return first.fixture_type;
   }
-  return 'UNSPECIFIED';
+  if (response.is_synthetic_non_production) {
+    return 'SYNTHETIC_DEMO_CASE';
+  }
+  return 'FASTAPI_RUNTIME';
+}
+
+export function extractProvenanceList(response: ReliabilityResponse): Array<Record<string, unknown>> {
+  if (Array.isArray(response.provenance)) {
+    return response.provenance;
+  }
+  if (response.provenance && typeof response.provenance === 'object') {
+    return [response.provenance];
+  }
+  return [];
 }
 
 export function isValidatedModelResponse(
   response: ReliabilityResponse,
   health: HealthResponse | null,
+  readiness?: ReadinessResponse | null,
 ): boolean {
   if (health?.mode === 'synthetic_replay_only' || health?.model_training === 'NOT_AUTHORIZED') {
+    return false;
+  }
+  if (response.is_synthetic_non_production) {
+    return false;
+  }
+  if (readiness && (!readiness.ready_for_calibrated_scoring || !readiness.c4_approved || !readiness.c5_approved)) {
+    return false;
+  }
+  if (response.calibrated === false) {
     return false;
   }
   if (extractFixtureType(response) === 'SYNTHETIC_REPLAY_ONLY') {
     return false;
   }
-  const notTrained = response.provenance.some(
+  const provList = extractProvenanceList(response);
+  const notTrained = provList.some(
     (p) => p.model_status === 'NOT_A_TRAINED_MODEL' || p.source === 'synthetic_fixture',
   );
   return !notTrained;
@@ -105,18 +157,21 @@ export function isValidatedModelResponse(
 
 /**
  * §3 Reliability Badge Decision Table + §6 Claim Firewall:
- * Synthetic mode / null p_bust / unvalidated model MUST resolve to ABSTAIN
- * with an explicit reason — never a confident CAUTION/TRUST with no model behind it.
+ * Synthetic mode / null p_bust / unvalidated model / C4-C5 OPEN gates MUST resolve to ABSTAIN
+ * with an explicit reason — never a confident CAUTION/TRUST with no validated model behind it.
  */
 export function resolveReliabilityDecision(
   response: ReliabilityResponse,
   health: HealthResponse | null,
+  readiness?: ReadinessResponse | null,
 ): EffectiveDecision {
-  const rawBackendState: ReliabilityState = response.state;
+  const rawBackendState: ReliabilityState = response.state ?? response.decision ?? 'ABSTAIN';
   const fixture = extractFixtureType(response);
   const isSynthetic =
-    fixture === 'SYNTHETIC_REPLAY_ONLY' || health?.mode === 'synthetic_replay_only';
-  const isValidatedModel = isValidatedModelResponse(response, health);
+    response.is_synthetic_non_production === true ||
+    fixture === 'SYNTHETIC_REPLAY_ONLY' ||
+    health?.mode === 'synthetic_replay_only';
+  const isValidatedModel = isValidatedModelResponse(response, health, readiness);
 
   if (response.abstained || rawBackendState === 'ABSTAIN') {
     return {
@@ -126,6 +181,8 @@ export function resolveReliabilityDecision(
       isValidatedModel,
       wasOverriddenToAbstain: false,
       reasonKey: isSynthetic ? 'SYNTHETIC_DEMO_UNVALIDATED' : 'ABSTAIN_BACKEND',
+      abstainReasonDetail:
+        response.abstain_reason ?? (response.reason_codes.length ? response.reason_codes.join(', ') : null),
       pBustDisplay: '— (ABSTAIN)',
     };
   }
@@ -138,6 +195,7 @@ export function resolveReliabilityDecision(
       isValidatedModel: false,
       wasOverriddenToAbstain: true,
       reasonKey: 'SYNTHETIC_DEMO_UNVALIDATED',
+      abstainReasonDetail: response.abstain_reason ?? null,
       pBustDisplay: '— (ABSTAIN)',
     };
   }
@@ -150,6 +208,7 @@ export function resolveReliabilityDecision(
       isValidatedModel: false,
       wasOverriddenToAbstain: true,
       reasonKey: 'NO_VALIDATED_MODEL',
+      abstainReasonDetail: response.abstain_reason ?? null,
       pBustDisplay: '— (ABSTAIN)',
     };
   }
@@ -161,6 +220,7 @@ export function resolveReliabilityDecision(
     isValidatedModel: true,
     wasOverriddenToAbstain: false,
     reasonKey: rawBackendState === 'CAUTION' ? 'CAUTION_VALIDATED' : 'TRUST_VALIDATED',
+    abstainReasonDetail: null,
     pBustDisplay: response.p_bust.toFixed(2),
   };
 }

@@ -1,0 +1,61 @@
+scope,issue_time_utc,imd_date_label,lead_day,member_or_cells,exclusion_reason,detail
+core_5member_subset,2019-07-08T00:00:00Z,2019-07-08,0,"c00,p01..p04 (all 5 members)",NON_CAUSAL_PRE_ISSUE_WINDOW,IMD window starts 21h before forecast issue_utc.
+core_5member_subset,2019-07-08T00:00:00Z,2019-07-13,5,"c00,p01..p04 (all 5 members)",TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [102, 105]h (archived steps end or lack 3h resolution)."
+spatial_mask,2019-07-08T00:00:00Z,2019-07-09,1,12451 grid cells,IMD_OUTSIDE_INDIAN_MAINLAND_MASK,IMD RAINFALL == -999.0 (ocean or non-Indian land cells).
+spatial_mask,2019-07-08T00:00:00Z,2019-07-10,2,12451 grid cells,IMD_OUTSIDE_INDIAN_MAINLAND_MASK,IMD RAINFALL == -999.0 (ocean or non-Indian land cells).
+spatial_mask,2019-07-08T00:00:00Z,2019-07-11,3,12451 grid cells,IMD_OUTSIDE_INDIAN_MAINLAND_MASK,IMD RAINFALL == -999.0 (ocean or non-Indian land cells).
+spatial_mask,2019-07-08T00:00:00Z,2019-07-12,4,12451 grid cells,IMD_OUTSIDE_INDIAN_MAINLAND_MASK,IMD RAINFALL == -999.0 (ocean or non-Indian land cells).
+core_5member_subset,2019-07-09T00:00:00Z,2019-07-09,0,"c00,p01..p04 (all 5 members)",NON_CAUSAL_PRE_ISSUE_WINDOW,IMD window starts 21h before forecast issue_utc.
+core_5member_subset,2019-07-09T00:00:00Z,2019-07-14,5,"c00,p01..p04 (all 5 members)",TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [102, 105]h (archived steps end or lack 3h resolution)."
+spatial_mask,2019-07-09T00:00:00Z,2019-07-10,1,12451 grid cells,IMD_OUTSIDE_INDIAN_MAINLAND_MASK,IMD RAINFALL == -999.0 (ocean or non-Indian land cells).
+spatial_mask,2019-07-09T00:00:00Z,2019-07-11,2,12451 grid cells,IMD_OUTSIDE_INDIAN_MAINLAND_MASK,IMD RAINFALL == -999.0 (ocean or non-Indian land cells).
+spatial_mask,2019-07-09T00:00:00Z,2019-07-12,3,12451 grid cells,IMD_OUTSIDE_INDIAN_MAINLAND_MASK,IMD RAINFALL == -999.0 (ocean or non-Indian land cells).
+spatial_mask,2019-07-09T00:00:00Z,2019-07-13,4,12451 grid cells,IMD_OUTSIDE_INDIAN_MAINLAND_MASK,IMD RAINFALL == -999.0 (ocean or non-Indian land cells).
+core_5member_subset,2019-07-10T00:00:00Z,2019-07-10,0,"c00,p01..p04 (all 5 members)",NON_CAUSAL_PRE_ISSUE_WINDOW,IMD window starts 21h before forecast issue_utc.
+core_5member_subset,2019-07-10T00:00:00Z,2019-07-15,5,"c00,p01..p04 (all 5 members)",TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [102, 105]h (archived steps end or lack 3h resolution)."
+spatial_mask,2019-07-10T00:00:00Z,2019-07-11,1,12451 grid cells,IMD_OUTSIDE_INDIAN_MAINLAND_MASK,IMD RAINFALL == -999.0 (ocean or non-Indian land cells).
+spatial_mask,2019-07-10T00:00:00Z,2019-07-12,2,12451 grid cells,IMD_OUTSIDE_INDIAN_MAINLAND_MASK,IMD RAINFALL == -999.0 (ocean or non-Indian land cells).
+spatial_mask,2019-07-10T00:00:00Z,2019-07-13,3,12451 grid cells,IMD_OUTSIDE_INDIAN_MAINLAND_MASK,IMD RAINFALL == -999.0 (ocean or non-Indian land cells).
+spatial_mask,2019-07-10T00:00:00Z,2019-07-14,4,12451 grid cells,IMD_OUTSIDE_INDIAN_MAINLAND_MASK,IMD RAINFALL == -999.0 (ocean or non-Indian land cells).
+full_run_c00_2019070900,2019-07-09T00:00:00Z,2019-07-14,5,c00 only,EXCLUDED_SINGLE_MEMBER_OUTSIDE_CORE_5MEMBER_SCOPE,"Time-valid for c00, excluded from core 5-member dataset because p01..p04 Phase 0 slices stop at 102h."
+full_run_c00_2019070900,2019-07-09T00:00:00Z,2019-07-15,6,c00 only,EXCLUDED_SINGLE_MEMBER_OUTSIDE_CORE_5MEMBER_SCOPE,"Time-valid for c00, excluded from core 5-member dataset because p01..p04 Phase 0 slices stop at 102h."
+full_run_c00_2019070900,2019-07-09T00:00:00Z,2019-07-16,7,c00 only,EXCLUDED_SINGLE_MEMBER_OUTSIDE_CORE_5MEMBER_SCOPE,"Time-valid for c00, excluded from core 5-member dataset because p01..p04 Phase 0 slices stop at 102h."
+full_run_c00_2019070900,2019-07-09T00:00:00Z,2019-07-17,8,c00 only,EXCLUDED_SINGLE_MEMBER_OUTSIDE_CORE_5MEMBER_SCOPE,"Time-valid for c00, excluded from core 5-member dataset because p01..p04 Phase 0 slices stop at 102h."
+full_run_c00_2019070900,2019-07-09T00:00:00Z,2019-07-18,9,c00 only,EXCLUDED_SINGLE_MEMBER_OUTSIDE_CORE_5MEMBER_SCOPE,"Time-valid for c00, excluded from core 5-member dataset because p01..p04 Phase 0 slices stop at 102h."
+full_run_c00_2019070900,2019-07-09T00:00:00Z,2019-07-19,10,c00 only,MISSING_03UTC_BOUNDARY_IN_6HOURLY_RANGE,"No exact forecast segment covering step [240, 243]h (archived steps end or lack 3h resolution)."
+full_run_c00_2019070900,2019-07-09T00:00:00Z,2019-07-20,11,c00 only,MISSING_03UTC_BOUNDARY_IN_6HOURLY_RANGE,"No exact forecast segment covering step [243, 246]h (archived steps end or lack 3h resolution)."
+full_run_c00_2019070900,2019-07-09T00:00:00Z,2019-07-21,12,c00 only,MISSING_03UTC_BOUNDARY_IN_6HOURLY_RANGE,"No exact forecast segment covering step [267, 270]h (archived steps end or lack 3h resolution)."
+full_run_c00_2019070900,2019-07-09T00:00:00Z,2019-07-22,13,c00 only,MISSING_03UTC_BOUNDARY_IN_6HOURLY_RANGE,"No exact forecast segment covering step [291, 294]h (archived steps end or lack 3h resolution)."
+full_run_c00_2019070900,2019-07-09T00:00:00Z,2019-07-23,14,c00 only,MISSING_03UTC_BOUNDARY_IN_6HOURLY_RANGE,"No exact forecast segment covering step [315, 318]h (archived steps end or lack 3h resolution)."
+full_run_c00_2019070900,2019-07-09T00:00:00Z,2019-07-24,15,c00 only,MISSING_03UTC_BOUNDARY_IN_6HOURLY_RANGE,"No exact forecast segment covering step [339, 342]h (archived steps end or lack 3h resolution)."
+full_run_c00_2019070900,2019-07-09T00:00:00Z,2019-07-25,16,c00 only,MISSING_03UTC_BOUNDARY_IN_6HOURLY_RANGE,"No exact forecast segment covering step [363, 366]h (archived steps end or lack 3h resolution)."
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-10,0,p05,NON_CAUSAL_PRE_ISSUE_WINDOW,IMD window starts 21h before forecast issue_utc.
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-11,1,p05,EXCLUDED_WEDNESDAY_EXTRA_MEMBER_NOT_DAILY,Time-valid for Wed 11-member run; kept out of uniform daily 5-member core schema.
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-12,2,p05,TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [30, 33]h (archived steps end or lack 3h resolution)."
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-13,3,p05,TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [51, 54]h (archived steps end or lack 3h resolution)."
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-14,4,p05,TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [75, 78]h (archived steps end or lack 3h resolution)."
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-10,0,p06,NON_CAUSAL_PRE_ISSUE_WINDOW,IMD window starts 21h before forecast issue_utc.
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-11,1,p06,EXCLUDED_WEDNESDAY_EXTRA_MEMBER_NOT_DAILY,Time-valid for Wed 11-member run; kept out of uniform daily 5-member core schema.
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-12,2,p06,TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [30, 33]h (archived steps end or lack 3h resolution)."
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-13,3,p06,TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [51, 54]h (archived steps end or lack 3h resolution)."
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-14,4,p06,TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [75, 78]h (archived steps end or lack 3h resolution)."
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-10,0,p07,NON_CAUSAL_PRE_ISSUE_WINDOW,IMD window starts 21h before forecast issue_utc.
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-11,1,p07,EXCLUDED_WEDNESDAY_EXTRA_MEMBER_NOT_DAILY,Time-valid for Wed 11-member run; kept out of uniform daily 5-member core schema.
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-12,2,p07,TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [30, 33]h (archived steps end or lack 3h resolution)."
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-13,3,p07,TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [51, 54]h (archived steps end or lack 3h resolution)."
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-14,4,p07,TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [75, 78]h (archived steps end or lack 3h resolution)."
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-10,0,p08,NON_CAUSAL_PRE_ISSUE_WINDOW,IMD window starts 21h before forecast issue_utc.
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-11,1,p08,EXCLUDED_WEDNESDAY_EXTRA_MEMBER_NOT_DAILY,Time-valid for Wed 11-member run; kept out of uniform daily 5-member core schema.
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-12,2,p08,TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [30, 33]h (archived steps end or lack 3h resolution)."
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-13,3,p08,TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [51, 54]h (archived steps end or lack 3h resolution)."
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-14,4,p08,TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [75, 78]h (archived steps end or lack 3h resolution)."
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-10,0,p09,NON_CAUSAL_PRE_ISSUE_WINDOW,IMD window starts 21h before forecast issue_utc.
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-11,1,p09,EXCLUDED_WEDNESDAY_EXTRA_MEMBER_NOT_DAILY,Time-valid for Wed 11-member run; kept out of uniform daily 5-member core schema.
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-12,2,p09,TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [30, 33]h (archived steps end or lack 3h resolution)."
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-13,3,p09,TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [51, 54]h (archived steps end or lack 3h resolution)."
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-14,4,p09,TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [75, 78]h (archived steps end or lack 3h resolution)."
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-10,0,p10,NON_CAUSAL_PRE_ISSUE_WINDOW,IMD window starts 21h before forecast issue_utc.
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-11,1,p10,EXCLUDED_WEDNESDAY_EXTRA_MEMBER_NOT_DAILY,Time-valid for Wed 11-member run; kept out of uniform daily 5-member core schema.
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-12,2,p10,TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [30, 33]h (archived steps end or lack 3h resolution)."
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-13,3,p10,TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [51, 54]h (archived steps end or lack 3h resolution)."
+wednesday_extra_members,2019-07-10T00:00:00Z,2019-07-14,4,p10,TRUNCATED_OR_MISSING_FORECAST_STEP,"No exact forecast segment covering step [75, 78]h (archived steps end or lack 3h resolution)."

@@ -780,7 +780,8 @@ summary:focus-visible {
   letter-spacing: 0.04em;
 }
 
-.field select {
+.field select,
+.field input {
   min-height: 44px;
   padding: 9px 11px;
   border-radius: var(--radius-sm);
@@ -791,6 +792,28 @@ summary:focus-visible {
   max-width: 100%;
   min-width: 0;
   text-overflow: ellipsis;
+}
+
+.inline-gefs-box {
+  background: var(--bg-muted);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inline-gefs-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.inline-gefs-members {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
 }
 
 .location-note {

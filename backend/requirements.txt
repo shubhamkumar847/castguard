@@ -1,0 +1,2 @@
+# Unified dependency manifest shared with repository root
+-r ../requirements.txt

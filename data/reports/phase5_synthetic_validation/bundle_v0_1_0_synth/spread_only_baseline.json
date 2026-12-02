@@ -1,0 +1,42 @@
+{
+  "model_id": "spread_only_baseline",
+  "model_version": "5.3_spread_only_baseline_v1",
+  "feature_names": [
+    "fcst_ens_std_mm",
+    "fcst_ens_iqr_mm",
+    "fcst_ens_range_mm",
+    "fcst_pairwise_mad_mm"
+  ],
+  "train_partition_sha256": "abba8d2ea0d239b0dd5cf2aa32519fd734ead6c8edc3a413058e5f3a9fe3865e",
+  "target_version": "4.1_target_spec_v1",
+  "label_version": "4.4_label_schema_v1",
+  "is_synthetic_non_production": true,
+  "config_digest": "edd72d7a58a380e042caa3afe0b19b6223b831f12d5ddade448442f139d5528d",
+  "imputer_medians": [
+    1.6994116628998404,
+    2.6000000000000014,
+    4.0,
+    2.12
+  ],
+  "scaler_means": [
+    5.076164707363144,
+    7.766233766233777,
+    11.948051948051948,
+    6.332467532467539
+  ],
+  "scaler_scales": [
+    4.798801925029699,
+    7.3418850049475015,
+    11.295207699919212,
+    5.986460080957187
+  ],
+  "logistic_coef": [
+    1.150251159204184,
+    1.1502511592041833,
+    1.1502511592041849,
+    1.1502511592041842
+  ],
+  "logistic_intercept": -2.0023351858069227,
+  "calibration_disclaimer": "Spread-only baseline outputs logistic scores; spread alone is NOT calibrated forecast reliability.",
+  "artifact_sha256": "1b1e4bd83cbcf385de9e03b92a22d027564a57abf6a7b3a7a3bee93c792cf74f"
+}

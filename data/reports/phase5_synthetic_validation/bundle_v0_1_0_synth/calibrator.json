@@ -1,0 +1,22 @@
+{
+  "calibrator_id": "platt_calibrator",
+  "calibration_version": "5.6_probability_calibration_v1",
+  "method": "platt",
+  "base_model_id": "lightgbm_classifier",
+  "base_model_version": "5.4_lightgbm_trainer_v1",
+  "base_model_sha256": "c72077be4aeb64f917d56219bee4906a819dc54aa98e0f2b72e73450e760fd82",
+  "split_manifest_sha256": "3f38f1dbba4e86e37233b97f7eeed7350fd5cb2dfb8620e1a08f7cc2ab28c400",
+  "val_partition_sha256": "292abd49dab8f2dbf32069568ae520783185010d43edd3d341c09d97f9929b20",
+  "target_version": "4.1_target_spec_v1",
+  "label_version": "4.4_label_schema_v1",
+  "feature_schema_version": "4.7_feature_schema_v1",
+  "is_synthetic_non_production": true,
+  "valid_val_count": 40,
+  "missing_val_excluded": 2,
+  "min_val_samples_required": 15,
+  "platt_coef": 1.2085708968770614,
+  "platt_intercept": 0.07300600064171103,
+  "isotonic_x_thresholds": null,
+  "isotonic_y_thresholds": null,
+  "artifact_sha256": "5bb31f9d082f0f62d3798d8fcca67d6fc54ffe177a9170761be5774eb976ccb7"
+}

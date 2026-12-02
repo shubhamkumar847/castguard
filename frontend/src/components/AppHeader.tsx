@@ -18,10 +18,11 @@ import {
   X,
 } from 'lucide-react';
 import { TRANSLATIONS, type LanguageCode, type LanguageStrings } from '../i18n/translations';
-import type { AppScreen, HealthResponse } from '../types/reliability';
+import type { AppScreen, HealthResponse, ReadinessResponse } from '../types/reliability';
 
 interface AppHeaderProps {
   health: HealthResponse | null;
+  readiness?: ReadinessResponse | null;
   utcClock: string;
   istClock: string;
   language: LanguageCode;
@@ -51,6 +52,7 @@ const SCREEN_CONFIG: Array<{
 
 export function AppHeader({
   health,
+  readiness,
   utcClock,
   istClock,
   language,
@@ -66,8 +68,8 @@ export function AppHeader({
   t,
 }: AppHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const isSynthetic = !health || health.mode === 'synthetic_replay_only';
-  const isOnline = health?.status === 'ok';
+  const isValidatedLive = readiness ? readiness.ready_for_calibrated_scoring : false;
+  const isOnline = health?.status === 'ok' || health?.status === 'healthy';
 
   function handleSelectScreen(screen: AppScreen) {
     onScreenChange(screen);
@@ -95,11 +97,12 @@ export function AppHeader({
               </span>
               <span className="agency-telemetry-chip">
                 <ShieldCheck size={11} className="telemetry-icon text-accent" aria-hidden="true" />
-                <span className="telemetry-key">NWP:</span> GEFSv12 c00
+                <span className="telemetry-key">NWP:</span> GEFSv12 (c00, p01–p04)
               </span>
               <span className="agency-telemetry-chip">
                 <Activity size={11} className="telemetry-icon text-accent" aria-hidden="true" />
-                <span className="telemetry-key">P(BUST):</span> WITHHELD (ABSTAIN)
+                <span className="telemetry-key">P(BUST):</span>{' '}
+                {isValidatedLive ? 'CALIBRATED' : 'FAIL-CLOSED (ABSTAIN)'}
               </span>
             </div>
           </div>
@@ -124,9 +127,9 @@ export function AppHeader({
                 >
                   {kishanMode
                     ? t.kishan.headerBadge
-                    : isSynthetic
-                      ? t.modeSyntheticBadge
-                      : t.modeValidatedBadge}
+                    : isValidatedLive
+                      ? t.modeValidatedBadge
+                      : t.modeSyntheticBadge}
                 </span>
               </div>
               <span className="brand-subtitle">{t.subtitle}</span>

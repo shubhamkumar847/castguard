@@ -3,11 +3,18 @@ import { ArrowLeft, Database, FlaskConical, LineChart, RefreshCw, ShieldAlert } 
 import coverageReport from '../../../data/DATASET_V1_COVERAGE_REPORT.json';
 import exploratoryReport from '../../../data/EXPLORATORY_MODEL_V1_REPORT.json';
 import provenanceManifest from '../../../data/PROVENANCE_MANIFEST.json';
-import type { HealthResponse, ReliabilityResponse } from '../types/reliability';
+import type {
+  ContractMetadataResponse,
+  HealthResponse,
+  ReadinessResponse,
+  ReliabilityResponse,
+} from '../types/reliability';
 import { extractFixtureType, formatExpertPBust } from '../utils/formatters';
 
 interface ScientificViewProps {
   health: HealthResponse | null;
+  readiness?: ReadinessResponse | null;
+  contractMetadata?: ContractMetadataResponse | null;
   cases: string[];
   selectedCaseId: string;
   onCaseChange: (caseId: string) => void;
@@ -20,6 +27,8 @@ interface ScientificViewProps {
 
 export function ScientificView({
   health,
+  readiness,
+  contractMetadata,
   cases,
   selectedCaseId,
   onCaseChange,
@@ -29,7 +38,7 @@ export function ScientificView({
   response,
   onBackToFarmer,
 }: ScientificViewProps) {
-  const [rawTab, setRawTab] = useState<'api' | 'coverage' | 'model' | 'provenance'>('api');
+  const [rawTab, setRawTab] = useState<'api' | 'readiness' | 'coverage' | 'model' | 'provenance'>('api');
 
   const valMetrics = exploratoryReport.metrics_validation_2017;
   const testMetrics = exploratoryReport.metrics_test_2018_2019_untouched;
@@ -46,11 +55,13 @@ export function ScientificView({
   const rawJsonText =
     rawTab === 'api'
       ? JSON.stringify(response ?? { status: error ? 'BACKEND_OFFLINE' : 'NO_RESPONSE', error }, null, 2)
-      : rawTab === 'coverage'
-        ? JSON.stringify(coverageReport, null, 2)
-        : rawTab === 'model'
-          ? JSON.stringify(exploratoryReport, null, 2)
-          : JSON.stringify(provenanceManifest, null, 2);
+      : rawTab === 'readiness'
+        ? JSON.stringify({ health, readiness, contractMetadata }, null, 2)
+        : rawTab === 'coverage'
+          ? JSON.stringify(coverageReport, null, 2)
+          : rawTab === 'model'
+            ? JSON.stringify(exploratoryReport, null, 2)
+            : JSON.stringify(provenanceManifest, null, 2);
 
   return (
     <div className="sci-shell">
@@ -100,13 +111,20 @@ export function ScientificView({
         <dl className="tech-grid">
           <div className="tech-item">
             <dt>API Health (/api/v1/health)</dt>
-            <dd>{health ? `${health.status} · ${health.mode}` : error ? 'OFFLINE' : 'CHECKING'}</dd>
+            <dd>
+              {health
+                ? `${health.status} · ${health.service ?? 'CASTGUARD'} v${health.version ?? '1.0.0'} (${health.environment ?? health.mode ?? 'dev'})`
+                : error
+                  ? 'OFFLINE'
+                  : 'CHECKING'}
+            </dd>
           </div>
           <div className="tech-item">
-            <dt>Authorizations</dt>
+            <dt>Readiness &amp; Gates (/reliability/readiness)</dt>
             <dd>
-              training: {health?.model_training ?? 'NOT_AUTHORIZED'} · ingestion:{' '}
-              {health?.live_ingestion ?? 'NOT_AUTHORIZED'}
+              {readiness
+                ? `${readiness.service_status} · C4=${String(readiness.c4_approved)} · C5=${String(readiness.c5_approved)}`
+                : `training: ${health?.model_training ?? 'NOT_AUTHORIZED'} · ingestion: ${health?.live_ingestion ?? 'NOT_AUTHORIZED'}`}
             </dd>
           </div>
         </dl>
@@ -119,7 +137,7 @@ export function ScientificView({
             onChange={(e) => onCaseChange(e.target.value)}
             disabled={loading || cases.length === 0}
           >
-            {(cases.length > 0 ? cases : ['demo-001']).map((id) => (
+            {(cases.length > 0 ? cases : ['CASE-TEESTA-DEMO-001']).map((id) => (
               <option key={id} value={id}>
                 {id}
               </option>
@@ -130,26 +148,27 @@ export function ScientificView({
         {error ? (
           <div className="alert alert--error" role="alert">
             <strong>Backend API Offline:</strong> {error} (Start backend with{' '}
-            <code>PYTHONPATH=backend python -m castguard</code> to inspect live replay responses.)
+            <code>uvicorn backend.app.main:app --port 8000</code> or <code>START_BACKEND\START.bat</code>.)
           </div>
         ) : response ? (
           <dl className="tech-grid">
             <div className="tech-item">
-              <dt>State / Abstained</dt>
+              <dt>Decision / State / Abstained</dt>
               <dd>
-                {response.state} (abstained={String(response.abstained)})
+                {response.decision ?? response.state} / {response.state} (abstained={String(response.abstained)})
               </dd>
             </div>
             <div className="tech-item">
-              <dt>p_bust / advisory_only</dt>
+              <dt>p_bust / calibrated</dt>
               <dd>
-                {formatExpertPBust(response)} · advisory_only={String(response.advisory_only)}
+                {formatExpertPBust(response)} · calibrated={String(response.calibrated ?? false)}
               </dd>
             </div>
             <div className="tech-item">
-              <dt>Issue → Valid Window</dt>
+              <dt>Feature Schema / SHA-256</dt>
               <dd>
-                {response.issue_time} → {response.valid_time}
+                {response.feature_schema_version ?? 'v1'} ·{' '}
+                {response.input_provenance_sha256?.slice(0, 16) ?? response.issue_time ?? '—'}
               </dd>
             </div>
             <div className="tech-item">
@@ -457,6 +476,15 @@ export function ScientificView({
               onClick={() => setRawTab('api')}
             >
               Backend Score JSON
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={rawTab === 'readiness'}
+              className={`btn btn--inline ${rawTab === 'readiness' ? 'btn--tab-active' : ''}`}
+              onClick={() => setRawTab('readiness')}
+            >
+              Readiness &amp; Contract JSON
             </button>
             <button
               type="button"

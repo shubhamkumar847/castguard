@@ -1,13 +1,27 @@
 import { Database, ShieldAlert } from 'lucide-react';
 import coverageReport from '../../../data/DATASET_V1_COVERAGE_REPORT.json';
 import provenanceManifest from '../../../data/PROVENANCE_MANIFEST.json';
-import type { ReliabilityResponse } from '../types/reliability';
+import type {
+  ContractMetadataResponse,
+  ReadinessResponse,
+  ReliabilityResponse,
+} from '../types/reliability';
+import { extractProvenanceList } from '../utils/formatters';
 
 interface ScreenProvenanceProps {
   activeResponse: ReliabilityResponse | null;
+  readiness?: ReadinessResponse | null;
+  contractMetadata?: ContractMetadataResponse | null;
 }
 
-export function ScreenProvenance({ activeResponse }: ScreenProvenanceProps) {
+export function ScreenProvenance({
+  activeResponse,
+  readiness,
+  contractMetadata,
+}: ScreenProvenanceProps) {
+  const activeProvList = activeResponse ? extractProvenanceList(activeResponse) : [];
+  const firstProv = activeProvList[0];
+
   return (
     <div className="sci-shell">
       <section className="card" aria-label="Provenance and data lineage">
@@ -17,8 +31,8 @@ export function ScreenProvenance({ activeResponse }: ScreenProvenanceProps) {
               <Database size={19} aria-hidden="true" /> Screen 3 — Provenance &amp; Data Audit
             </h2>
             <p className="muted-note">
-              Traceable data sources, SHA-256 verification checksums, decoders, QC flags, and known
-              physical caveats.
+              Traceable data sources, FastAPI gate telemetry, SHA-256 verification checksums,
+              decoders, QC flags, and known physical caveats.
             </p>
           </div>
           <span className="sci-tag">manifest v{provenanceManifest.manifest_version}</span>
@@ -47,14 +61,13 @@ export function ScreenProvenance({ activeResponse }: ScreenProvenanceProps) {
                   <strong>NOT</strong> a Teesta catchment or basin average.
                 </li>
                 <li>
-                  <strong>Single NWP Member Only:</strong> Pairings use NOAA GEFSv12 control member{' '}
-                  <code>c00</code> only. Second NWP sources are not yet ingested or evaluated.
-                </li>
-                <li>
-                  <strong>Model &amp; Threshold Status:</strong>{' '}
-                  <code>gate_status = {provenanceManifest.gate_status}</code> ·{' '}
-                  <code>bust_threshold_status = {provenanceManifest.bust_threshold_status}</code> ·{' '}
-                  <code>model_training_status = {provenanceManifest.model_training_status}</code>.
+                  <strong>FastAPI C1–C5 Readiness &amp; Gates:</strong>{' '}
+                  <code>
+                    fallback_mode = {readiness?.fallback_mode ?? 'FAIL_CLOSED_ABSTAIN'}
+                  </code>{' '}
+                  · <code>c4_approved = {String(readiness?.c4_approved ?? false)}</code> ·{' '}
+                  <code>c5_approved = {String(readiness?.c5_approved ?? false)}</code> ·{' '}
+                  <code>open_gates = {JSON.stringify(contractMetadata?.open_gates ?? { C4: 'OPEN', C5: 'OPEN' })}</code>.
                 </li>
               </ul>
             </div>
@@ -62,7 +75,7 @@ export function ScreenProvenance({ activeResponse }: ScreenProvenanceProps) {
         </details>
 
         <details className="expert-disclosure" open>
-          <summary>1. Data Sources, Versions &amp; SHA-256 Raw Artifacts</summary>
+          <summary>1. Live Backend Provenance &amp; SHA-256 Raw Artifacts</summary>
           <div className="expert-body">
             <dl className="tech-grid">
               <div className="tech-item">
@@ -74,15 +87,17 @@ export function ScreenProvenance({ activeResponse }: ScreenProvenanceProps) {
                 <dd>{provenanceManifest.candidate_pairing.verification}</dd>
               </div>
               <div className="tech-item">
-                <dt>Spatial Support</dt>
-                <dd>{provenanceManifest.candidate_pairing.spatial_support}</dd>
+                <dt>Input Provenance SHA-256</dt>
+                <dd>{activeResponse?.input_provenance_sha256 ?? 'Not scored yet'}</dd>
               </div>
               <div className="tech-item">
-                <dt>Active UI API Provenance</dt>
+                <dt>Active Backend Service Info</dt>
                 <dd>
-                  {activeResponse?.provenance[0]
-                    ? `${activeResponse.provenance[0].source} / ${activeResponse.provenance[0].model} (${activeResponse.provenance[0].model_status})`
-                    : 'No active API score response loaded'}
+                  {firstProv
+                    ? `${String(firstProv.source ?? firstProv.policy_id ?? 'backend/app')} · ${String(firstProv.model ?? activeResponse?.model_version ?? 'UNAPPROVED_MODEL')} (${activeResponse?.feature_schema_version ?? 'v1'})`
+                    : readiness
+                      ? `readiness: ${readiness.service_status} (policy: ${readiness.threshold_policy})`
+                      : 'No active API score response loaded'}
                 </dd>
               </div>
             </dl>

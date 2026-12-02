@@ -11,9 +11,13 @@ import {
 } from 'lucide-react';
 import provenanceManifest from '../../../data/PROVENANCE_MANIFEST.json';
 import type { LanguageStrings } from '../i18n/translations';
-import type { HealthResponse, ReliabilityResponse } from '../types/reliability';
+import type {
+  HealthResponse,
+  ReadinessResponse,
+  ReliabilityResponse,
+} from '../types/reliability';
 import { formatSimpleIstTime, resolveReliabilityDecision } from '../utils/formatters';
-import { VERIFIED_SMOKE_OPTION_ID } from './ScreenDashboard';
+import { CUSTOM_GEFS_OPTION_ID, VERIFIED_SMOKE_OPTION_ID } from './ScreenDashboard';
 import {
   BackendErrorAlert,
   EmptyCasesAlert,
@@ -22,6 +26,7 @@ import {
 
 interface ScreenKishanProps {
   health: HealthResponse | null;
+  readiness?: ReadinessResponse | null;
   cases: string[];
   selectedRecordId: string;
   onSelectRecord: (recordId: string) => void;
@@ -36,6 +41,7 @@ interface ScreenKishanProps {
 
 export function ScreenKishan({
   health,
+  readiness,
   cases,
   selectedRecordId,
   onSelectRecord,
@@ -50,9 +56,13 @@ export function ScreenKishan({
   const k = t.kishan;
   const isVerifiedSmoke = selectedRecordId === VERIFIED_SMOKE_OPTION_ID;
   const smoke = provenanceManifest.provisional_smoke_test_result;
+  const activeSelection =
+    selectedRecordId === CUSTOM_GEFS_OPTION_ID
+      ? cases[0] || 'CASE-TEESTA-DEMO-001'
+      : selectedRecordId;
 
   const caseOptions: Array<{ id: string; label: string }> = [
-    ...(cases.length > 0 ? cases : ['demo-001']).map((id, idx) => ({
+    ...(cases.length > 0 ? cases : ['CASE-TEESTA-DEMO-001']).map((id, idx) => ({
       id,
       label: `${k.demoOptionSuffix} ${idx + 1} (${id})`,
     })),
@@ -76,7 +86,7 @@ export function ScreenKishan({
     const effectiveState = isVerifiedSmoke
       ? 'ABSTAIN'
       : response
-        ? resolveReliabilityDecision(response, health).effectiveState
+        ? resolveReliabilityDecision(response, health, readiness).effectiveState
         : 'ABSTAIN';
 
     const copy = k.badges[effectiveState];
@@ -90,9 +100,9 @@ export function ScreenKishan({
     const [smokeStart, smokeEnd] = smoke.valid_period_utc.split('/');
     const whenDisplay = isVerifiedSmoke
       ? `${formatSimpleIstTime(smokeStart)} → ${formatSimpleIstTime(smokeEnd)}`
-      : response
+      : response?.issue_time && response?.valid_time
         ? `${formatSimpleIstTime(response.issue_time)} → ${formatSimpleIstTime(response.valid_time)}`
-        : '—';
+        : `${formatSimpleIstTime('2019-07-10T03:00:00Z')} → ${formatSimpleIstTime('2019-07-11T03:00:00Z')}`;
 
     return (
       <article
@@ -183,7 +193,7 @@ export function ScreenKishan({
             <label htmlFor="kishan-record-select">{k.selectLabel}</label>
             <select
               id="kishan-record-select"
-              value={selectedRecordId}
+              value={activeSelection}
               onChange={(e) => onSelectRecord(e.target.value)}
               disabled={loading && !isVerifiedSmoke}
             >

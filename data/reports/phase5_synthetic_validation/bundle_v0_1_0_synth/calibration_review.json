@@ -1,0 +1,32 @@
+{
+  "review_version": "5.8_calibration_review_v1",
+  "is_synthetic_non_production": true,
+  "n_bins": 10,
+  "sparse_bin_threshold": 5,
+  "valid_sample_count": 17,
+  "missing_excluded_count": 1,
+  "uncalibrated_ece": 0.016878048993704108,
+  "uncalibrated_mce": 0.026285855532335645,
+  "uncalibrated_brier": 0.00032206576864815664,
+  "calibrated_ece": 0.007450514171383619,
+  "calibrated_mce": 0.01167607098487411,
+  "calibrated_brier": 6.304418804663358e-05,
+  "calibrated_sparse_bins": [],
+  "calibrated_empty_bins": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "bins_csv_path": "data\\reports\\phase5_synthetic_validation\\bundle_v0_1_0_synth\\calibration_bins.csv",
+  "metrics_json_path": "data\\reports\\phase5_synthetic_validation\\bundle_v0_1_0_synth\\calibration_metrics.json",
+  "diagram_png_path": "data\\reports\\phase5_synthetic_validation\\bundle_v0_1_0_synth\\reliability_diagram.png",
+  "bins_csv_sha256": "5685fcee480b60a93bfec22e39f3c9dee6da43df25bd9b0f9f25170f37ac485b",
+  "metrics_json_sha256": "feb90e907d6a30f38ef155bbd239441d220cf7bdf1c23380f82cb15ef5830d06",
+  "diagram_png_sha256": "792e6a0b94a493885b847b08dd0aa148fb3d5a27bb2fb58701316df256b8a906",
+  "review_sha256": "13b50c00d27a1c7cea3dc0e332e43b4637adca02296f4236132710aa4bed7714"
+}

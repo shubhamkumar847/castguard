@@ -1,0 +1,2326 @@
+{
+  "generated_utc": "2026-12-02T10:58:04.106096+00:00",
+  "imd_sample": {
+    "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\imd_rainfall\\ind2019_rfp25.nc",
+    "bytes": 25431832,
+    "data_model": "NETCDF3_CLASSIC",
+    "global_attributes": {
+      "history": "FERRET V6.82   20-Feb-26",
+      "Conventions": "CF-1.0"
+    },
+    "dimensions": {
+      "LONGITUDE": 135,
+      "LATITUDE": 129,
+      "TIME": 365
+    },
+    "variables": {
+      "LONGITUDE": {
+        "dtype": "float64",
+        "dimensions": [
+          "LONGITUDE"
+        ],
+        "shape": [
+          135
+        ],
+        "attributes": {
+          "units": "degrees_east",
+          "point_spacing": "even",
+          "axis": "X",
+          "modulo": 360.0,
+          "standard_name": "longitude"
+        }
+      },
+      "LATITUDE": {
+        "dtype": "float64",
+        "dimensions": [
+          "LATITUDE"
+        ],
+        "shape": [
+          129
+        ],
+        "attributes": {
+          "units": "degrees_north",
+          "point_spacing": "even",
+          "axis": "Y",
+          "standard_name": "latitude"
+        }
+      },
+      "TIME": {
+        "dtype": "float64",
+        "dimensions": [
+          "TIME"
+        ],
+        "shape": [
+          365
+        ],
+        "attributes": {
+          "units": "days since 1900-12-31 00:00:00",
+          "axis": "T",
+          "time_origin": "31-DEC-1900",
+          "standard_name": "time"
+        }
+      },
+      "RAINFALL": {
+        "dtype": "float32",
+        "dimensions": [
+          "TIME",
+          "LATITUDE",
+          "LONGITUDE"
+        ],
+        "shape": [
+          365,
+          129,
+          135
+        ],
+        "attributes": {
+          "missing_value": -999.0,
+          "_FillValue": -999.0,
+          "long_name": "Rainfall",
+          "units": "mm",
+          "history": "From ind2019_rfp25.grd"
+        }
+      }
+    },
+    "coordinates": {
+      "longitude_min": 66.5,
+      "longitude_max": 100.0,
+      "longitude_step": 0.25,
+      "longitude_ascending": true,
+      "latitude_min": 6.5,
+      "latitude_max": 38.5,
+      "latitude_step": 0.25,
+      "latitude_ascending": true,
+      "time_start": "2019-01-01 00:00:00",
+      "time_end": "2019-12-31 00:00:00",
+      "time_count": 365
+    },
+    "data_quality": {
+      "total_cells": 6356475,
+      "masked_cells": 4544615,
+      "valid_cells": 1811860,
+      "daily_valid_cells_min": 4964,
+      "daily_valid_cells_max": 4964,
+      "spatial_mask_constant_across_year": true,
+      "nan_count_in_valid": 0,
+      "negative_count_in_valid": 0,
+      "valid_min_mm": 0.0,
+      "valid_max_mm": 487.10498046875,
+      "valid_mean_mm": 3.476680040359497
+    }
+  },
+  "gefsv12_file_count": 23,
+  "gefsv12_samples": [
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\Days_1-10__apcp_sfc_2019070900_c00.grib2",
+      "bytes": 29381030,
+      "message_count": 80,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190709
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        0
+      ],
+      "ensemble_header_counts": [
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "234-240",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30",
+        "30-33",
+        "30-36",
+        "36-39",
+        "36-42",
+        "42-45",
+        "42-48",
+        "48-51",
+        "48-54",
+        "54-57",
+        "54-60",
+        "60-63",
+        "60-66",
+        "66-69",
+        "66-72",
+        "72-75",
+        "72-78",
+        "78-81",
+        "78-84",
+        "84-87",
+        "84-90",
+        "90-93",
+        "90-96",
+        "96-99",
+        "96-102",
+        "102-105",
+        "102-108",
+        "108-111",
+        "108-114",
+        "114-117",
+        "114-120",
+        "120-123",
+        "120-126",
+        "126-129",
+        "126-132",
+        "132-135",
+        "132-138",
+        "138-141",
+        "138-144",
+        "144-147",
+        "144-150",
+        "150-153",
+        "150-156",
+        "156-159",
+        "156-162",
+        "162-165",
+        "162-168",
+        "168-171",
+        "168-174",
+        "174-177",
+        "174-180",
+        "180-183",
+        "180-186",
+        "186-189",
+        "186-192",
+        "192-195",
+        "192-198",
+        "198-201",
+        "198-204",
+        "204-207",
+        "204-210",
+        "210-213",
+        "210-216",
+        "216-219",
+        "216-222",
+        "222-225",
+        "222-228",
+        "228-231",
+        "228-234",
+        "234-237",
+        "234-240"
+      ],
+      "pair_diff_diagnostics": [
+        {
+          "pair": "(0-6) - (0-3)",
+          "min_diff_mm": 0.0,
+          "max_diff_mm": 122.5,
+          "negative_cell_count": 0
+        },
+        {
+          "pair": "(6-12) - (6-9)",
+          "min_diff_mm": -0.09000000000000008,
+          "max_diff_mm": 91.57,
+          "negative_cell_count": 101338
+        },
+        {
+          "pair": "(12-18) - (12-15)",
+          "min_diff_mm": 0.0,
+          "max_diff_mm": 90.2,
+          "negative_cell_count": 0
+        },
+        {
+          "pair": "(18-24) - (18-21)",
+          "min_diff_mm": -0.1,
+          "max_diff_mm": 72.25,
+          "negative_cell_count": 115699
+        },
+        {
+          "pair": "(24-30) - (24-27)",
+          "min_diff_mm": -0.09,
+          "max_diff_mm": 64.47000000000001,
+          "negative_cell_count": 111717
+        },
+        {
+          "pair": "(30-36) - (30-33)",
+          "min_diff_mm": -0.09999999999999998,
+          "max_diff_mm": 70.17,
+          "negative_cell_count": 114011
+        },
+        {
+          "pair": "(36-42) - (36-39)",
+          "min_diff_mm": -0.09,
+          "max_diff_mm": 102.36000000000001,
+          "negative_cell_count": 116931
+        },
+        {
+          "pair": "(42-48) - (42-45)",
+          "min_diff_mm": 0.0,
+          "max_diff_mm": 65.4,
+          "negative_cell_count": 0
+        },
+        {
+          "pair": "(48-54) - (48-51)",
+          "min_diff_mm": -0.09,
+          "max_diff_mm": 61.620000000000005,
+          "negative_cell_count": 115860
+        },
+        {
+          "pair": "(54-60) - (54-57)",
+          "min_diff_mm": 0.0,
+          "max_diff_mm": 48.879999999999995,
+          "negative_cell_count": 0
+        },
+        {
+          "pair": "(60-66) - (60-63)",
+          "min_diff_mm": -0.09,
+          "max_diff_mm": 104.09000000000002,
+          "negative_cell_count": 116830
+        },
+        {
+          "pair": "(66-72) - (66-69)",
+          "min_diff_mm": -0.09999999999999998,
+          "max_diff_mm": 108.79000000000002,
+          "negative_cell_count": 120867
+        },
+        {
+          "pair": "(72-78) - (72-75)",
+          "min_diff_mm": 0.0,
+          "max_diff_mm": 44.16,
+          "negative_cell_count": 0
+        },
+        {
+          "pair": "(78-84) - (78-81)",
+          "min_diff_mm": -0.09999999999999998,
+          "max_diff_mm": 64.12,
+          "negative_cell_count": 118860
+        },
+        {
+          "pair": "(84-90) - (84-87)",
+          "min_diff_mm": -0.09000000000000008,
+          "max_diff_mm": 63.35,
+          "negative_cell_count": 125478
+        },
+        {
+          "pair": "(90-96) - (90-93)",
+          "min_diff_mm": -0.1,
+          "max_diff_mm": 63.47000000000001,
+          "negative_cell_count": 134040
+        },
+        {
+          "pair": "(96-102) - (96-99)",
+          "min_diff_mm": 0.0,
+          "max_diff_mm": 63.0,
+          "negative_cell_count": 0
+        },
+        {
+          "pair": "(102-108) - (102-105)",
+          "min_diff_mm": -0.09999999999999987,
+          "max_diff_mm": 80.63000000000001,
+          "negative_cell_count": 126845
+        },
+        {
+          "pair": "(108-114) - (108-111)",
+          "min_diff_mm": -0.1,
+          "max_diff_mm": 72.2,
+          "negative_cell_count": 124107
+        },
+        {
+          "pair": "(114-120) - (114-117)",
+          "min_diff_mm": -0.09999999999999998,
+          "max_diff_mm": 57.11,
+          "negative_cell_count": 134358
+        },
+        {
+          "pair": "(120-126) - (120-123)",
+          "min_diff_mm": 0.0,
+          "max_diff_mm": 43.98,
+          "negative_cell_count": 0
+        },
+        {
+          "pair": "(126-132) - (126-129)",
+          "min_diff_mm": -0.10000000000000009,
+          "max_diff_mm": 48.010000000000005,
+          "negative_cell_count": 122296
+        },
+        {
+          "pair": "(132-138) - (132-135)",
+          "min_diff_mm": -0.09999999999999964,
+          "max_diff_mm": 81.04,
+          "negative_cell_count": 115079
+        },
+        {
+          "pair": "(138-144) - (138-141)",
+          "min_diff_mm": -0.1,
+          "max_diff_mm": 81.97,
+          "negative_cell_count": 121552
+        },
+        {
+          "pair": "(144-150) - (144-147)",
+          "min_diff_mm": 0.0,
+          "max_diff_mm": 49.65,
+          "negative_cell_count": 0
+        },
+        {
+          "pair": "(150-156) - (150-153)",
+          "min_diff_mm": -0.09000000000000008,
+          "max_diff_mm": 64.31,
+          "negative_cell_count": 121831
+        },
+        {
+          "pair": "(156-162) - (156-159)",
+          "min_diff_mm": 0.0,
+          "max_diff_mm": 128.6,
+          "negative_cell_count": 0
+        },
+        {
+          "pair": "(162-168) - (162-165)",
+          "min_diff_mm": 0.0,
+          "max_diff_mm": 98.50000000000001,
+          "negative_cell_count": 0
+        },
+        {
+          "pair": "(168-174) - (168-171)",
+          "min_diff_mm": 0.0,
+          "max_diff_mm": 68.4,
+          "negative_cell_count": 0
+        },
+        {
+          "pair": "(174-180) - (174-177)",
+          "min_diff_mm": 0.0,
+          "max_diff_mm": 70.2,
+          "negative_cell_count": 0
+        },
+        {
+          "pair": "(180-186) - (180-183)",
+          "min_diff_mm": -0.09,
+          "max_diff_mm": 63.88000000000001,
+          "negative_cell_count": 117078
+        },
+        {
+          "pair": "(186-192) - (186-189)",
+          "min_diff_mm": -0.09,
+          "max_diff_mm": 106.67000000000002,
+          "negative_cell_count": 119300
+        },
+        {
+          "pair": "(192-198) - (192-195)",
+          "min_diff_mm": -0.09999999999999998,
+          "max_diff_mm": 65.60000000000001,
+          "negative_cell_count": 112137
+        },
+        {
+          "pair": "(198-204) - (198-201)",
+          "min_diff_mm": -0.09999999999999998,
+          "max_diff_mm": 83.63000000000001,
+          "negative_cell_count": 110280
+        },
+        {
+          "pair": "(204-210) - (204-207)",
+          "min_diff_mm": 0.0,
+          "max_diff_mm": 76.7,
+          "negative_cell_count": 0
+        },
+        {
+          "pair": "(210-216) - (210-213)",
+          "min_diff_mm": -0.09999999999999987,
+          "max_diff_mm": 81.50000000000001,
+          "negative_cell_count": 116613
+        },
+        {
+          "pair": "(216-222) - (216-219)",
+          "min_diff_mm": -0.09000000000000008,
+          "max_diff_mm": 101.68,
+          "negative_cell_count": 109946
+        },
+        {
+          "pair": "(222-228) - (222-225)",
+          "min_diff_mm": 0.0,
+          "max_diff_mm": 104.7,
+          "negative_cell_count": 0
+        },
+        {
+          "pair": "(228-234) - (228-231)",
+          "min_diff_mm": 0.0,
+          "max_diff_mm": 101.0,
+          "negative_cell_count": 0
+        },
+        {
+          "pair": "(234-240) - (234-237)",
+          "min_diff_mm": -0.09000000000000008,
+          "max_diff_mm": 88.81,
+          "negative_cell_count": 119294
+        }
+      ]
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\Days_10-16__apcp_sfc_2019070900_c00.grib2",
+      "bytes": 2504435,
+      "message_count": 24,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 720,
+          "Nj": 361,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.5,
+          "di_deg": 0.5,
+          "dj_deg": 0.5
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190709
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        0
+      ],
+      "ensemble_header_counts": [
+        10
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1
+      ],
+      "bits_per_value_set": [
+        11,
+        12
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "240-246",
+      "last_step_range": "378-384",
+      "step_ranges": [
+        "240-246",
+        "246-252",
+        "252-258",
+        "258-264",
+        "264-270",
+        "270-276",
+        "276-282",
+        "282-288",
+        "288-294",
+        "294-300",
+        "300-306",
+        "306-312",
+        "312-318",
+        "318-324",
+        "324-330",
+        "330-336",
+        "336-342",
+        "342-348",
+        "348-354",
+        "354-360",
+        "360-366",
+        "366-372",
+        "372-378",
+        "378-384"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_102h__apcp_sfc_2019070800_c00.grib2",
+      "bytes": 12162468,
+      "message_count": 34,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190708
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        0
+      ],
+      "ensemble_header_counts": [
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "96-102",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30",
+        "30-33",
+        "30-36",
+        "36-39",
+        "36-42",
+        "42-45",
+        "42-48",
+        "48-51",
+        "48-54",
+        "54-57",
+        "54-60",
+        "60-63",
+        "60-66",
+        "66-69",
+        "66-72",
+        "72-75",
+        "72-78",
+        "78-81",
+        "78-84",
+        "84-87",
+        "84-90",
+        "90-93",
+        "90-96",
+        "96-99",
+        "96-102"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_102h__apcp_sfc_2019070800_p01.grib2",
+      "bytes": 10416161,
+      "message_count": 34,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190708
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        1
+      ],
+      "ensemble_header_counts": [
+        4,
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        9,
+        10,
+        11,
+        13
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "96-102",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30",
+        "30-33",
+        "30-36",
+        "36-39",
+        "36-42",
+        "42-45",
+        "42-48",
+        "48-51",
+        "48-54",
+        "54-57",
+        "54-60",
+        "60-63",
+        "60-66",
+        "66-69",
+        "66-72",
+        "72-75",
+        "72-78",
+        "78-81",
+        "78-84",
+        "84-87",
+        "84-90",
+        "90-93",
+        "90-96",
+        "96-99",
+        "96-102"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_102h__apcp_sfc_2019070800_p02.grib2",
+      "bytes": 10199420,
+      "message_count": 34,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190708
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        2
+      ],
+      "ensemble_header_counts": [
+        4,
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        9,
+        10,
+        11,
+        13,
+        14
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "96-102",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30",
+        "30-33",
+        "30-36",
+        "36-39",
+        "36-42",
+        "42-45",
+        "42-48",
+        "48-51",
+        "48-54",
+        "54-57",
+        "54-60",
+        "60-63",
+        "60-66",
+        "66-69",
+        "66-72",
+        "72-75",
+        "72-78",
+        "78-81",
+        "78-84",
+        "84-87",
+        "84-90",
+        "90-93",
+        "90-96",
+        "96-99",
+        "96-102"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_102h__apcp_sfc_2019070800_p03.grib2",
+      "bytes": 11221963,
+      "message_count": 34,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190708
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        3
+      ],
+      "ensemble_header_counts": [
+        4,
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "96-102",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30",
+        "30-33",
+        "30-36",
+        "36-39",
+        "36-42",
+        "42-45",
+        "42-48",
+        "48-51",
+        "48-54",
+        "54-57",
+        "54-60",
+        "60-63",
+        "60-66",
+        "66-69",
+        "66-72",
+        "72-75",
+        "72-78",
+        "78-81",
+        "78-84",
+        "84-87",
+        "84-90",
+        "90-93",
+        "90-96",
+        "96-99",
+        "96-102"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_102h__apcp_sfc_2019070800_p04.grib2",
+      "bytes": 10156653,
+      "message_count": 34,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190708
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        4
+      ],
+      "ensemble_header_counts": [
+        4,
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        10,
+        11,
+        13,
+        14
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "96-102",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30",
+        "30-33",
+        "30-36",
+        "36-39",
+        "36-42",
+        "42-45",
+        "42-48",
+        "48-51",
+        "48-54",
+        "54-57",
+        "54-60",
+        "60-63",
+        "60-66",
+        "66-69",
+        "66-72",
+        "72-75",
+        "72-78",
+        "78-81",
+        "78-84",
+        "84-87",
+        "84-90",
+        "90-93",
+        "90-96",
+        "96-99",
+        "96-102"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_102h__apcp_sfc_2019070900_c00.grib2",
+      "bytes": 12522604,
+      "message_count": 34,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190709
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        0
+      ],
+      "ensemble_header_counts": [
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "96-102",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30",
+        "30-33",
+        "30-36",
+        "36-39",
+        "36-42",
+        "42-45",
+        "42-48",
+        "48-51",
+        "48-54",
+        "54-57",
+        "54-60",
+        "60-63",
+        "60-66",
+        "66-69",
+        "66-72",
+        "72-75",
+        "72-78",
+        "78-81",
+        "78-84",
+        "84-87",
+        "84-90",
+        "90-93",
+        "90-96",
+        "96-99",
+        "96-102"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_102h__apcp_sfc_2019070900_p01.grib2",
+      "bytes": 12326095,
+      "message_count": 34,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190709
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        1
+      ],
+      "ensemble_header_counts": [
+        4,
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "96-102",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30",
+        "30-33",
+        "30-36",
+        "36-39",
+        "36-42",
+        "42-45",
+        "42-48",
+        "48-51",
+        "48-54",
+        "54-57",
+        "54-60",
+        "60-63",
+        "60-66",
+        "66-69",
+        "66-72",
+        "72-75",
+        "72-78",
+        "78-81",
+        "78-84",
+        "84-87",
+        "84-90",
+        "90-93",
+        "90-96",
+        "96-99",
+        "96-102"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_102h__apcp_sfc_2019070900_p02.grib2",
+      "bytes": 11539431,
+      "message_count": 34,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190709
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        2
+      ],
+      "ensemble_header_counts": [
+        4,
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "96-102",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30",
+        "30-33",
+        "30-36",
+        "36-39",
+        "36-42",
+        "42-45",
+        "42-48",
+        "48-51",
+        "48-54",
+        "54-57",
+        "54-60",
+        "60-63",
+        "60-66",
+        "66-69",
+        "66-72",
+        "72-75",
+        "72-78",
+        "78-81",
+        "78-84",
+        "84-87",
+        "84-90",
+        "90-93",
+        "90-96",
+        "96-99",
+        "96-102"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_102h__apcp_sfc_2019070900_p03.grib2",
+      "bytes": 11883130,
+      "message_count": 34,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190709
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        3
+      ],
+      "ensemble_header_counts": [
+        4,
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "96-102",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30",
+        "30-33",
+        "30-36",
+        "36-39",
+        "36-42",
+        "42-45",
+        "42-48",
+        "48-51",
+        "48-54",
+        "54-57",
+        "54-60",
+        "60-63",
+        "60-66",
+        "66-69",
+        "66-72",
+        "72-75",
+        "72-78",
+        "78-81",
+        "78-84",
+        "84-87",
+        "84-90",
+        "90-93",
+        "90-96",
+        "96-99",
+        "96-102"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_102h__apcp_sfc_2019070900_p04.grib2",
+      "bytes": 11684288,
+      "message_count": 34,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190709
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        4
+      ],
+      "ensemble_header_counts": [
+        4,
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        10,
+        11,
+        13,
+        14
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "96-102",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30",
+        "30-33",
+        "30-36",
+        "36-39",
+        "36-42",
+        "42-45",
+        "42-48",
+        "48-51",
+        "48-54",
+        "54-57",
+        "54-60",
+        "60-63",
+        "60-66",
+        "66-69",
+        "66-72",
+        "72-75",
+        "72-78",
+        "78-81",
+        "78-84",
+        "84-87",
+        "84-90",
+        "90-93",
+        "90-96",
+        "96-99",
+        "96-102"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_102h__apcp_sfc_2019071000_c00.grib2",
+      "bytes": 12744146,
+      "message_count": 34,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190710
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        0
+      ],
+      "ensemble_header_counts": [
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "96-102",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30",
+        "30-33",
+        "30-36",
+        "36-39",
+        "36-42",
+        "42-45",
+        "42-48",
+        "48-51",
+        "48-54",
+        "54-57",
+        "54-60",
+        "60-63",
+        "60-66",
+        "66-69",
+        "66-72",
+        "72-75",
+        "72-78",
+        "78-81",
+        "78-84",
+        "84-87",
+        "84-90",
+        "90-93",
+        "90-96",
+        "96-99",
+        "96-102"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_102h__apcp_sfc_2019071000_p01.grib2",
+      "bytes": 13436914,
+      "message_count": 34,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190710
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        1
+      ],
+      "ensemble_header_counts": [
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "96-102",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30",
+        "30-33",
+        "30-36",
+        "36-39",
+        "36-42",
+        "42-45",
+        "42-48",
+        "48-51",
+        "48-54",
+        "54-57",
+        "54-60",
+        "60-63",
+        "60-66",
+        "66-69",
+        "66-72",
+        "72-75",
+        "72-78",
+        "78-81",
+        "78-84",
+        "84-87",
+        "84-90",
+        "90-93",
+        "90-96",
+        "96-99",
+        "96-102"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_102h__apcp_sfc_2019071000_p02.grib2",
+      "bytes": 11913488,
+      "message_count": 34,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190710
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        2
+      ],
+      "ensemble_header_counts": [
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "96-102",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30",
+        "30-33",
+        "30-36",
+        "36-39",
+        "36-42",
+        "42-45",
+        "42-48",
+        "48-51",
+        "48-54",
+        "54-57",
+        "54-60",
+        "60-63",
+        "60-66",
+        "66-69",
+        "66-72",
+        "72-75",
+        "72-78",
+        "78-81",
+        "78-84",
+        "84-87",
+        "84-90",
+        "90-93",
+        "90-96",
+        "96-99",
+        "96-102"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_102h__apcp_sfc_2019071000_p03.grib2",
+      "bytes": 11215246,
+      "message_count": 34,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190710
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        3
+      ],
+      "ensemble_header_counts": [
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        10,
+        11,
+        12,
+        13
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "96-102",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30",
+        "30-33",
+        "30-36",
+        "36-39",
+        "36-42",
+        "42-45",
+        "42-48",
+        "48-51",
+        "48-54",
+        "54-57",
+        "54-60",
+        "60-63",
+        "60-66",
+        "66-69",
+        "66-72",
+        "72-75",
+        "72-78",
+        "78-81",
+        "78-84",
+        "84-87",
+        "84-90",
+        "90-93",
+        "90-96",
+        "96-99",
+        "96-102"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_102h__apcp_sfc_2019071000_p04.grib2",
+      "bytes": 10719956,
+      "message_count": 34,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190710
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        4
+      ],
+      "ensemble_header_counts": [
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        9,
+        10,
+        11,
+        13
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "96-102",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30",
+        "30-33",
+        "30-36",
+        "36-39",
+        "36-42",
+        "42-45",
+        "42-48",
+        "48-51",
+        "48-54",
+        "54-57",
+        "54-60",
+        "60-63",
+        "60-66",
+        "66-69",
+        "66-72",
+        "72-75",
+        "72-78",
+        "78-81",
+        "78-84",
+        "84-87",
+        "84-90",
+        "90-93",
+        "90-96",
+        "96-99",
+        "96-102"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_30h__apcp_sfc_2019071000_p05.grib2",
+      "bytes": 3351886,
+      "message_count": 10,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190710
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        5
+      ],
+      "ensemble_header_counts": [
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        10,
+        13
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "24-30",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_30h__apcp_sfc_2019071000_p06.grib2",
+      "bytes": 3299641,
+      "message_count": 10,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190710
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        6
+      ],
+      "ensemble_header_counts": [
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        10,
+        11,
+        13
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "24-30",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_30h__apcp_sfc_2019071000_p07.grib2",
+      "bytes": 3192338,
+      "message_count": 10,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190710
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        7
+      ],
+      "ensemble_header_counts": [
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        10,
+        11,
+        13
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "24-30",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_30h__apcp_sfc_2019071000_p08.grib2",
+      "bytes": 3727836,
+      "message_count": 10,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190710
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        8
+      ],
+      "ensemble_header_counts": [
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        10,
+        11,
+        13
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "24-30",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_30h__apcp_sfc_2019071000_p09.grib2",
+      "bytes": 2978831,
+      "message_count": 10,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190710
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        9
+      ],
+      "ensemble_header_counts": [
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        10,
+        11,
+        13
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "24-30",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30"
+      ],
+      "pair_diff_diagnostics": []
+    },
+    {
+      "path": "D:\\Jalpaiguri Hackathon\\data\\raw\\phase0_samples\\gefsv12_reforecast\\subset_0_30h__apcp_sfc_2019071000_p10.grib2",
+      "bytes": 4044564,
+      "message_count": 10,
+      "corrupt_messages": 0,
+      "grid_signatures": [
+        {
+          "Ni": 1440,
+          "Nj": 721,
+          "lat_first": 90.0,
+          "lat_last": -90.0,
+          "lon_first": 0.0,
+          "lon_last": 359.75,
+          "di_deg": 0.25,
+          "dj_deg": 0.25
+        }
+      ],
+      "short_names": [
+        "tp"
+      ],
+      "units": [
+        "kg m**-2"
+      ],
+      "data_dates": [
+        20190710
+      ],
+      "data_times_hh": [
+        0
+      ],
+      "perturbation_numbers": [
+        10
+      ],
+      "ensemble_header_counts": [
+        10,
+        20
+      ],
+      "packing_types": [
+        "grid_complex_spatial_differencing"
+      ],
+      "decimal_scale_factors": [
+        1,
+        2
+      ],
+      "bits_per_value_set": [
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "total_missing_values": 0,
+      "first_step_range": "0-3",
+      "last_step_range": "24-30",
+      "step_ranges": [
+        "0-3",
+        "0-6",
+        "6-9",
+        "6-12",
+        "12-15",
+        "12-18",
+        "18-21",
+        "18-24",
+        "24-27",
+        "24-30"
+      ],
+      "pair_diff_diagnostics": []
+    }
+  ]
+}

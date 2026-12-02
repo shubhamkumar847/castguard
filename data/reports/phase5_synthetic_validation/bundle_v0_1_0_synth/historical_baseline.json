@@ -1,0 +1,15 @@
+{
+  "model_id": "historical_baseline",
+  "model_version": "5.2_historical_baseline_v1",
+  "train_partition_sha256": "abba8d2ea0d239b0dd5cf2aa32519fd734ead6c8edc3a413058e5f3a9fe3865e",
+  "target_version": "4.1_target_spec_v1",
+  "label_version": "4.4_label_schema_v1",
+  "is_synthetic_non_production": true,
+  "valid_train_count": 154,
+  "positive_count": 51,
+  "negative_count": 103,
+  "missing_excluded_count": 8,
+  "p_historical": 0.33116883116883117,
+  "regime_note": "NOMINAL_MIXED_PREVALENCE",
+  "artifact_sha256": "007b984bb6056adca93dfe9a510e5f42c7a3181fe1f21bf3edcec6e0bccb315a"
+}

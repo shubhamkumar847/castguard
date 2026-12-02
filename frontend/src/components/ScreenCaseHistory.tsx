@@ -21,11 +21,14 @@ export function ScreenCaseHistory({ cases, activeResponse, health }: ScreenCaseH
   const smokeValidEnd = smoke.valid_period_utc.split('/')[1] ?? smoke.valid_period_utc;
   const smokeDates = formatDualTimestamp(smokeValidEnd);
 
-  const syntheticRows: CaseHistoryRow[] = (cases.length > 0 ? cases : ['demo-001']).map((caseId) => {
+  const syntheticRows: CaseHistoryRow[] = (cases.length > 0 ? cases : ['CASE-TEESTA-DEMO-001']).map((caseId) => {
     const matchesActive = activeResponse && activeResponse.case_id === caseId;
-    const validDual = matchesActive
-      ? formatDualTimestamp(activeResponse.valid_time)
-      : { utc: 'Synthetic fixture window', ist: '—' };
+    const validDual =
+      matchesActive && activeResponse.valid_time
+        ? formatDualTimestamp(activeResponse.valid_time)
+        : matchesActive && activeResponse.decision_timestamp_utc
+          ? formatDualTimestamp(activeResponse.decision_timestamp_utc)
+          : { utc: 'GEFSv12 synthetic / C4-C5 ABSTAIN', ist: '—' };
     const decision = matchesActive
       ? resolveReliabilityDecision(activeResponse, health)
       : null;

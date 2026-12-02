@@ -11,8 +11,14 @@ import {
 } from 'lucide-react';
 import provenanceManifest from '../../../data/PROVENANCE_MANIFEST.json';
 import type { LanguageStrings } from '../i18n/translations';
-import type { HealthResponse, ReliabilityResponse } from '../types/reliability';
+import type {
+  HealthResponse,
+  InlineForecastInput,
+  ReadinessResponse,
+  ReliabilityResponse,
+} from '../types/reliability';
 import {
+  buildWindowFromLeadDay,
   computeLeadHours,
   formatDualTimestamp,
   formatMissingMm,
@@ -26,12 +32,16 @@ import {
 } from './StateFeedback';
 
 export const VERIFIED_SMOKE_OPTION_ID = 'verified-smoke-2019-07-10';
+export const CUSTOM_GEFS_OPTION_ID = 'custom-gefs-inline';
 
 interface ScreenDashboardProps {
   health: HealthResponse | null;
+  readiness?: ReadinessResponse | null;
   cases: string[];
   selectedRecordId: string;
   onSelectRecord: (recordId: string) => void;
+  inlineInput: InlineForecastInput;
+  onInlineInputChange: (next: InlineForecastInput) => void;
   onRefresh: () => void;
   loading: boolean;
   error: string | null;
@@ -42,9 +52,12 @@ interface ScreenDashboardProps {
 
 export function ScreenDashboard({
   health,
+  readiness,
   cases,
   selectedRecordId,
   onSelectRecord,
+  inlineInput,
+  onInlineInputChange,
   onRefresh,
   loading,
   error,
@@ -55,24 +68,44 @@ export function ScreenDashboard({
   const [openGlossaryTerm, setOpenGlossaryTerm] = useState<string | null>(null);
 
   const isVerifiedSmoke = selectedRecordId === VERIFIED_SMOKE_OPTION_ID;
+  const isCustomInline = selectedRecordId === CUSTOM_GEFS_OPTION_ID;
   const smoke = provenanceManifest.provisional_smoke_test_result;
 
   const caseOptions: Array<{ id: string; label: string }> = [
     ...cases.map((id) => ({
       id,
-      label: `${id} (Synthetic Demo Sample)`,
+      label: `${id} (Backend Check)`,
     })),
     {
+      id: CUSTOM_GEFS_OPTION_ID,
+      label: 'Custom GEFSv12 Forecast Check (c00..p04)',
+    },
+    {
       id: VERIFIED_SMOKE_OPTION_ID,
-      label: `2019-07-10 Real Verified Point Check (42.39 vs 43.46 mm)`,
+      label: '2019-07-10 Real Verified Point Check (42.39 vs 43.46 mm)',
     },
   ];
 
+  const inlineWindow = buildWindowFromLeadDay(inlineInput.issue_time_utc, inlineInput.lead_day);
+
   const activeLeadText = isVerifiedSmoke
     ? '+3 to +27 h'
-    : response
-      ? `+${computeLeadHours(response.issue_time, response.valid_time) ?? 24} ${t.hoursAheadSuffix}`
-      : '—';
+    : isCustomInline
+      ? inlineWindow.leadHoursLabel
+      : response?.issue_time && response?.valid_time
+        ? `+${computeLeadHours(response.issue_time, response.valid_time) ?? 24} ${t.hoursAheadSuffix}`
+        : '+3 to +27 h (Day 1)';
+
+  function updateMember(memberKey: keyof InlineForecastInput['member_precip_mm'], raw: string) {
+    const val = Number.parseFloat(raw);
+    onInlineInputChange({
+      ...inlineInput,
+      member_precip_mm: {
+        ...inlineInput.member_precip_mm,
+        [memberKey]: Number.isFinite(val) && val >= 0 ? val : 0,
+      },
+    });
+  }
 
   function renderForecastCard() {
     if (isVerifiedSmoke) {
@@ -173,18 +206,36 @@ export function ScreenDashboard({
     if (error) {
       return <BackendErrorAlert message={error} onRetry={onRefresh} t={t} />;
     }
-    if (emptyCases) {
+    if (emptyCases && !isCustomInline) {
       return <EmptyCasesAlert onRetry={onRefresh} t={t} />;
     }
     if (!response) {
       return null;
     }
 
-    const decision = resolveReliabilityDecision(response, health);
+    const decision = resolveReliabilityDecision(response, health, readiness);
     const badgeCopy = t.badges[decision.effectiveState];
-    const issued = formatDualTimestamp(response.issue_time);
-    const valid = formatDualTimestamp(response.valid_time);
-    const leadHours = computeLeadHours(response.issue_time, response.valid_time);
+    const hasLegacyTimestamps = Boolean(response.issue_time && response.valid_time);
+    const winStartIso = hasLegacyTimestamps
+      ? response.issue_time!
+      : inlineWindow.startUtc;
+    const winEndIso = hasLegacyTimestamps
+      ? response.valid_time!
+      : inlineWindow.endUtc;
+    const issued = formatDualTimestamp(winStartIso);
+    const valid = formatDualTimestamp(winEndIso);
+
+    const activeLat = response.location?.lat ?? (isCustomInline ? inlineInput.lat : 26.5);
+    const activeLon = response.location?.lon ?? (isCustomInline ? inlineInput.lon : 88.75);
+
+    const forecastMeanMm = isCustomInline
+      ? (inlineInput.member_precip_mm.c00 +
+          inlineInput.member_precip_mm.p01 +
+          inlineInput.member_precip_mm.p02 +
+          inlineInput.member_precip_mm.p03 +
+          inlineInput.member_precip_mm.p04) /
+        5
+      : null;
 
     const BadgeIcon =
       decision.effectiveState === 'TRUST'
@@ -193,7 +244,11 @@ export function ScreenDashboard({
           ? AlertTriangle
           : MinusCircle;
 
-    const abstainReasonText = t.decisionReasons[decision.reasonKey];
+    const baseReason = t.decisionReasons[decision.reasonKey];
+    const abstainReasonText =
+      decision.abstainReasonDetail && !decision.isSynthetic
+        ? `${baseReason} (${decision.abstainReasonDetail})`
+        : baseReason;
 
     return (
       <article
@@ -208,7 +263,11 @@ export function ScreenDashboard({
             <h2>{t.recordTitle}</h2>
           </div>
           <span className="record-kind-pill record-kind-pill--synthetic">
-            {decision.isSynthetic ? 'SYNTHETIC DEMO CHECK' : 'LIVE API CHECK'}
+            {isCustomInline
+              ? 'LIVE FASTAPI CHECK (GEFSv12)'
+              : decision.isSynthetic
+                ? 'SYNTHETIC DEMO CHECK'
+                : 'FASTAPI SERVICE CHECK'}
           </span>
         </div>
 
@@ -241,7 +300,7 @@ export function ScreenDashboard({
               <MapPin size={14} aria-hidden="true" /> {t.locationLabel}
             </dt>
             <dd>
-              <strong>point: 26.5°N, 88.75°E</strong>
+              <strong>{formatPointLabel(activeLat, activeLon)}</strong>
               <span className="sub-detail">{t.pointVsBasinNote}</span>
             </dd>
           </div>
@@ -254,15 +313,23 @@ export function ScreenDashboard({
                 {issued.ist} → {valid.ist}
               </span>
               <span className="sub-detail">
-                UTC: {issued.utc} → {valid.utc} ({leadHours !== null ? `+${leadHours} ${t.hoursAheadSuffix}` : '—'})
+                UTC: {issued.utc} → {valid.utc}
               </span>
             </dd>
           </div>
           <div className="record-item">
             <dt>{t.forecastValueLabel}</dt>
             <dd>
-              <span>{t.missingValueText}</span>
-              <span className="sub-detail">Synthetic sample does not include real rain mm</span>
+              <span>
+                {isCustomInline
+                  ? `${inlineInput.member_precip_mm.c00.toFixed(1)} mm c00 (mean ${forecastMeanMm?.toFixed(1)} mm)`
+                  : t.missingValueText}
+              </span>
+              <span className="sub-detail">
+                {isCustomInline
+                  ? 'NOAA GEFSv12 5-member input sent to live FastAPI scorer'
+                  : 'Demo case sample or unprovided rainfall figure'}
+              </span>
             </dd>
           </div>
           <div className="record-item">
@@ -278,7 +345,7 @@ export function ScreenDashboard({
 
         <p className="muted-note">
           Calibrated P(BUST): <strong data-testid="p-bust-display">{decision.pBustDisplay}</strong> ·
-          Full technical provenance and SHA-256 hashes are in <strong>Provenance</strong> and{' '}
+          Full technical provenance and backend readiness are in <strong>Provenance</strong> and{' '}
           <strong>Dataset Status</strong>.
         </p>
       </article>
@@ -312,6 +379,74 @@ export function ScreenDashboard({
                 ))}
               </select>
             </div>
+
+            {isCustomInline && (
+              <div className="inline-gefs-box" aria-label="Custom GEFSv12 inputs">
+                <div className="inline-gefs-row">
+                  <div className="field">
+                    <label htmlFor="gefs-lat">Lat (0.25°)</label>
+                    <input
+                      id="gefs-lat"
+                      type="number"
+                      step="0.25"
+                      value={inlineInput.lat}
+                      onChange={(e) =>
+                        onInlineInputChange({
+                          ...inlineInput,
+                          lat: Number.parseFloat(e.target.value) || 26.5,
+                        })
+                      }
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="gefs-lon">Lon (0.25°)</label>
+                    <input
+                      id="gefs-lon"
+                      type="number"
+                      step="0.25"
+                      value={inlineInput.lon}
+                      onChange={(e) =>
+                        onInlineInputChange({
+                          ...inlineInput,
+                          lon: Number.parseFloat(e.target.value) || 88.75,
+                        })
+                      }
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="gefs-lead">Lead Day</label>
+                    <input
+                      id="gefs-lead"
+                      type="number"
+                      min={1}
+                      max={9}
+                      value={inlineInput.lead_day}
+                      onChange={(e) =>
+                        onInlineInputChange({
+                          ...inlineInput,
+                          lead_day: Math.min(9, Math.max(1, Number.parseInt(e.target.value, 10) || 1)),
+                        })
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="inline-gefs-members">
+                  {(['c00', 'p01', 'p02', 'p03', 'p04'] as const).map((m) => (
+                    <div className="field" key={m}>
+                      <label htmlFor={`gefs-${m}`}>{m} mm</label>
+                      <input
+                        id={`gefs-${m}`}
+                        type="number"
+                        step="0.1"
+                        min={0}
+                        value={inlineInput.member_precip_mm[m]}
+                        onChange={(e) => updateMember(m, e.target.value)}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <button
               type="button"
@@ -366,7 +501,11 @@ export function ScreenDashboard({
         <div className="summary-banner" aria-label="Operational telemetry banner">
           <div className="summary-metric">
             <span className="summary-metric-label">Grid Point (Not Basin)</span>
-            <span className="summary-metric-value">26.5°N, 88.75°E</span>
+            <span className="summary-metric-value">
+              {isCustomInline
+                ? `${inlineInput.lat}°N, ${inlineInput.lon}°E`
+                : '26.5°N, 88.75°E'}
+            </span>
           </div>
           <div className="summary-metric">
             <span className="summary-metric-label">Lead Time</span>
@@ -377,9 +516,11 @@ export function ScreenDashboard({
             <span className="summary-metric-value">— (ABSTAIN)</span>
           </div>
           <div className="summary-metric">
-            <span className="summary-metric-label">Record Mode</span>
+            <span className="summary-metric-label">C4/C5 Gates</span>
             <span className="summary-metric-value">
-              {isVerifiedSmoke ? 'REAL SMOKE' : 'SYNTHETIC DEMO'}
+              {readiness && readiness.c4_approved && readiness.c5_approved
+                ? 'APPROVED'
+                : 'OPEN (ABSTAIN)'}
             </span>
           </div>
         </div>

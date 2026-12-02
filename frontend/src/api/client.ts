@@ -1,4 +1,11 @@
-import type { CasesResponse, HealthResponse, ReliabilityResponse } from '../types/reliability';
+import type {
+  CasesResponse,
+  ContractMetadataResponse,
+  HealthResponse,
+  InlineForecastInput,
+  ReadinessResponse,
+  ReliabilityResponse,
+} from '../types/reliability';
 
 export function resolveApiBase(): string {
   if (typeof window !== 'undefined') {
@@ -70,7 +77,12 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
     }
 
     if (!res.ok) {
-      const code = typeof data.error === 'string' ? data.error : undefined;
+      const code =
+        typeof data.code === 'string'
+          ? data.code
+          : typeof data.error === 'string'
+            ? data.error
+            : undefined;
       const msg =
         typeof data.message === 'string'
           ? data.message
@@ -93,12 +105,10 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
       throw err;
     }
     if (err instanceof DOMException && err.name === 'AbortError') {
-      throw new ApiError('The check took too long to respond.', 408, 'TIMEOUT');
+      throw new ApiError('Request timed out while contacting the reliability backend.', 408, 'TIMEOUT');
     }
     throw new ApiError(
-      err instanceof Error
-        ? err.message
-        : 'Could not reach the CASTGUARD service.',
+      'Unable to reach the reliability backend on port 8000. Verify START_BACKEND / uvicorn is running.',
       0,
       'NETWORK_ERROR',
     );
@@ -111,25 +121,34 @@ export function fetchHealth(): Promise<HealthResponse> {
   return requestJson<HealthResponse>('/api/v1/health');
 }
 
+export function fetchReadiness(): Promise<ReadinessResponse> {
+  return requestJson<ReadinessResponse>('/api/v1/reliability/readiness');
+}
+
+export function fetchContractMetadata(): Promise<ContractMetadataResponse> {
+  return requestJson<ContractMetadataResponse>('/api/v1/metadata/contract');
+}
+
 export function fetchCases(): Promise<CasesResponse> {
   return requestJson<CasesResponse>('/api/v1/cases');
 }
 
-export async function scoreReliabilityCase(caseId: string): Promise<ReliabilityResponse> {
-  const response = await requestJson<ReliabilityResponse>('/api/v1/reliability/score', {
+export function scoreReliabilityCase(caseId: string): Promise<ReliabilityResponse> {
+  return requestJson<ReliabilityResponse>('/api/v1/reliability/score', {
     method: 'POST',
     body: JSON.stringify({
       case_id: caseId,
-      expected_feature_schema_version: '1.0',
+      expected_feature_schema_version: '4.7_feature_schema_v1',
     }),
   });
+}
 
-  if (response.state === 'ABSTAIN') {
-    return {
-      ...response,
-      p_bust: null,
-      abstained: true,
-    };
-  }
-  return response;
+export function scoreInlineForecast(payload: InlineForecastInput): Promise<ReliabilityResponse> {
+  return requestJson<ReliabilityResponse>('/api/v1/reliability/score', {
+    method: 'POST',
+    body: JSON.stringify({
+      ...payload,
+      extra_metadata_keys: payload.extra_metadata_keys ?? [],
+    }),
+  });
 }

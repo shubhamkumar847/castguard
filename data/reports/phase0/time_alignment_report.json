@@ -1,0 +1,1139 @@
+{
+  "generated_utc": "2026-12-02T10:58:05.749240+00:00",
+  "imd_time_convention": {
+    "source_units": "days since 1900-12-31 00:00:00 (calendar date label)",
+    "physical_accumulation_ist": "08:30 IST (D-1) to 08:30 IST (D)",
+    "physical_accumulation_utc": "03:00 UTC (D-1) to 03:00 UTC (D)",
+    "sample_count_days": 365
+  },
+  "full_run_2019070900_c00_d1_to_d16": {
+    "valid_count": 9,
+    "rejected_count": 8,
+    "evaluations": [
+      {
+        "issue_utc": "2019-07-09T00:00:00+00:00",
+        "imd_date_label": "2019-07-09",
+        "imd_window_utc": "2019-07-08T03:00:00+00:00 .. 2019-07-09T03:00:00+00:00",
+        "required_step_window_h": [
+          -21,
+          3
+        ],
+        "lead_day": 0,
+        "status": "REJECTED",
+        "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW",
+        "detail": "IMD window starts 21h before forecast issue_utc.",
+        "segments": []
+      },
+      {
+        "issue_utc": "2019-07-09T00:00:00+00:00",
+        "imd_date_label": "2019-07-10",
+        "imd_window_utc": "2019-07-09T03:00:00+00:00 .. 2019-07-10T03:00:00+00:00",
+        "required_step_window_h": [
+          3,
+          27
+        ],
+        "lead_day": 1,
+        "status": "VALID",
+        "reason": "EXACT_24H_03UTC_MATCH",
+        "grid_shape": [
+          721,
+          1440
+        ],
+        "segments": [
+          {
+            "step": "3-6",
+            "op": "subtract_3h_from_6h",
+            "sources": [
+              "0-6",
+              "0-3"
+            ]
+          },
+          {
+            "step": "6-12",
+            "op": "direct",
+            "sources": [
+              "6-12"
+            ]
+          },
+          {
+            "step": "12-18",
+            "op": "direct",
+            "sources": [
+              "12-18"
+            ]
+          },
+          {
+            "step": "18-24",
+            "op": "direct",
+            "sources": [
+              "18-24"
+            ]
+          },
+          {
+            "step": "24-27",
+            "op": "direct",
+            "sources": [
+              "24-27"
+            ]
+          }
+        ]
+      },
+      {
+        "issue_utc": "2019-07-09T00:00:00+00:00",
+        "imd_date_label": "2019-07-11",
+        "imd_window_utc": "2019-07-10T03:00:00+00:00 .. 2019-07-11T03:00:00+00:00",
+        "required_step_window_h": [
+          27,
+          51
+        ],
+        "lead_day": 2,
+        "status": "VALID",
+        "reason": "EXACT_24H_03UTC_MATCH",
+        "grid_shape": [
+          721,
+          1440
+        ],
+        "segments": [
+          {
+            "step": "27-30",
+            "op": "subtract_3h_from_6h",
+            "sources": [
+              "24-30",
+              "24-27"
+            ]
+          },
+          {
+            "step": "30-36",
+            "op": "direct",
+            "sources": [
+              "30-36"
+            ]
+          },
+          {
+            "step": "36-42",
+            "op": "direct",
+            "sources": [
+              "36-42"
+            ]
+          },
+          {
+            "step": "42-48",
+            "op": "direct",
+            "sources": [
+              "42-48"
+            ]
+          },
+          {
+            "step": "48-51",
+            "op": "direct",
+            "sources": [
+              "48-51"
+            ]
+          }
+        ]
+      },
+      {
+        "issue_utc": "2019-07-09T00:00:00+00:00",
+        "imd_date_label": "2019-07-12",
+        "imd_window_utc": "2019-07-11T03:00:00+00:00 .. 2019-07-12T03:00:00+00:00",
+        "required_step_window_h": [
+          51,
+          75
+        ],
+        "lead_day": 3,
+        "status": "VALID",
+        "reason": "EXACT_24H_03UTC_MATCH",
+        "grid_shape": [
+          721,
+          1440
+        ],
+        "segments": [
+          {
+            "step": "51-54",
+            "op": "subtract_3h_from_6h",
+            "sources": [
+              "48-54",
+              "48-51"
+            ]
+          },
+          {
+            "step": "54-60",
+            "op": "direct",
+            "sources": [
+              "54-60"
+            ]
+          },
+          {
+            "step": "60-66",
+            "op": "direct",
+            "sources": [
+              "60-66"
+            ]
+          },
+          {
+            "step": "66-72",
+            "op": "direct",
+            "sources": [
+              "66-72"
+            ]
+          },
+          {
+            "step": "72-75",
+            "op": "direct",
+            "sources": [
+              "72-75"
+            ]
+          }
+        ]
+      },
+      {
+        "issue_utc": "2019-07-09T00:00:00+00:00",
+        "imd_date_label": "2019-07-13",
+        "imd_window_utc": "2019-07-12T03:00:00+00:00 .. 2019-07-13T03:00:00+00:00",
+        "required_step_window_h": [
+          75,
+          99
+        ],
+        "lead_day": 4,
+        "status": "VALID",
+        "reason": "EXACT_24H_03UTC_MATCH",
+        "grid_shape": [
+          721,
+          1440
+        ],
+        "segments": [
+          {
+            "step": "75-78",
+            "op": "subtract_3h_from_6h",
+            "sources": [
+              "72-78",
+              "72-75"
+            ]
+          },
+          {
+            "step": "78-84",
+            "op": "direct",
+            "sources": [
+              "78-84"
+            ]
+          },
+          {
+            "step": "84-90",
+            "op": "direct",
+            "sources": [
+              "84-90"
+            ]
+          },
+          {
+            "step": "90-96",
+            "op": "direct",
+            "sources": [
+              "90-96"
+            ]
+          },
+          {
+            "step": "96-99",
+            "op": "direct",
+            "sources": [
+              "96-99"
+            ]
+          }
+        ]
+      },
+      {
+        "issue_utc": "2019-07-09T00:00:00+00:00",
+        "imd_date_label": "2019-07-14",
+        "imd_window_utc": "2019-07-13T03:00:00+00:00 .. 2019-07-14T03:00:00+00:00",
+        "required_step_window_h": [
+          99,
+          123
+        ],
+        "lead_day": 5,
+        "status": "VALID",
+        "reason": "EXACT_24H_03UTC_MATCH",
+        "grid_shape": [
+          721,
+          1440
+        ],
+        "segments": [
+          {
+            "step": "99-102",
+            "op": "subtract_3h_from_6h",
+            "sources": [
+              "96-102",
+              "96-99"
+            ]
+          },
+          {
+            "step": "102-108",
+            "op": "direct",
+            "sources": [
+              "102-108"
+            ]
+          },
+          {
+            "step": "108-114",
+            "op": "direct",
+            "sources": [
+              "108-114"
+            ]
+          },
+          {
+            "step": "114-120",
+            "op": "direct",
+            "sources": [
+              "114-120"
+            ]
+          },
+          {
+            "step": "120-123",
+            "op": "direct",
+            "sources": [
+              "120-123"
+            ]
+          }
+        ]
+      },
+      {
+        "issue_utc": "2019-07-09T00:00:00+00:00",
+        "imd_date_label": "2019-07-15",
+        "imd_window_utc": "2019-07-14T03:00:00+00:00 .. 2019-07-15T03:00:00+00:00",
+        "required_step_window_h": [
+          123,
+          147
+        ],
+        "lead_day": 6,
+        "status": "VALID",
+        "reason": "EXACT_24H_03UTC_MATCH",
+        "grid_shape": [
+          721,
+          1440
+        ],
+        "segments": [
+          {
+            "step": "123-126",
+            "op": "subtract_3h_from_6h",
+            "sources": [
+              "120-126",
+              "120-123"
+            ]
+          },
+          {
+            "step": "126-132",
+            "op": "direct",
+            "sources": [
+              "126-132"
+            ]
+          },
+          {
+            "step": "132-138",
+            "op": "direct",
+            "sources": [
+              "132-138"
+            ]
+          },
+          {
+            "step": "138-144",
+            "op": "direct",
+            "sources": [
+              "138-144"
+            ]
+          },
+          {
+            "step": "144-147",
+            "op": "direct",
+            "sources": [
+              "144-147"
+            ]
+          }
+        ]
+      },
+      {
+        "issue_utc": "2019-07-09T00:00:00+00:00",
+        "imd_date_label": "2019-07-16",
+        "imd_window_utc": "2019-07-15T03:00:00+00:00 .. 2019-07-16T03:00:00+00:00",
+        "required_step_window_h": [
+          147,
+          171
+        ],
+        "lead_day": 7,
+        "status": "VALID",
+        "reason": "EXACT_24H_03UTC_MATCH",
+        "grid_shape": [
+          721,
+          1440
+        ],
+        "segments": [
+          {
+            "step": "147-150",
+            "op": "subtract_3h_from_6h",
+            "sources": [
+              "144-150",
+              "144-147"
+            ]
+          },
+          {
+            "step": "150-156",
+            "op": "direct",
+            "sources": [
+              "150-156"
+            ]
+          },
+          {
+            "step": "156-162",
+            "op": "direct",
+            "sources": [
+              "156-162"
+            ]
+          },
+          {
+            "step": "162-168",
+            "op": "direct",
+            "sources": [
+              "162-168"
+            ]
+          },
+          {
+            "step": "168-171",
+            "op": "direct",
+            "sources": [
+              "168-171"
+            ]
+          }
+        ]
+      },
+      {
+        "issue_utc": "2019-07-09T00:00:00+00:00",
+        "imd_date_label": "2019-07-17",
+        "imd_window_utc": "2019-07-16T03:00:00+00:00 .. 2019-07-17T03:00:00+00:00",
+        "required_step_window_h": [
+          171,
+          195
+        ],
+        "lead_day": 8,
+        "status": "VALID",
+        "reason": "EXACT_24H_03UTC_MATCH",
+        "grid_shape": [
+          721,
+          1440
+        ],
+        "segments": [
+          {
+            "step": "171-174",
+            "op": "subtract_3h_from_6h",
+            "sources": [
+              "168-174",
+              "168-171"
+            ]
+          },
+          {
+            "step": "174-180",
+            "op": "direct",
+            "sources": [
+              "174-180"
+            ]
+          },
+          {
+            "step": "180-186",
+            "op": "direct",
+            "sources": [
+              "180-186"
+            ]
+          },
+          {
+            "step": "186-192",
+            "op": "direct",
+            "sources": [
+              "186-192"
+            ]
+          },
+          {
+            "step": "192-195",
+            "op": "direct",
+            "sources": [
+              "192-195"
+            ]
+          }
+        ]
+      },
+      {
+        "issue_utc": "2019-07-09T00:00:00+00:00",
+        "imd_date_label": "2019-07-18",
+        "imd_window_utc": "2019-07-17T03:00:00+00:00 .. 2019-07-18T03:00:00+00:00",
+        "required_step_window_h": [
+          195,
+          219
+        ],
+        "lead_day": 9,
+        "status": "VALID",
+        "reason": "EXACT_24H_03UTC_MATCH",
+        "grid_shape": [
+          721,
+          1440
+        ],
+        "segments": [
+          {
+            "step": "195-198",
+            "op": "subtract_3h_from_6h",
+            "sources": [
+              "192-198",
+              "192-195"
+            ]
+          },
+          {
+            "step": "198-204",
+            "op": "direct",
+            "sources": [
+              "198-204"
+            ]
+          },
+          {
+            "step": "204-210",
+            "op": "direct",
+            "sources": [
+              "204-210"
+            ]
+          },
+          {
+            "step": "210-216",
+            "op": "direct",
+            "sources": [
+              "210-216"
+            ]
+          },
+          {
+            "step": "216-219",
+            "op": "direct",
+            "sources": [
+              "216-219"
+            ]
+          }
+        ]
+      },
+      {
+        "issue_utc": "2019-07-09T00:00:00+00:00",
+        "imd_date_label": "2019-07-19",
+        "imd_window_utc": "2019-07-18T03:00:00+00:00 .. 2019-07-19T03:00:00+00:00",
+        "required_step_window_h": [
+          219,
+          243
+        ],
+        "lead_day": 10,
+        "status": "REJECTED",
+        "reason": "MISSING_03UTC_BOUNDARY_IN_6HOURLY_RANGE",
+        "detail": "No exact forecast segment covering step [240, 243]h (archived steps end or lack 3h resolution).",
+        "segments": [
+          {
+            "step": "219-222",
+            "op": "subtract_3h_from_6h",
+            "grid": "721x1440"
+          },
+          {
+            "step": "222-228",
+            "op": "direct",
+            "grid": "721x1440"
+          },
+          {
+            "step": "228-234",
+            "op": "direct",
+            "grid": "721x1440"
+          },
+          {
+            "step": "234-240",
+            "op": "direct",
+            "grid": "721x1440"
+          }
+        ]
+      },
+      {
+        "issue_utc": "2019-07-09T00:00:00+00:00",
+        "imd_date_label": "2019-07-20",
+        "imd_window_utc": "2019-07-19T03:00:00+00:00 .. 2019-07-20T03:00:00+00:00",
+        "required_step_window_h": [
+          243,
+          267
+        ],
+        "lead_day": 11,
+        "status": "REJECTED",
+        "reason": "MISSING_03UTC_BOUNDARY_IN_6HOURLY_RANGE",
+        "detail": "No exact forecast segment covering step [243, 246]h (archived steps end or lack 3h resolution).",
+        "segments": []
+      },
+      {
+        "issue_utc": "2019-07-09T00:00:00+00:00",
+        "imd_date_label": "2019-07-21",
+        "imd_window_utc": "2019-07-20T03:00:00+00:00 .. 2019-07-21T03:00:00+00:00",
+        "required_step_window_h": [
+          267,
+          291
+        ],
+        "lead_day": 12,
+        "status": "REJECTED",
+        "reason": "MISSING_03UTC_BOUNDARY_IN_6HOURLY_RANGE",
+        "detail": "No exact forecast segment covering step [267, 270]h (archived steps end or lack 3h resolution).",
+        "segments": []
+      },
+      {
+        "issue_utc": "2019-07-09T00:00:00+00:00",
+        "imd_date_label": "2019-07-22",
+        "imd_window_utc": "2019-07-21T03:00:00+00:00 .. 2019-07-22T03:00:00+00:00",
+        "required_step_window_h": [
+          291,
+          315
+        ],
+        "lead_day": 13,
+        "status": "REJECTED",
+        "reason": "MISSING_03UTC_BOUNDARY_IN_6HOURLY_RANGE",
+        "detail": "No exact forecast segment covering step [291, 294]h (archived steps end or lack 3h resolution).",
+        "segments": []
+      },
+      {
+        "issue_utc": "2019-07-09T00:00:00+00:00",
+        "imd_date_label": "2019-07-23",
+        "imd_window_utc": "2019-07-22T03:00:00+00:00 .. 2019-07-23T03:00:00+00:00",
+        "required_step_window_h": [
+          315,
+          339
+        ],
+        "lead_day": 14,
+        "status": "REJECTED",
+        "reason": "MISSING_03UTC_BOUNDARY_IN_6HOURLY_RANGE",
+        "detail": "No exact forecast segment covering step [315, 318]h (archived steps end or lack 3h resolution).",
+        "segments": []
+      },
+      {
+        "issue_utc": "2019-07-09T00:00:00+00:00",
+        "imd_date_label": "2019-07-24",
+        "imd_window_utc": "2019-07-23T03:00:00+00:00 .. 2019-07-24T03:00:00+00:00",
+        "required_step_window_h": [
+          339,
+          363
+        ],
+        "lead_day": 15,
+        "status": "REJECTED",
+        "reason": "MISSING_03UTC_BOUNDARY_IN_6HOURLY_RANGE",
+        "detail": "No exact forecast segment covering step [339, 342]h (archived steps end or lack 3h resolution).",
+        "segments": []
+      },
+      {
+        "issue_utc": "2019-07-09T00:00:00+00:00",
+        "imd_date_label": "2019-07-25",
+        "imd_window_utc": "2019-07-24T03:00:00+00:00 .. 2019-07-25T03:00:00+00:00",
+        "required_step_window_h": [
+          363,
+          387
+        ],
+        "lead_day": 16,
+        "status": "REJECTED",
+        "reason": "MISSING_03UTC_BOUNDARY_IN_6HOURLY_RANGE",
+        "detail": "No exact forecast segment covering step [363, 366]h (archived steps end or lack 3h resolution).",
+        "segments": []
+      }
+    ]
+  },
+  "subset_files_evaluation": [
+    {
+      "file": "subset_0_102h__apcp_sfc_2019070800_c00.grib2",
+      "issue_utc": "2019-07-08T00:00:00+00:00",
+      "perturbation_number": 0,
+      "valid_lead_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    },
+    {
+      "file": "subset_0_102h__apcp_sfc_2019070800_p01.grib2",
+      "issue_utc": "2019-07-08T00:00:00+00:00",
+      "perturbation_number": 1,
+      "valid_lead_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    },
+    {
+      "file": "subset_0_102h__apcp_sfc_2019070800_p02.grib2",
+      "issue_utc": "2019-07-08T00:00:00+00:00",
+      "perturbation_number": 2,
+      "valid_lead_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    },
+    {
+      "file": "subset_0_102h__apcp_sfc_2019070800_p03.grib2",
+      "issue_utc": "2019-07-08T00:00:00+00:00",
+      "perturbation_number": 3,
+      "valid_lead_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    },
+    {
+      "file": "subset_0_102h__apcp_sfc_2019070800_p04.grib2",
+      "issue_utc": "2019-07-08T00:00:00+00:00",
+      "perturbation_number": 4,
+      "valid_lead_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    },
+    {
+      "file": "subset_0_102h__apcp_sfc_2019070900_c00.grib2",
+      "issue_utc": "2019-07-09T00:00:00+00:00",
+      "perturbation_number": 0,
+      "valid_lead_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    },
+    {
+      "file": "subset_0_102h__apcp_sfc_2019070900_p01.grib2",
+      "issue_utc": "2019-07-09T00:00:00+00:00",
+      "perturbation_number": 1,
+      "valid_lead_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    },
+    {
+      "file": "subset_0_102h__apcp_sfc_2019070900_p02.grib2",
+      "issue_utc": "2019-07-09T00:00:00+00:00",
+      "perturbation_number": 2,
+      "valid_lead_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    },
+    {
+      "file": "subset_0_102h__apcp_sfc_2019070900_p03.grib2",
+      "issue_utc": "2019-07-09T00:00:00+00:00",
+      "perturbation_number": 3,
+      "valid_lead_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    },
+    {
+      "file": "subset_0_102h__apcp_sfc_2019070900_p04.grib2",
+      "issue_utc": "2019-07-09T00:00:00+00:00",
+      "perturbation_number": 4,
+      "valid_lead_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    },
+    {
+      "file": "subset_0_102h__apcp_sfc_2019071000_c00.grib2",
+      "issue_utc": "2019-07-10T00:00:00+00:00",
+      "perturbation_number": 0,
+      "valid_lead_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    },
+    {
+      "file": "subset_0_102h__apcp_sfc_2019071000_p01.grib2",
+      "issue_utc": "2019-07-10T00:00:00+00:00",
+      "perturbation_number": 1,
+      "valid_lead_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    },
+    {
+      "file": "subset_0_102h__apcp_sfc_2019071000_p02.grib2",
+      "issue_utc": "2019-07-10T00:00:00+00:00",
+      "perturbation_number": 2,
+      "valid_lead_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    },
+    {
+      "file": "subset_0_102h__apcp_sfc_2019071000_p03.grib2",
+      "issue_utc": "2019-07-10T00:00:00+00:00",
+      "perturbation_number": 3,
+      "valid_lead_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    },
+    {
+      "file": "subset_0_102h__apcp_sfc_2019071000_p04.grib2",
+      "issue_utc": "2019-07-10T00:00:00+00:00",
+      "perturbation_number": 4,
+      "valid_lead_days": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    },
+    {
+      "file": "subset_0_30h__apcp_sfc_2019071000_p05.grib2",
+      "issue_utc": "2019-07-10T00:00:00+00:00",
+      "perturbation_number": 5,
+      "valid_lead_days": [
+        1
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 2,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        },
+        {
+          "lead_day": 3,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        },
+        {
+          "lead_day": 4,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    },
+    {
+      "file": "subset_0_30h__apcp_sfc_2019071000_p06.grib2",
+      "issue_utc": "2019-07-10T00:00:00+00:00",
+      "perturbation_number": 6,
+      "valid_lead_days": [
+        1
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 2,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        },
+        {
+          "lead_day": 3,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        },
+        {
+          "lead_day": 4,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    },
+    {
+      "file": "subset_0_30h__apcp_sfc_2019071000_p07.grib2",
+      "issue_utc": "2019-07-10T00:00:00+00:00",
+      "perturbation_number": 7,
+      "valid_lead_days": [
+        1
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 2,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        },
+        {
+          "lead_day": 3,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        },
+        {
+          "lead_day": 4,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    },
+    {
+      "file": "subset_0_30h__apcp_sfc_2019071000_p08.grib2",
+      "issue_utc": "2019-07-10T00:00:00+00:00",
+      "perturbation_number": 8,
+      "valid_lead_days": [
+        1
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 2,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        },
+        {
+          "lead_day": 3,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        },
+        {
+          "lead_day": 4,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    },
+    {
+      "file": "subset_0_30h__apcp_sfc_2019071000_p09.grib2",
+      "issue_utc": "2019-07-10T00:00:00+00:00",
+      "perturbation_number": 9,
+      "valid_lead_days": [
+        1
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 2,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        },
+        {
+          "lead_day": 3,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        },
+        {
+          "lead_day": 4,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    },
+    {
+      "file": "subset_0_30h__apcp_sfc_2019071000_p10.grib2",
+      "issue_utc": "2019-07-10T00:00:00+00:00",
+      "perturbation_number": 10,
+      "valid_lead_days": [
+        1
+      ],
+      "rejected_lead_days": [
+        {
+          "lead_day": 0,
+          "reason": "NON_CAUSAL_PRE_ISSUE_WINDOW"
+        },
+        {
+          "lead_day": 2,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        },
+        {
+          "lead_day": 3,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        },
+        {
+          "lead_day": 4,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        },
+        {
+          "lead_day": 5,
+          "reason": "TRUNCATED_OR_MISSING_FORECAST_STEP"
+        }
+      ]
+    }
+  ],
+  "phase_shift_sensitivity_00z_vs_03z_lead1": {
+    "file": "Days_1-10__apcp_sfc_2019070900_c00.grib2",
+    "india_bbox_mean_03_27_mm": 10.028097042779214,
+    "india_bbox_mean_00_24_mm": 10.231949468848693,
+    "india_bbox_mae_shift_mm": 1.3259345391903532,
+    "india_bbox_max_abs_shift_mm": 86.15000000000002,
+    "cells_differing_gt_10mm": 411
+  }
+}

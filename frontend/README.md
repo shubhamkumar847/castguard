@@ -14,13 +14,15 @@ Owner: **Aditya** (`feature/aditya-frontend-ui`, Phase P4)
 
 ## Local Development
 
-1. Start the CASTGUARD synthetic replay backend (`http://127.0.0.1:8000`):
+1. Start the CASTGUARD FastAPI backend (`http://127.0.0.1:8000`):
 
 ```bash
-PYTHONPATH=backend python3 -m castguard
+uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+# or on Windows:
+START_BACKEND\START.bat
 ```
 
-2. Run the frontend dev server on port `3000` (proxies `/api/*` to `http://127.0.0.1:8000`; also supports `?api=http://127.0.0.1:8000` override):
+2. Run the frontend dev server on port `3000` (proxies `/api/*` to `http://127.0.0.1:8000`; also supports `?api=http://127.0.0.1:8000`, `?mode=kishan`, `?lang=bn|hi|ne|en`, `?view=scientific`):
 
 ```bash
 cd frontend
@@ -28,9 +30,11 @@ npm install
 npm run dev
 ```
 
-3. Run automated tests and production build:
+3. Run automated frontend tests, production build, and backend API suites:
 
 ```bash
 npm test
 npm run build
+# from repo root:
+python -m pytest backend/tests/test_app_health_and_security.py backend/tests/test_config.py backend/tests/test_logging_and_redaction.py backend/tests/test_schemas.py backend/tests/phase7 backend/tests/runtime tests/api/test_error_handling.py tests/api/test_health_api.py tests/api/test_openapi_contract.py tests/api/test_readiness_api.py tests/api/test_reliability_score_api.py tests/api/test_security_boundaries.py -m "not live" -q
 ```
