@@ -249,4 +249,74 @@ describe('CASTGUARD Farmer-First UI & Safety Invariants', () => {
     window.history.replaceState({}, '', '/?api=http://user:pass@127.0.0.1:8000');
     expect(resolveApiBase()).toBe('');
   });
+
+  it('reports friendly port-8000 error on HTTP 500 Vite proxy failures', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(
+      async () =>
+        new Response('Internal Server Error', { status: 500, statusText: 'Internal Server Error' }),
+    );
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(
+        screen.getByText(/Backend server on port 8000 is not responding \(HTTP 500\)\./i),
+      ).toBeInTheDocument();
+    });
+  });
+
+  it('opens Scientific Version from footer with backend + dataset v1 + exploratory ML artifacts and returns cleanly', async () => {
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    const sample = makeResponse({ state: 'CAUTION', p_bust: null });
+
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = String(input);
+      if (url.endsWith('/api/v1/health')) {
+        return new Response(
+          JSON.stringify({
+            status: 'ok',
+            mode: 'synthetic_replay_only',
+            model_training: 'NOT_AUTHORIZED',
+            live_ingestion: 'NOT_AUTHORIZED',
+          }),
+          { status: 200 },
+        );
+      }
+      if (url.endsWith('/api/v1/cases')) {
+        return new Response(JSON.stringify({ cases: ['demo-001', 'demo-002'] }), { status: 200 });
+      }
+      return new Response(JSON.stringify(sample), { status: 200 });
+    });
+
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByTestId('farmer-state-pill')).toBeInTheDocument();
+    });
+
+    const footerBtn = screen.getByRole('button', { name: 'Scientific Version' });
+    fireEvent.click(footerBtn);
+
+    expect(
+      screen.getByText(/SCIENTIFIC VERSION · BACKEND \+ DATA \+ EXPLORATORY ML/i),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText(/26\.5°N, 88\.75°E/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText(/1220 clean/i)).toBeInTheDocument();
+    expect(screen.getByText('9.6361')).toBeInTheDocument();
+    expect(screen.getByText(/\+8\.89 mm/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Dataset v1 Report' }));
+    expect(screen.getByText(/"included_clean_cases": 1220/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Exploratory ML Report' }));
+    expect(screen.getByText(/"mae_mm": 9.6361/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Provenance Manifest' }));
+    expect(screen.getByText(/"skill_claimed": false/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Back to Farmer View/i }));
+    await waitFor(() => {
+      expect(screen.getByTestId('farmer-state-pill')).toBeInTheDocument();
+    });
+  });
 });

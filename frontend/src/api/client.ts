@@ -55,6 +55,13 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
     try {
       data = text ? (JSON.parse(text) as Record<string, unknown>) : {};
     } catch {
+      if (res.status >= 500) {
+        throw new ApiError(
+          `Backend server on port 8000 is not responding (HTTP ${res.status}).`,
+          res.status,
+          'BACKEND_UNREACHABLE',
+        );
+      }
       throw new ApiError(
         `The service returned an unexpected response (HTTP ${res.status}).`,
         res.status,
@@ -70,6 +77,13 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
           : typeof data.detail === 'string'
             ? data.detail
             : code || res.statusText;
+      if (res.status >= 500 && !code && !data.message) {
+        throw new ApiError(
+          `Backend server on port 8000 is not responding (HTTP ${res.status}).`,
+          res.status,
+          'BACKEND_UNREACHABLE',
+        );
+      }
       throw new ApiError(code ? `${code}: ${msg}` : msg, res.status, code);
     }
 

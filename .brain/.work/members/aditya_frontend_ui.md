@@ -1,6 +1,6 @@
 # Aditya — Frontend + UI
 
-- Branch: `feature/aditya-frontend-ui` (synced with `origin/main` at `ffe7e09`)
+- Branch: `feature/aditya-frontend-ui` (synced with `origin/main` at `bba590e` — includes PR #2 `3b53934` dataset v1 & exploratory ML reports)
 - Status: `TESTING` (P4.1 core Farmer View + Expert disclosure implemented & unit-tested; P4.2–P4.4 gated on upstream backend/data/translation dependencies)
 - Scope: Farmer-first plain-language UI, Expert details disclosure, UX states (loading, empty, offline/error, abstention), accessibility (`18px` body, `>=44–48px` touch targets, icon+text state pills), API integration (`?api=` override + schema v1.0), visual validation, and frontend handoff
 
@@ -22,17 +22,17 @@
 
 - `frontend/index.html`, `frontend/package.json`, `frontend/vite.config.ts`, `frontend/tsconfig*.json`, `frontend/README.md`
 - `frontend/src/App.tsx`, `frontend/src/main.tsx`, `frontend/src/api/client.ts`, `frontend/src/types/reliability.ts`, `frontend/src/utils/formatters.ts`, `frontend/src/i18n/translations.ts`
-- `frontend/src/components/FarmerHeader.tsx` (brand, synthetic-only notice, `en`/`hi`/`bn`/`ne` language selector + draft review banner), `LocationCaseBar.tsx` (truthful village-lookup notice + case selector), `FarmerResultCard.tsx` (plain-language `TRUST`/`CAUTION`/`ABSTAIN` answer + IMD guidance), `ExpertDetails.tsx` (collapsed `<details>` with `p_bust: null`, `lat/lon`, `evidence`, `reason_codes`, `provenance`, raw JSON + Copy), `StateFeedback.tsx` (loading, empty cases, connection error + retry)
+- `frontend/src/components/FarmerHeader.tsx` (brand, synthetic-only notice, `en`/`hi`/`bn`/`ne` language selector + draft review banner), `LocationCaseBar.tsx` (truthful village-lookup notice + case selector), `FarmerResultCard.tsx` (plain-language `TRUST`/`CAUTION`/`ABSTAIN` answer + IMD guidance), `ExpertDetails.tsx` (collapsed `<details>` with `p_bust: null`, `lat/lon`, `evidence`, `reason_codes`, `provenance`, raw JSON + Copy), `ScientificView.tsx` (footer-linked Scientific Version displaying live backend API state + Dataset v1 coverage/QC + 2019-07-10 smoke check + exploratory LightGBM L1 metrics/importances + tabbed raw JSON artifacts in the same green/earth theme), `StateFeedback.tsx` (loading, empty cases, connection error + retry)
 - `frontend/src/styles/tokens.css` & `frontend/src/styles/app.css` (calm green/earth light theme, `18px` body font, Indic font fallbacks)
 - `frontend/src/test/reliability.test.tsx` & `frontend/src/test/setup.ts`
-- Visual evidence: `.brain/.work/members/evidence/aditya_ui_preview.png` (1280px English), `.brain/.work/members/evidence/aditya_ui_mobile.png` (520px mobile), `.brain/.work/members/evidence/aditya_ui_hi.png` (Hindi), `.brain/.work/members/evidence/aditya_ui_bn.png` (Bengali), and `.brain/.work/members/evidence/aditya_ui_ne.png` (Nepali), verified against ephemeral Node mock matching `backend/castguard/responses.py`
+- Visual evidence: `.brain/.work/members/evidence/aditya_ui_preview.png` (1280px English), `.brain/.work/members/evidence/aditya_ui_mobile.png` (520px mobile), `.brain/.work/members/evidence/aditya_ui_hi.png` (Hindi), `.brain/.work/members/evidence/aditya_ui_bn.png` (Bengali), `.brain/.work/members/evidence/aditya_ui_ne.png` (Nepali), `.brain/.work/members/evidence/aditya_ui_desktop_with_sci_footer.png` (updated Farmer View footer with Scientific Version link), and `.brain/.work/members/evidence/aditya_ui_scientific.png` (Scientific Version `?view=scientific`), verified against ephemeral Node mock matching `backend/castguard/responses.py`
 
 ## Commands & verification evidence
 
 - `npm --prefix frontend install`: pruned unused `leaflet`/`chart.js` packages; 185 packages audited.
-- `npm --prefix frontend test` (`vitest run`): `6 passed (6)` in `src/test/reliability.test.tsx` (verifies `CAUTION` with `p_bust: null` never displays `%`/`0%`, collapsed Expert details, `ABSTAIN` & `TRUST` plain-language copy, `en`/`hi`/`bn`/`ne` switching with draft review banner, truthful empty states, API offline error without mocked data substitution, empty cases list, structured `{"error", "message"}` handling, and `?api=` URL validation).
-- `npm --prefix frontend run build` (`tsc -b && vite build`): passed (`dist/assets/index-*.js` `186.14 kB` / `57.75 kB` gzip; CSS `6.50 kB` / `1.87 kB` gzip).
-- Headless Microsoft Edge visual check (`vite preview --port 3000` + ephemeral `demo-001` API stub): captured English desktop/mobile plus `?lang=hi`, `?lang=bn`, and `?lang=ne` screenshots cleanly.
+- `npm --prefix frontend test` (`vitest run`): `8 passed (8)` in `src/test/reliability.test.tsx` (verifies `CAUTION` with `p_bust: null` never displays `%`/`0%`, collapsed Expert details, `ABSTAIN` & `TRUST` plain-language copy, `en`/`hi`/`bn`/`ne` switching with draft review banner, API offline & HTTP 500 port-8000 proxy errors without mocked data substitution, empty cases list, structured `{"error", "message"}` handling, `?api=` URL validation, and footer `"Scientific Version"` toggle + Dataset v1 / Exploratory ML / Provenance tabs).
+- `npm --prefix frontend run build` (`tsc -b && vite build`): passed (`dist/assets/index-De1VSSth.js` `217.60 kB` / `67.00 kB` gzip; CSS `8.94 kB` / `2.33 kB` gzip).
+- Headless Microsoft Edge visual check (`vite preview --port 3000` + ephemeral `demo-001` API stub): captured English desktop/mobile, `?lang=hi`/`bn`/`ne`, updated footer button, and `?view=scientific` screenshots cleanly.
 - `python .brain/tools/validate_brain.py` & `python scripts/check_causality.py`: `PASS`.
 
 ## Limitations & dependencies
