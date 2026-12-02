@@ -2,7 +2,7 @@
 
 Deterministic Forecast Reliability Intelligence API for synthetic replay fixtures.
 
-> **Important:** This backend is **synthetic replay only**. It does **not** generate weather forecasts, issue official warnings, ingest live NWP data, train models, or prove real-world forecast skill. All outputs are `advisory_only: true`, and `p_bust` values are deterministic synthetic demo values—not trained-model probabilities or flood probabilities.
+> **Important:** This backend is a **synthetic rule-based replay only**. It does **not** generate weather forecasts, issue official warnings, ingest live NWP data, train models, or prove real-world forecast skill. All outputs are `advisory_only: true`, and `p_bust` is `null` in synthetic mode (no trained model exists and `P(BUST)` is not flood probability).
 
 ## Architecture
 
@@ -108,7 +108,7 @@ Response (`200`):
     "lon": 88.7
   },
   "state": "CAUTION",
-  "p_bust": 0.65,
+  "p_bust": null,
   "abstained": false,
   "advisory_only": true,
   "evidence": [
@@ -129,14 +129,14 @@ Response (`200`):
       "case_id": "demo-001",
       "model": "deterministic_safety_demo",
       "model_status": "NOT_A_TRAINED_MODEL",
-      "note": "Deterministic synthetic replay demo values; not trained-model probabilities."
+      "note": "Deterministic synthetic rule-based replay demo; p_bust is null (no trained model)."
     }
   ],
   "reason_codes": ["ELEVATED_DISAGREEMENT"]
 }
 ```
 
-When `state` is `ABSTAIN`, `abstained` is `true` and `p_bust` is `null`.
+In synthetic mode (`SYNTHETIC_REPLAY_ONLY`), `p_bust` is always `null` across `TRUST`, `CAUTION`, and `ABSTAIN`. When `state` is `ABSTAIN`, `abstained` is `true` and `p_bust` is `null`.
 
 ## Error Codes
 

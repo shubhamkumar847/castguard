@@ -12,14 +12,15 @@ def build_reliability_response(
 ) -> dict[str, Any]:
     """Build the API reliability response while enforcing safety invariants."""
     abstained = scoring.state == "ABSTAIN"
-    p_bust = None if abstained else scoring.p_bust
+    is_synthetic = case.get("fixture_type") == "SYNTHETIC_REPLAY_ONLY"
+    p_bust = None if (abstained or is_synthetic) else scoring.p_bust
 
     if scoring.state not in ALLOWED_STATES:
         raise ValueError(f"Unsupported reliability state: {scoring.state!r}")
-    if abstained and p_bust is not None:
-        raise ValueError("ABSTAIN state must return p_bust=None")
-    if not abstained and (p_bust is None or not (0.0 <= p_bust <= 1.0)):
-        raise ValueError("TRUST and CAUTION states must return p_bust in [0, 1]")
+    if (abstained or is_synthetic) and p_bust is not None:
+        raise ValueError("ABSTAIN and synthetic replay states must return p_bust=None")
+    if p_bust is not None and not (0.0 <= p_bust <= 1.0):
+        raise ValueError("Non-null p_bust must be in [0, 1]")
 
     location = case["location"]
     features = dict(case["features"])
@@ -51,7 +52,7 @@ def build_reliability_response(
                 "case_id": case["case_id"],
                 "model": "deterministic_safety_demo",
                 "model_status": "NOT_A_TRAINED_MODEL",
-                "note": "Deterministic synthetic replay demo values; not trained-model probabilities.",
+                "note": "Deterministic synthetic rule-based replay demo; p_bust is null (no trained model).",
             }
         ],
         "reason_codes": list(scoring.reason_codes),

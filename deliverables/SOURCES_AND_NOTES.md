@@ -60,3 +60,7 @@ Verified unchanged:
 - Legacy VEYRA links: all four return HTTP 200 (GitHub Pages, GitHub repo, YouTube, bit.ly -> Google Drive reading list).
 
 Final exports: 6 pages, 1280x720 pt, 10 unique clickable URIs, Montserrat + Inter embedded, 7 [TO CONFIRM] fields preserved, no "portal entry" text.
+
+## Current prototype & deck reconciliation (2 Dec 2026)
+- See `docs/PROJECT_STATUS.md` and `docs/REAL_DATA_FEASIBILITY_CHECK.md`: the runnable application is a **synthetic rule-based replay** (`SYNTHETIC_REPLAY_ONLY`) with `p_bust: null`; the real-data alignment check is one provisional point-scale retrospective smoke test (`26.5 N, 88.75 E`) only, not a Teesta basin average, not a trained model, and not forecast-skill evaluation.
+- Deck alignment notes (binary `.pptx`/`.pdf` preserved unchanged): Slide 1 retains 7 `[TO CONFIRM]` portal fields; Slide 3 illustrates the **target** architecture (`LightGBM`, `FastAPI`, `React`, `TypeScript`, `Leaflet`, `Chart.js`) rather than the current stdlib synthetic prototype on `main` (while Aditya's React/TS UI remains on branch `feature/aditya-frontend-ui`). No flood-warning, measured skill, or operational claims are made.
