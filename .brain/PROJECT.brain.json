@@ -66,7 +66,7 @@
     "SHA256SUMS.txt",
     "scripts/run_replay.py",
     "scripts/check_causality.py",
-    "tests/test_synthetic_replay.py"
+    "tests/test_synthetic_replay_unittest.py"
   ],
   "model_readiness": "SPECIFIED_BUT_NOT_EMPIRICALLY_VERIFIED",
   "hard_gates": [

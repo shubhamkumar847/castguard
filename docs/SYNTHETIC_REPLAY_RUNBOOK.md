@@ -2,7 +2,7 @@
 
 This runbook covers the deterministic **synthetic replay** prototype for CASTGUARD.
 
-> **Limitations:** This service runs deterministic synthetic replay only. It does **not** prove real-world forecast skill, calibration quality, or production readiness, and it does **not** authorize live NWP ingestion or model training. `p_bust` is a deterministic synthetic demo value (not flood probability and not a trained-model probability), and `ABSTAIN` always returns `p_bust: null`. All responses remain `advisory_only: true`.
+> **Limitations:** This service runs a **deterministic synthetic rule-based replay** only. It does **not** prove real-world forecast skill, calibration quality, or production readiness, and it does **not** authorize live NWP ingestion or model training. In synthetic mode, `p_bust` is always `null` across `TRUST`, `CAUTION`, and `ABSTAIN` (not flood probability and not a trained-model probability), and `ABSTAIN` always sets `abstained: true`. All responses remain `advisory_only: true`. See `docs/PROJECT_STATUS.md` and `docs/REAL_DATA_FEASIBILITY_CHECK.md` (opt-in raw-data smoke tests require `CASTGUARD_RUN_REAL_DATA_TESTS=1`).
 
 ## 1. Validation and Replay Commands
 

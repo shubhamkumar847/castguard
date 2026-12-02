@@ -1,0 +1,13 @@
+# Separate data-processing environment for offline GRIB2 / NetCDF4 work.
+# Kept separate from requirements.txt (which governs the stdlib-only synthetic demo).
+name: castguard-data
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - xarray
+  - cfgrib
+  - eccodes
+  - netcdf4
+  - numpy
+  - pandas
