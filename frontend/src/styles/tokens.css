@@ -1,18 +1,27 @@
 :root {
-  --bg-page: #f6f7f2;
+  /* Veyra v3 / NOAA Institutional Workstation Palette */
+  --noaa-dark-blue: #1b3a6b;
+  --noaa-blue: #205493;
+  --noaa-nav-blue: #14355a;
+  --noaa-light-blue: #dce4ef;
+  --noaa-accent: #0071bc;
+  --noaa-gold: #ffd200;
+  --noaa-cyan: #02bfe7;
+
+  --bg-page: #f5f5f5;
   --bg-card: #ffffff;
-  --bg-muted: #edf1eb;
-  --bg-notice: #eef3ed;
+  --bg-muted: #f8fafc;
+  --bg-notice: #f0f9ff;
 
-  --border-soft: #cfd8cc;
-  --border-strong: #6e8271;
+  --border-soft: #e0e0e0;
+  --border-strong: #c0c0c0;
 
-  --text-primary: #132219;
-  --text-secondary: #32463a;
-  --text-muted: #4b5e51;
+  --text-primary: #212121;
+  --text-secondary: #374151;
+  --text-muted: #555555;
 
-  --brand-green: #146c43;
-  --brand-green-hover: #0f5434;
+  --brand-green: #205493;
+  --brand-green-hover: #1b3a6b;
 
   /* Colorblind-safe badge palette: Blue (Trust), Amber (Caution), Slate-Gray (Abstain) */
   --trust-fg: #1e40af;
@@ -28,26 +37,29 @@
   --abstain-border: #64748b;
 
   --error-fg: #842029;
-  --error-bg: #f8d7da;
+  --error-bg: #fde8e8;
   --error-border: #d47b83;
 
-  --font-sans: 'Noto Sans', 'Noto Sans Bengali', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: 'Source Sans 3', 'Inter', 'Noto Sans Bengali', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --base-font-size: 17px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --base-font-size: 16px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
 .theme-large-text {
-  --base-font-size: 20px;
+  --base-font-size: 19px;
 }
 
 .theme-high-contrast {
   --bg-page: #ffffff;
   --bg-card: #ffffff;
-  --bg-muted: #f2f4f7;
-  --bg-notice: #e6f0ff;
+  --bg-muted: #f1f5f9;
+  --bg-notice: #e0edff;
 
   --border-soft: #1f2937;
   --border-strong: #000000;
@@ -56,8 +68,8 @@
   --text-secondary: #111827;
   --text-muted: #1f2937;
 
-  --brand-green: #0a4d2e;
-  --brand-green-hover: #06351f;
+  --brand-green: #0b2e59;
+  --brand-green-hover: #061c38;
 
   --trust-fg: #0c2d8a;
   --trust-bg: #e0edff;

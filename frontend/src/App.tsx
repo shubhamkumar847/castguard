@@ -53,12 +53,32 @@ export function App() {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [emptyCases, setEmptyCases] = useState<boolean>(false);
+  const [utcClock, setUtcClock] = useState<string>('--:--:--');
+  const [istClock, setIstClock] = useState<string>('--:--');
 
   const t = TRANSLATIONS[language];
 
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
+
+  useEffect(() => {
+    const updateClocks = () => {
+      const now = new Date();
+      setUtcClock(now.toISOString().slice(11, 19));
+      setIstClock(
+        now.toLocaleTimeString('en-GB', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        }),
+      );
+    };
+    updateClocks();
+    const timer = window.setInterval(updateClocks, 10000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const runCheck = useCallback(async (caseIdToScore?: string) => {
     setLoading(true);
@@ -124,9 +144,8 @@ export function App() {
     }
   };
 
-  const shellClasses = [
-    'page-shell',
-    activeScreen !== 'dashboard' || audienceMode === 'hydrologist' ? 'page-shell--wide' : '',
+  const rootClasses = [
+    'app-root',
     largeText ? 'theme-large-text' : '',
     highContrast ? 'theme-high-contrast' : '',
   ]
@@ -134,9 +153,11 @@ export function App() {
     .join(' ');
 
   return (
-    <div className={shellClasses}>
+    <div className={rootClasses}>
       <AppHeader
         health={health}
+        utcClock={utcClock}
+        istClock={istClock}
         language={language}
         onLanguageChange={setLanguage}
         activeScreen={activeScreen}
@@ -150,7 +171,7 @@ export function App() {
         t={t}
       />
 
-      <main style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+      <main className="page-shell">
         {activeScreen === 'dashboard' && (
           <ScreenDashboard
             health={health}
@@ -195,11 +216,24 @@ export function App() {
         )}
       </main>
 
-      <footer className="footer-note">
-        <div>
-          CASTGUARD synthetic replay prototype · Advisory only · Branch: feature/aditya-frontend-ui
-        </div>
-        <div className="footer-actions">
+      <footer className="veyra-footer" role="contentinfo">
+        <div className="veyra-footer-inner">
+          <div>
+            <strong>CASTGUARD</strong> synthetic replay prototype · Advisory only · Branch:{' '}
+            <code>feature/aditya-frontend-ui</code>
+            <div className="footer-meta-row" style={{ marginTop: '4px' }}>
+              <span>
+                Model: <strong>deterministic_safety_demo (NOT_A_TRAINED_MODEL)</strong>
+              </span>
+              <span>
+                Archive: <strong>dataset_v1 (1,220 clean days)</strong>
+              </span>
+              <span>
+                Threshold: <strong>OPEN_UNSET (ABSTAIN)</strong>
+              </span>
+            </div>
+          </div>
+
           <button
             type="button"
             className="footer-version-link"

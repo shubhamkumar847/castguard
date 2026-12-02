@@ -7,6 +7,7 @@ import {
   MapPin,
   MinusCircle,
   RefreshCw,
+  SlidersHorizontal,
 } from 'lucide-react';
 import coverageReport from '../../../data/DATASET_V1_COVERAGE_REPORT.json';
 import provenanceManifest from '../../../data/PROVENANCE_MANIFEST.json';
@@ -76,6 +77,12 @@ export function ScreenDashboard({
       label: `${smoke.case_id} (REAL VERIFIED RETROSPECTIVE — 2019-07-10)`,
     },
   ];
+
+  const activeLeadText = isVerifiedSmoke
+    ? '+3 to +27 h'
+    : response
+      ? `+${computeLeadHours(response.issue_time, response.valid_time) ?? 24} ${t.hoursAheadSuffix}`
+      : '—';
 
   async function handleCopyRaw() {
     try {
@@ -349,9 +356,10 @@ export function ScreenDashboard({
             <div className="expert-body">
               <div className="location-note">
                 <strong>{t.rawBackendNoteLabel}:</strong> Raw backend synthetic payload returned{' '}
-                <code>state={decision.rawBackendState}</code> (<code>abstained={String(response.abstained)}</code>,{' '}
-                <code>p_bust=null</code>). Per §3 Decision Table, UI resolves this to{' '}
-                <code>ABSTAIN</code> until a calibrated non-synthetic model validates the signal.
+                <code>state={decision.rawBackendState}</code> (
+                <code>abstained={String(response.abstained)}</code>, <code>p_bust=null</code>). Per
+                §3 Decision Table, UI resolves this to <code>ABSTAIN</code> until a calibrated
+                non-synthetic model validates the signal.
               </div>
               <dl className="tech-grid">
                 <div className="tech-item">
@@ -383,72 +391,106 @@ export function ScreenDashboard({
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-      <section className="card" aria-label="Select forecast record to inspect">
-        <div className="controls-grid">
-          <div className="field">
-            <label htmlFor="record-select">{t.caseLabel}</label>
-            <select
-              id="record-select"
-              value={selectedRecordId}
-              onChange={(e) => onSelectRecord(e.target.value)}
-              disabled={loading && !isVerifiedSmoke}
-            >
-              {caseOptions.map((opt) => (
-                <option key={opt.id} value={opt.id}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
+    <div className="workspace-grid">
+      <aside className="workspace-sidebar">
+        <section className="card" aria-label="Select forecast record to inspect">
+          <div className="panel-header">
+            <span className="panel-title">
+              <SlidersHorizontal size={16} aria-hidden="true" /> Inspection Parameters
+            </span>
+            <span className="panel-badge">POINT 0.25°</span>
           </div>
 
-          <div className="controls-actions">
+          <div className="controls-grid">
+            <div className="field">
+              <label htmlFor="record-select">{t.caseLabel}</label>
+              <select
+                id="record-select"
+                value={selectedRecordId}
+                onChange={(e) => onSelectRecord(e.target.value)}
+                disabled={loading && !isVerifiedSmoke}
+              >
+                {caseOptions.map((opt) => (
+                  <option key={opt.id} value={opt.id}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
             <button
               type="button"
               className="btn btn--primary"
               onClick={onRefresh}
               disabled={loading && !isVerifiedSmoke}
             >
-              <RefreshCw size={18} aria-hidden="true" />
+              <RefreshCw size={17} aria-hidden="true" />
               {loading && !isVerifiedSmoke ? t.checkingButton : t.checkButton}
             </button>
           </div>
-        </div>
-      </section>
 
-      {renderForecastCard()}
+          <div className="location-note">
+            <strong>Support:</strong> <code>point: 26.5°N, 88.75°E</code> · {t.pointVsBasinNote}
+          </div>
+        </section>
 
-      <section className="card" aria-label={t.glossaryTitle}>
-        <div className="sci-card-head">
-          <h2>
-            <BookOpen size={18} aria-hidden="true" /> {t.glossaryTitle}
-          </h2>
+        <section className="card" aria-label={t.glossaryTitle}>
+          <div className="panel-header">
+            <span className="panel-title">
+              <BookOpen size={16} aria-hidden="true" /> {t.glossaryTitle}
+            </span>
+          </div>
+          <div className="glossary-grid">
+            {t.glossary.map((item) => {
+              const isOpen = openGlossaryTerm === item.term;
+              return (
+                <div className="glossary-item" key={item.term}>
+                  <button
+                    type="button"
+                    className="glossary-trigger"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenGlossaryTerm(isOpen ? null : item.term)}
+                  >
+                    <span>{item.term}</span>
+                    <span>{isOpen ? '−' : '+'}</span>
+                  </button>
+                  <p className="glossary-plain">{item.plain}</p>
+                  {isOpen && (
+                    <p className="glossary-tech">
+                      <strong>Technical definition:</strong> {item.technical}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      </aside>
+
+      <div className="workspace-main">
+        <div className="summary-banner" aria-label="Operational telemetry banner">
+          <div className="summary-metric">
+            <span className="summary-metric-label">Grid Point (Not Basin)</span>
+            <span className="summary-metric-value">26.5°N, 88.75°E</span>
+          </div>
+          <div className="summary-metric">
+            <span className="summary-metric-label">Lead Time</span>
+            <span className="summary-metric-value">{activeLeadText}</span>
+          </div>
+          <div className="summary-metric">
+            <span className="summary-metric-label">Calibrated P(BUST)</span>
+            <span className="summary-metric-value">— (ABSTAIN)</span>
+          </div>
+          <div className="summary-metric">
+            <span className="summary-metric-label">Record Mode</span>
+            <span className="summary-metric-value">
+              {isVerifiedSmoke ? 'REAL SMOKE' : 'SYNTHETIC DEMO'}
+            </span>
+          </div>
         </div>
-        <div className="glossary-grid">
-          {t.glossary.map((item) => {
-            const isOpen = openGlossaryTerm === item.term;
-            return (
-              <div className="glossary-item" key={item.term}>
-                <button
-                  type="button"
-                  className="glossary-trigger"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenGlossaryTerm(isOpen ? null : item.term)}
-                >
-                  <span>{item.term}</span>
-                  <span>{isOpen ? '−' : '+'}</span>
-                </button>
-                <p className="glossary-plain">{item.plain}</p>
-                {isOpen && (
-                  <p className="glossary-tech">
-                    <strong>Technical definition:</strong> {item.technical}
-                  </p>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
+
+        {renderForecastCard()}
+      </div>
     </div>
   );
 }

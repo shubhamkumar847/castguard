@@ -30,7 +30,7 @@
 ## Commands & verification evidence
 
 - `npm --prefix frontend test` (`vitest run`): `5 passed (5)` in `src/test/reliability.test.tsx` (verifies §3 `ABSTAIN` override on synthetic `CAUTION`, validated vs unvalidated decision table, UTC+IST conversion for `03:00 UTC = 08:30 IST`, `—` missing value rule, 5-screen navigation, Bengali/Hindi/Nepali switching, Officer/Hydrologist/Large-Text/High-Contrast toggles, HTTP 500 port-8000 handling, and zero §6 claim-firewall violations).
-- `npm --prefix frontend run build` (`tsc -b && vite build`): passed (`dist/assets/index-*.js` `251.58 kB` / `74.59 kB` gzip; CSS `13.71 kB` / `3.10 kB` gzip).
+- `npm --prefix frontend run build` (`tsc -b && vite build`): passed (`dist/assets/index-*.js` `259.29 kB` / `76.28 kB` gzip; CSS `19.51 kB` / `4.44 kB` gzip) styled after Veyra Sentinel v3 NOAA/WMO institutional workstation UI.
 - Headless Microsoft Edge visual check (`vite preview --port 3000` + ephemeral `demo-001` API stub): captured Screens 1–4 + Bengali mobile + Screen 5 cleanly.
 - `python .brain/tools/validate_brain.py` & `python scripts/check_causality.py`: `PASS`.
 

@@ -92,7 +92,7 @@ describe('CASTGUARD Full Specification (§1–§6) Verification', () => {
     expect(screen.getByTestId('abstention-reason-box')).toHaveTextContent(
       /Synthetic demonstration mode/i,
     );
-    expect(screen.getByText(/point: 26\.5°N, 88\.75°E/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/point: 26\.5°N, 88\.75°E/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/Single 0\.25° grid cell only — NOT a Teesta basin average/i).length).toBeGreaterThanOrEqual(1);
 
     // §4 Dual UTC & IST timestamps
@@ -174,7 +174,7 @@ describe('CASTGUARD Full Specification (§1–§6) Verification', () => {
     fireEvent.click(screen.getByRole('button', { name: /Hydrologist View/i }));
     fireEvent.click(screen.getByRole('button', { name: /Aa\+ Large Text/i }));
     fireEvent.click(screen.getByRole('button', { name: /High Contrast/i }));
-    const rootShell = document.querySelector('.page-shell');
+    const rootShell = document.querySelector('.app-root');
     expect(rootShell?.className).toContain('theme-large-text');
     expect(rootShell?.className).toContain('theme-high-contrast');
 
