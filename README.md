@@ -1,4 +1,4 @@
-# CASTGUARD Generated Brain
+# CASTGUARD Generated Brain.
 
 The project governance folder is at `.brain/`. It was generated from the supplied CASTGUARD package and uses named parallel team branches.
 
