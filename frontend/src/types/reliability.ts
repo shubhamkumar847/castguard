@@ -2,8 +2,6 @@ export type ReliabilityState = 'TRUST' | 'CAUTION' | 'ABSTAIN';
 
 export type AppScreen = 'dashboard' | 'history' | 'provenance' | 'methodology' | 'research';
 
-export type UserAudienceMode = 'officer' | 'hydrologist';
-
 export interface GeoLocation {
   lat: number;
   lon: number;

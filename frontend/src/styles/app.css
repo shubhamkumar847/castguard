@@ -17,7 +17,7 @@ body {
   background: var(--bg-page);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: var(--base-font-size);
+  font-size: 1rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -33,13 +33,63 @@ body {
   overflow-x: hidden;
 }
 
-.app-root.theme-large-text {
-  font-size: 19px;
+html.theme-large-text .btn,
+html.theme-large-text .field select,
+html.theme-large-text .nav-tab {
+  min-height: 50px;
 }
 
-.app-root.theme-high-contrast {
-  background: var(--bg-page);
-  color: var(--text-primary);
+html.theme-large-text .state-pill {
+  font-size: 1.05rem;
+  padding: 10px 16px;
+}
+
+html.theme-high-contrast .card,
+html.theme-high-contrast .record-item,
+html.theme-high-contrast .glossary-item,
+html.theme-high-contrast .disclaimer-strip,
+html.theme-high-contrast .abstain-reason-box,
+html.theme-high-contrast .next-step-box,
+html.theme-high-contrast .field select,
+html.theme-high-contrast .btn,
+html.theme-high-contrast .state-pill {
+  border-width: 2px;
+  border-color: #000000;
+  box-shadow: none;
+}
+
+html.theme-high-contrast .record-item,
+html.theme-high-contrast .glossary-item,
+html.theme-high-contrast .disclaimer-strip,
+html.theme-high-contrast .next-step-box {
+  background: #ffffff;
+  color: #000000;
+}
+
+html.theme-high-contrast .abstain-reason-box {
+  background: #e2e8f0;
+  color: #000000;
+}
+
+html.theme-high-contrast .summary-banner {
+  background: #000000;
+  border: 2px solid #ffea00;
+}
+
+html.theme-high-contrast a {
+  color: #00238a;
+  text-decoration: underline;
+  font-weight: 700;
+}
+
+html.theme-high-contrast .agency-banner {
+  background: #000000;
+  border-bottom: 3px solid #ffea00;
+}
+
+html.theme-high-contrast .dropdown-nav,
+html.theme-high-contrast .veyra-footer {
+  background: #000f2e;
 }
 
 h1,

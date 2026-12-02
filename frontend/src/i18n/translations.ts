@@ -17,9 +17,6 @@ export interface LanguageStrings {
   modeSyntheticBadge: string;
   modeValidatedBadge: string;
   languageLabel: string;
-  viewModeLabel: string;
-  officerModeLabel: string;
-  hydrologistModeLabel: string;
   largeTextLabel: string;
   highContrastLabel: string;
   disclaimerStrip: string;
@@ -29,6 +26,7 @@ export interface LanguageStrings {
   checkingButton: string;
   loadingText: string;
   recordTitle: string;
+  dashboardQuestion: string;
   pointVsBasinNote: string;
   locationLabel: string;
   issuedLabel: string;
@@ -65,8 +63,6 @@ export interface LanguageStrings {
   backendReasonCodes: Record<string, string>;
   glossaryTitle: string;
   glossary: GlossaryEntry[];
-  hydrologistPanelTitle: string;
-  rawBackendNoteLabel: string;
   errorTitle: string;
   errorHint: string;
   tryAgain: string;
@@ -84,9 +80,6 @@ export const TRANSLATIONS: Record<LanguageCode, LanguageStrings> = {
     modeSyntheticBadge: 'SYNTHETIC DEMO · RESEARCH PROTOTYPE',
     modeValidatedBadge: 'VALIDATED MODEL · ADVISORY ONLY',
     languageLabel: 'Language',
-    viewModeLabel: 'Detail level',
-    officerModeLabel: 'Officer View',
-    hydrologistModeLabel: 'Hydrologist View',
     largeTextLabel: 'Aa+ Large Text',
     highContrastLabel: 'High Contrast',
     disclaimerStrip:
@@ -98,11 +91,12 @@ export const TRANSLATIONS: Record<LanguageCode, LanguageStrings> = {
       methodology: 'Methodology & Scope',
       research: 'Dataset Status',
     },
-    caseLabel: 'Inspection record / replay case',
+    caseLabel: 'Choose a sample or verified check',
     checkButton: 'Re-check Reliability',
     checkingButton: 'Checking…',
     loadingText: 'Checking forecast reliability record…',
-    recordTitle: 'Forecast Record',
+    recordTitle: 'Forecast Trust Check',
+    dashboardQuestion: 'Can I rely on this rainfall forecast today?',
     pointVsBasinNote: 'Single 0.25° grid cell only — NOT a Teesta basin average.',
     locationLabel: 'Spatial support',
     issuedLabel: 'Issued time',
@@ -190,8 +184,6 @@ export const TRANSLATIONS: Record<LanguageCode, LanguageStrings> = {
         technical: 'IMD daily grid date D represents 24h accumulated rainfall ending 03:00 UTC (08:30 IST) on date D, despite NetCDF metadata stamping 00:00Z.',
       },
     ],
-    hydrologistPanelTitle: 'Hydrologist Diagnostic Payload',
-    rawBackendNoteLabel: 'Semantic guard audit',
     errorTitle: 'Could not reach the backend reliability service.',
     errorHint:
       'Ensure the backend API is running on port 8000, or consult Historical Verified Records & IMD official bulletins directly.',
@@ -210,9 +202,6 @@ export const TRANSLATIONS: Record<LanguageCode, LanguageStrings> = {
     modeSyntheticBadge: 'সিন্থেটিক ডেমো · গবেষণা প্রোটোটাইপ',
     modeValidatedBadge: 'যাচাইকৃত মডেল · কেবল সহায়ক তথ্য',
     languageLabel: 'ভাষা / Language',
-    viewModeLabel: 'তথ্যের স্তর',
-    officerModeLabel: 'অফিসার ভিউ',
-    hydrologistModeLabel: 'হাইড্রোলজিস্ট ভিউ',
     largeTextLabel: 'Aa+ বড় লেখা',
     highContrastLabel: 'উচ্চ কনট্রাস্ট',
     disclaimerStrip:
@@ -224,11 +213,12 @@ export const TRANSLATIONS: Record<LanguageCode, LanguageStrings> = {
       methodology: 'পদ্ধতি ও সীমা',
       research: 'ডেটাসেট অবস্থা',
     },
-    caseLabel: 'নথি / রিপ্লে কেস',
+    caseLabel: 'নমুনা বা যাচাইকৃত নথি বাছুন',
     checkButton: 'পুনরায় যাচাই করুন',
     checkingButton: 'যাচাই চলছে…',
     loadingText: 'পূর্বাভাসের নির্ভরযোগ্যতা যাচাই করা হচ্ছে…',
-    recordTitle: 'পূর্বাভাস নথি',
+    recordTitle: 'পূর্বাভাস আস্থা যাচাই',
+    dashboardQuestion: 'আজকের বৃষ্টিপাতের পূর্বাভাসের ওপর কি ভরসা করা যায়?',
     pointVsBasinNote: 'কেবল একটি 0.25° গ্রিড বিন্দু — তিস্তা অববাহিকার গড় নয়।',
     locationLabel: 'স্থানীয় পরিধি',
     issuedLabel: 'প্রকাশের সময়',
@@ -316,8 +306,6 @@ export const TRANSLATIONS: Record<LanguageCode, LanguageStrings> = {
         technical: 'IMD দৈনিক গ্রিড তারিখ D বোঝায় ওই দিনের 03:00 UTC (08:30 IST)-তে শেষ হওয়া ২৪ ঘণ্টা।',
       },
     ],
-    hydrologistPanelTitle: 'হাইড্রোলজিস্ট প্রযুক্তিগত বিবরণ',
-    rawBackendNoteLabel: 'সেমান্টিক সুরক্ষা নিরীক্ষা',
     errorTitle: 'ব্যাকএন্ড নির্ভরযোগ্যতা সেবার সাথে সংযোগ করা যায়নি।',
     errorHint:
       'পোর্ট 8000-এ ব্যাকএন্ড চালু আছে কি না দেখুন, অথবা পূর্ববর্তী যাচাইকৃত নথি ও সরকারি IMD বুলেটিন দেখুন।',
@@ -336,9 +324,6 @@ export const TRANSLATIONS: Record<LanguageCode, LanguageStrings> = {
     modeSyntheticBadge: 'सिंथेटिक डेमो · अनुसंधान प्रोटोटाइप',
     modeValidatedBadge: 'सत्यापित मॉडल · केवल परामर्श',
     languageLabel: 'भाषा / Language',
-    viewModeLabel: 'विवरण स्तर',
-    officerModeLabel: 'ऑफिसर व्यू',
-    hydrologistModeLabel: 'हाइड्रोलॉजिस्ट व्यू',
     largeTextLabel: 'Aa+ बड़ा टेक्स्ट',
     highContrastLabel: 'हाई कंट्रास्ट',
     disclaimerStrip:
@@ -350,11 +335,12 @@ export const TRANSLATIONS: Record<LanguageCode, LanguageStrings> = {
       methodology: 'पद्धति और सीमा',
       research: 'डेटासेट स्थिति',
     },
-    caseLabel: 'रिकॉर्ड / रिप्ले केस',
+    caseLabel: 'नमूना या सत्यापित केस चुनें',
     checkButton: 'पुनः जांचें',
     checkingButton: 'जांच हो रही है…',
     loadingText: 'पूर्वानुमान विश्वसनीयता की जांच हो रही है…',
-    recordTitle: 'पूर्वानुमान रिकॉर्ड',
+    recordTitle: 'पूर्वानुमान विश्वास जांच',
+    dashboardQuestion: 'क्या आज के वर्षा पूर्वानुमान पर भरोसा किया जा सकता है?',
     pointVsBasinNote: 'केवल एक 0.25° ग्रिड बिंदु — तीस्ता बेसिन औसत नहीं।',
     locationLabel: 'स्थान क्षेत्र',
     issuedLabel: 'जारी समय',
@@ -436,8 +422,6 @@ export const TRANSLATIONS: Record<LanguageCode, LanguageStrings> = {
         technical: 'IMD दैनिक तिथि D = 03:00 UTC (08:30 IST) पर समाप्त 24 घंटे।',
       },
     ],
-    hydrologistPanelTitle: 'हाइड्रोलॉजिस्ट तकनीकी विवरण',
-    rawBackendNoteLabel: 'सेमेंटिक गार्ड ऑडिट',
     errorTitle: 'बैकएंड सेवा से संपर्क नहीं हो सका।',
     errorHint: 'पोर्ट 8000 पर बैकएंड जांचें या ऐतिहासिक रिकॉर्ड व IMD बुलेटिन देखें।',
     tryAgain: 'पुनः प्रयास करें',
@@ -455,9 +439,6 @@ export const TRANSLATIONS: Record<LanguageCode, LanguageStrings> = {
     modeSyntheticBadge: 'सिन्थेटिक डेमो · अनुसन्धान प्रोटोटाइप',
     modeValidatedBadge: 'प्रमाणित मोडेल · सल्लाह मात्र',
     languageLabel: 'भाषा / Language',
-    viewModeLabel: 'विवरण स्तर',
-    officerModeLabel: 'अधिकृत दृश्य',
-    hydrologistModeLabel: 'हाइड्रोलोजिस्ट दृश्य',
     largeTextLabel: 'Aa+ ठूलो अक्षर',
     highContrastLabel: 'उच्च कन्ट्रास्ट',
     disclaimerStrip:
@@ -469,11 +450,12 @@ export const TRANSLATIONS: Record<LanguageCode, LanguageStrings> = {
       methodology: 'विधि र सीमा',
       research: 'डेटासेट स्थिति',
     },
-    caseLabel: 'रेकर्ड / रिप्ले केस',
+    caseLabel: 'नमुना वा प्रमाणित केस छान्नुहोस्',
     checkButton: 'पुनः जाँच गर्नुहोस्',
     checkingButton: 'जाँच हुँदैछ…',
     loadingText: 'पूर्वानुमान विश्वसनीयता जाँच हुँदैछ…',
-    recordTitle: 'पूर्वानुमान विवरण',
+    recordTitle: 'पूर्वानुमान विश्वास जाँच',
+    dashboardQuestion: 'के आजको वर्षा पूर्वानुमानमा भर पर्न सकिन्छ?',
     pointVsBasinNote: 'एउटा मात्र 0.25° ग्रिड बिन्दु — टिस्टा बेसिन औसत होइन।',
     locationLabel: 'स्थान दायरा',
     issuedLabel: 'जारी समय',
@@ -553,8 +535,6 @@ export const TRANSLATIONS: Record<LanguageCode, LanguageStrings> = {
         technical: 'IMD दैनिक मिति D = 03:00 UTC (08:30 IST) सम्मको २४ घण्टा।',
       },
     ],
-    hydrologistPanelTitle: 'हाइड्रोलोजिस्ट प्राविधिक विवरण',
-    rawBackendNoteLabel: 'सेमान्टिक गार्ड अडिट',
     errorTitle: 'ब्याकएन्ड सेवासँग जडान हुन सकेन।',
     errorHint: 'पोर्ट 8000 मा ब्याकएन्ड जाँच गर्नुहोस् वा ऐतिहासिक रेकर्ड हेर्नुहोस्।',
     tryAgain: 'पुनः प्रयास गर्नुहोस्',

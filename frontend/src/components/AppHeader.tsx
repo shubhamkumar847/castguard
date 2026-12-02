@@ -8,7 +8,6 @@ import {
   Contrast,
   Crosshair,
   Database,
-  Eye,
   History,
   Menu,
   Radio,
@@ -18,7 +17,7 @@ import {
   X,
 } from 'lucide-react';
 import { TRANSLATIONS, type LanguageCode, type LanguageStrings } from '../i18n/translations';
-import type { AppScreen, HealthResponse, UserAudienceMode } from '../types/reliability';
+import type { AppScreen, HealthResponse } from '../types/reliability';
 
 interface AppHeaderProps {
   health: HealthResponse | null;
@@ -28,8 +27,6 @@ interface AppHeaderProps {
   onLanguageChange: (lang: LanguageCode) => void;
   activeScreen: AppScreen;
   onScreenChange: (screen: AppScreen) => void;
-  audienceMode: UserAudienceMode;
-  onAudienceModeChange: (mode: UserAudienceMode) => void;
   largeText: boolean;
   onToggleLargeText: () => void;
   highContrast: boolean;
@@ -57,8 +54,6 @@ export function AppHeader({
   onLanguageChange,
   activeScreen,
   onScreenChange,
-  audienceMode,
-  onAudienceModeChange,
   largeText,
   onToggleLargeText,
   highContrast,
@@ -128,11 +123,6 @@ export function AppHeader({
               <span className={`status-dot ${isOnline ? '' : 'offline'}`} aria-hidden="true" />
               <span>{isOnline ? 'GATEWAY LIVE' : 'GATEWAY OFFLINE'}</span>
             </span>
-            <span className="status-badge status-role">
-              <span>
-                ROLE: {audienceMode === 'officer' ? 'OFFICER' : 'HYDROLOGIST'}
-              </span>
-            </span>
             <span className="status-badge status-utc">
               <Clock size={13} color="#02bfe7" aria-hidden="true" />
               <span>UTC:</span> {utcClock || '--:--:--'}
@@ -174,27 +164,6 @@ export function AppHeader({
           </div>
 
           <div className="nav-utilities-group">
-            <div role="group" aria-label={t.viewModeLabel} style={{ display: 'flex', gap: '6px' }}>
-              <button
-                type="button"
-                className={`chip-btn ${audienceMode === 'officer' ? 'chip-btn--active' : ''}`}
-                aria-pressed={audienceMode === 'officer'}
-                onClick={() => onAudienceModeChange('officer')}
-              >
-                <Eye size={14} aria-hidden="true" />
-                {t.officerModeLabel}
-              </button>
-              <button
-                type="button"
-                className={`chip-btn ${audienceMode === 'hydrologist' ? 'chip-btn--active' : ''}`}
-                aria-pressed={audienceMode === 'hydrologist'}
-                onClick={() => onAudienceModeChange('hydrologist')}
-              >
-                <Eye size={14} aria-hidden="true" />
-                {t.hydrologistModeLabel}
-              </button>
-            </div>
-
             <button
               type="button"
               className={`chip-btn ${largeText ? 'chip-btn--active' : ''}`}

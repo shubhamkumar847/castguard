@@ -1,23 +1,20 @@
 import { Database, ShieldAlert } from 'lucide-react';
 import coverageReport from '../../../data/DATASET_V1_COVERAGE_REPORT.json';
 import provenanceManifest from '../../../data/PROVENANCE_MANIFEST.json';
-import type { ReliabilityResponse, UserAudienceMode } from '../types/reliability';
+import type { ReliabilityResponse } from '../types/reliability';
 
 interface ScreenProvenanceProps {
   activeResponse: ReliabilityResponse | null;
-  audienceMode: UserAudienceMode;
 }
 
-export function ScreenProvenance({ activeResponse, audienceMode }: ScreenProvenanceProps) {
-  const defaultOpen = audienceMode === 'hydrologist';
-
+export function ScreenProvenance({ activeResponse }: ScreenProvenanceProps) {
   return (
     <div className="sci-shell">
       <section className="card" aria-label="Provenance and data lineage">
         <div className="sci-card-head">
           <div>
             <h2>
-              <Database size={19} aria-hidden="true" /> Screen 3 — Provenance &amp; Hydrologist Audit
+              <Database size={19} aria-hidden="true" /> Screen 3 — Provenance &amp; Data Audit
             </h2>
             <p className="muted-note">
               Traceable data sources, SHA-256 verification checksums, decoders, QC flags, and known
@@ -64,7 +61,7 @@ export function ScreenProvenance({ activeResponse, audienceMode }: ScreenProvena
           </div>
         </details>
 
-        <details className="expert-disclosure" open={defaultOpen}>
+        <details className="expert-disclosure" open>
           <summary>1. Data Sources, Versions &amp; SHA-256 Raw Artifacts</summary>
           <div className="expert-body">
             <dl className="tech-grid">
@@ -115,7 +112,7 @@ export function ScreenProvenance({ activeResponse, audienceMode }: ScreenProvena
           </div>
         </details>
 
-        <details className="expert-disclosure" open={defaultOpen}>
+        <details className="expert-disclosure" open>
           <summary>2. Decoders, Cross-Check &amp; Quality-Control (QC) Flags</summary>
           <div className="expert-body">
             <dl className="tech-grid">

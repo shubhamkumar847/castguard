@@ -15,7 +15,6 @@ import type {
   AppScreen,
   HealthResponse,
   ReliabilityResponse,
-  UserAudienceMode,
 } from './types/reliability';
 
 function resolveInitialScreen(): AppScreen {
@@ -41,7 +40,6 @@ function resolveInitialScreen(): AppScreen {
 
 export function App() {
   const [activeScreen, setActiveScreen] = useState<AppScreen>(() => resolveInitialScreen());
-  const [audienceMode, setAudienceMode] = useState<UserAudienceMode>('officer');
   const [largeText, setLargeText] = useState<boolean>(false);
   const [highContrast, setHighContrast] = useState<boolean>(false);
   const [language, setLanguage] = useState<LanguageCode>(() => resolveInitialLanguage());
@@ -61,6 +59,16 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('theme-large-text', largeText);
+    return () => document.documentElement.classList.remove('theme-large-text');
+  }, [largeText]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('theme-high-contrast', highContrast);
+    return () => document.documentElement.classList.remove('theme-high-contrast');
+  }, [highContrast]);
 
   useEffect(() => {
     const updateClocks = () => {
@@ -144,16 +152,8 @@ export function App() {
     }
   };
 
-  const rootClasses = [
-    'app-root',
-    largeText ? 'theme-large-text' : '',
-    highContrast ? 'theme-high-contrast' : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
-
   return (
-    <div className={rootClasses}>
+    <div className="app-root">
       <AppHeader
         health={health}
         utcClock={utcClock}
@@ -162,8 +162,6 @@ export function App() {
         onLanguageChange={setLanguage}
         activeScreen={activeScreen}
         onScreenChange={switchScreen}
-        audienceMode={audienceMode}
-        onAudienceModeChange={setAudienceMode}
         largeText={largeText}
         onToggleLargeText={() => setLargeText((v) => !v)}
         highContrast={highContrast}
@@ -183,7 +181,6 @@ export function App() {
             error={error}
             emptyCases={emptyCases}
             response={response}
-            audienceMode={audienceMode}
             t={t}
           />
         )}
@@ -192,9 +189,7 @@ export function App() {
           <ScreenCaseHistory cases={cases} activeResponse={response} health={health} />
         )}
 
-        {activeScreen === 'provenance' && (
-          <ScreenProvenance activeResponse={response} audienceMode={audienceMode} />
-        )}
+        {activeScreen === 'provenance' && <ScreenProvenance activeResponse={response} />}
 
         {activeScreen === 'methodology' && <ScreenMethodology />}
 

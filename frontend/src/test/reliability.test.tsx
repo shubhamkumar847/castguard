@@ -161,22 +161,23 @@ describe('CASTGUARD Full Specification (§1–§6) Verification', () => {
       expect(screen.getByTestId('reliability-badge')).toBeInTheDocument();
     });
 
+    // Verify Hydrologist View toggle is intentionally removed for a simple default Dashboard
+    expect(screen.queryByRole('button', { name: /Hydrologist View/i })).not.toBeInTheDocument();
+
     // Switch to verified 2019-07-10 retrospective smoke record and check UTC+IST + observed mm
-    fireEvent.change(screen.getByLabelText(/Inspection record/i), {
+    fireEvent.change(screen.getByLabelText(/Choose a sample or verified check/i), {
       target: { value: VERIFIED_SMOKE_OPTION_ID },
     });
     expect(screen.getByText('42.39 mm')).toBeInTheDocument();
-    expect(screen.getByText('43.46 mm')).toBeInTheDocument();
-    expect(screen.getByText('-1.07 mm')).toBeInTheDocument();
+    expect(screen.getAllByText(/43\.46 mm/i).length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText(/-1\.07 mm/i)).toBeInTheDocument();
     expect(screen.getAllByText(/08:30 IST/i).length).toBeGreaterThanOrEqual(1);
 
-    // Officer <-> Hydrologist toggle + Large Text + High Contrast
-    fireEvent.click(screen.getByRole('button', { name: /Hydrologist View/i }));
+    // Large Text + High Contrast toggles apply classes on <html> root for effective global scaling
     fireEvent.click(screen.getByRole('button', { name: /Aa\+ Large Text/i }));
     fireEvent.click(screen.getByRole('button', { name: /High Contrast/i }));
-    const rootShell = document.querySelector('.app-root');
-    expect(rootShell?.className).toContain('theme-large-text');
-    expect(rootShell?.className).toContain('theme-high-contrast');
+    expect(document.documentElement.classList.contains('theme-large-text')).toBe(true);
+    expect(document.documentElement.classList.contains('theme-high-contrast')).toBe(true);
 
     // Switch to Bengali (primary regional language) and verify draft banner + badge wording
     fireEvent.change(screen.getByLabelText(/Language/i), { target: { value: 'bn' } });

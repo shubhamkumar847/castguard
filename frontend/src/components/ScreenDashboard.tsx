@@ -9,18 +9,11 @@ import {
   RefreshCw,
   SlidersHorizontal,
 } from 'lucide-react';
-import coverageReport from '../../../data/DATASET_V1_COVERAGE_REPORT.json';
 import provenanceManifest from '../../../data/PROVENANCE_MANIFEST.json';
 import type { LanguageStrings } from '../i18n/translations';
-import type {
-  HealthResponse,
-  ReliabilityResponse,
-  UserAudienceMode,
-} from '../types/reliability';
+import type { HealthResponse, ReliabilityResponse } from '../types/reliability';
 import {
   computeLeadHours,
-  extractFixtureType,
-  extractPrimaryFeatures,
   formatDualTimestamp,
   formatMissingMm,
   formatPointLabel,
@@ -44,7 +37,6 @@ interface ScreenDashboardProps {
   error: string | null;
   emptyCases: boolean;
   response: ReliabilityResponse | null;
-  audienceMode: UserAudienceMode;
   t: LanguageStrings;
 }
 
@@ -58,11 +50,9 @@ export function ScreenDashboard({
   error,
   emptyCases,
   response,
-  audienceMode,
   t,
 }: ScreenDashboardProps) {
   const [openGlossaryTerm, setOpenGlossaryTerm] = useState<string | null>(null);
-  const [copiedJson, setCopiedJson] = useState(false);
 
   const isVerifiedSmoke = selectedRecordId === VERIFIED_SMOKE_OPTION_ID;
   const smoke = provenanceManifest.provisional_smoke_test_result;
@@ -70,11 +60,11 @@ export function ScreenDashboard({
   const caseOptions: Array<{ id: string; label: string }> = [
     ...cases.map((id) => ({
       id,
-      label: `${id} (SYNTHETIC DEMO — backend API)`,
+      label: `${id} (Synthetic Demo Sample)`,
     })),
     {
       id: VERIFIED_SMOKE_OPTION_ID,
-      label: `${smoke.case_id} (REAL VERIFIED RETROSPECTIVE — 2019-07-10)`,
+      label: `2019-07-10 Real Verified Point Check (42.39 vs 43.46 mm)`,
     },
   ];
 
@@ -83,17 +73,6 @@ export function ScreenDashboard({
     : response
       ? `+${computeLeadHours(response.issue_time, response.valid_time) ?? 24} ${t.hoursAheadSuffix}`
       : '—';
-
-  async function handleCopyRaw() {
-    try {
-      const payload = isVerifiedSmoke ? smoke : response;
-      await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
-      setCopiedJson(true);
-      window.setTimeout(() => setCopiedJson(false), 2000);
-    } catch {
-      setCopiedJson(false);
-    }
-  }
 
   function renderForecastCard() {
     if (isVerifiedSmoke) {
@@ -106,9 +85,14 @@ export function ScreenDashboard({
       return (
         <article className="card result-card--ABSTAIN" aria-label="Verified smoke forecast record">
           <div className="record-header-row">
-            <h2>{t.recordTitle}</h2>
+            <div>
+              <p className="muted-note" style={{ fontWeight: 600 }}>
+                {t.dashboardQuestion}
+              </p>
+              <h2>{t.recordTitle}</h2>
+            </div>
             <span className="record-kind-pill record-kind-pill--real">
-              REAL VERIFIED RETROSPECTIVE SMOKE CHECK
+              REAL VERIFIED HISTORICAL CHECK
             </span>
           </div>
 
@@ -128,9 +112,7 @@ export function ScreenDashboard({
           <p className="one-line-summary">{badgeCopy.oneLineSummary}</p>
 
           <div className="abstain-reason-box" data-testid="abstention-reason-box">
-            <strong>{t.abstainReasonTitle}</strong> {t.decisionReasons.NO_VALIDATED_MODEL} (
-            <code>bust_threshold_status = {provenanceManifest.bust_threshold_status}</code>,{' '}
-            <code>p_bust = null</code>)
+            <strong>{t.abstainReasonTitle}</strong> {t.decisionReasons.NO_VALIDATED_MODEL}
           </div>
 
           <dl className="record-grid">
@@ -145,63 +127,42 @@ export function ScreenDashboard({
             </div>
             <div className="record-item">
               <dt>
-                <Calendar size={14} aria-hidden="true" /> {t.issuedLabel}
+                <Calendar size={14} aria-hidden="true" /> {t.validWindowLabel}
               </dt>
               <dd>
-                <span>{issued.utc}</span>
-                <span className="sub-detail">{issued.ist}</span>
-              </dd>
-            </div>
-            <div className="record-item">
-              <dt>{t.validWindowLabel}</dt>
-              <dd>
                 <span>
-                  {winStart.utc} → {winEnd.utc}
+                  {winStart.ist} → {winEnd.ist}
                 </span>
                 <span className="sub-detail">
-                  {winStart.ist} → {winEnd.ist} (24h IMD ending 03:00 UTC / 08:30 IST)
+                  UTC: {winStart.utc} → {winEnd.utc} (Issued: {issued.utc} / {issued.ist})
                 </span>
               </dd>
-            </div>
-            <div className="record-item">
-              <dt>{t.leadTimeLabel}</dt>
-              <dd>+3 to +27 h (GEFSv12 00Z accumulation)</dd>
             </div>
             <div className="record-item">
               <dt>{t.forecastValueLabel}</dt>
-              <dd>{formatMissingMm(smoke.forecast_value_mm, t.missingValueText)}</dd>
-            </div>
-            <div className="record-item">
-              <dt>{t.sourceVersionLabel}</dt>
               <dd>
-                NOAA GEFSv12 c00 (APCP/tp, GRIB2 manifest v{provenanceManifest.manifest_version})
+                <span>{formatMissingMm(smoke.forecast_value_mm, t.missingValueText)}</span>
+                <span className="sub-detail">NOAA GEFSv12 c00 (+3 to +27 h)</span>
               </dd>
             </div>
             <div className="record-item">
               <dt>{t.observedValueLabel}</dt>
               <dd>
-                {formatMissingMm(smoke.observed_value_mm, t.missingValueText)}
-                <span className="sub-detail">IMD 0.25° gridded (ind2019_rfp25.nc)</span>
-              </dd>
-            </div>
-            <div className="record-item">
-              <dt>{t.signedErrorLabel}</dt>
-              <dd>{formatMissingMm(smoke.continuous_error_mm, t.missingValueText)}</dd>
-            </div>
-            <div className="record-item">
-              <dt>{t.pBustLabel}</dt>
-              <dd>— (ABSTAIN · bust threshold unset)</dd>
-            </div>
-            <div className="record-item">
-              <dt>{t.datasetModelVersionLabel}</dt>
-              <dd>
-                dataset_v1 ({coverageReport.coverage.actual_years}) · model_training_status:{' '}
-                {provenanceManifest.model_training_status}
+                <span>
+                  {formatMissingMm(smoke.observed_value_mm, t.missingValueText)} · Error:{' '}
+                  {formatMissingMm(smoke.continuous_error_mm, t.missingValueText)}
+                </span>
+                <span className="sub-detail">IMD 0.25° daily gridded rain (ends 08:30 IST)</span>
               </dd>
             </div>
           </dl>
 
           <div className="next-step-box">{badgeCopy.guidance}</div>
+
+          <p className="muted-note">
+            Technical hashes, QC counts, and raw data live in the <strong>Provenance</strong> and{' '}
+            <strong>Dataset Status</strong> tabs above.
+          </p>
         </article>
       );
     }
@@ -224,8 +185,6 @@ export function ScreenDashboard({
     const issued = formatDualTimestamp(response.issue_time);
     const valid = formatDualTimestamp(response.valid_time);
     const leadHours = computeLeadHours(response.issue_time, response.valid_time);
-    const primaryFeatures = extractPrimaryFeatures(response);
-    const prov = response.provenance[0];
 
     const BadgeIcon =
       decision.effectiveState === 'TRUST'
@@ -242,9 +201,14 @@ export function ScreenDashboard({
         aria-label="Forecast reliability dashboard card"
       >
         <div className="record-header-row">
-          <h2>{t.recordTitle}</h2>
+          <div>
+            <p className="muted-note" style={{ fontWeight: 600 }}>
+              {t.dashboardQuestion}
+            </p>
+            <h2>{t.recordTitle}</h2>
+          </div>
           <span className="record-kind-pill record-kind-pill--synthetic">
-            {decision.isSynthetic ? 'SYNTHETIC REPLAY RECORD' : 'LIVE API RECORD'}
+            {decision.isSynthetic ? 'SYNTHETIC DEMO CHECK' : 'LIVE API CHECK'}
           </span>
         </div>
 
@@ -278,114 +242,45 @@ export function ScreenDashboard({
             </dt>
             <dd>
               <strong>point: 26.5°N, 88.75°E</strong>
-              <span className="sub-detail">
-                ({formatPointLabel(response.location.lat, response.location.lon)} in fixture) ·{' '}
-                {t.pointVsBasinNote}
-              </span>
+              <span className="sub-detail">{t.pointVsBasinNote}</span>
             </dd>
           </div>
           <div className="record-item">
             <dt>
-              <Calendar size={14} aria-hidden="true" /> {t.issuedLabel}
+              <Calendar size={14} aria-hidden="true" /> {t.validWindowLabel}
             </dt>
             <dd>
-              <span>{issued.utc}</span>
-              <span className="sub-detail">{issued.ist}</span>
-            </dd>
-          </div>
-          <div className="record-item">
-            <dt>{t.validWindowLabel}</dt>
-            <dd>
               <span>
-                {issued.utc} → {valid.utc}
-              </span>
-              <span className="sub-detail">
                 {issued.ist} → {valid.ist}
               </span>
-            </dd>
-          </div>
-          <div className="record-item">
-            <dt>{t.leadTimeLabel}</dt>
-            <dd>
-              {leadHours !== null ? `+${leadHours} ${t.hoursAheadSuffix}` : t.missingValueText}
+              <span className="sub-detail">
+                UTC: {issued.utc} → {valid.utc} ({leadHours !== null ? `+${leadHours} ${t.hoursAheadSuffix}` : '—'})
+              </span>
             </dd>
           </div>
           <div className="record-item">
             <dt>{t.forecastValueLabel}</dt>
             <dd>
-              {t.missingValueText}
-              <span className="sub-detail">
-                /score endpoint returns variable &quot;{response.variable}&quot; only without numeric mm
-              </span>
-            </dd>
-          </div>
-          <div className="record-item">
-            <dt>{t.sourceVersionLabel}</dt>
-            <dd>
-              {prov?.source ?? 'synthetic_fixture'} · {extractFixtureType(response)} (schema v1.0)
+              <span>{t.missingValueText}</span>
+              <span className="sub-detail">Synthetic sample does not include real rain mm</span>
             </dd>
           </div>
           <div className="record-item">
             <dt>{t.observedValueLabel}</dt>
             <dd>
-              {t.missingValueText}
+              <span>{t.missingValueText}</span>
               <span className="sub-detail">{t.pastOnlyNote}</span>
-            </dd>
-          </div>
-          <div className="record-item">
-            <dt>{t.pBustLabel}</dt>
-            <dd data-testid="p-bust-display">{decision.pBustDisplay}</dd>
-          </div>
-          <div className="record-item">
-            <dt>{t.datasetModelVersionLabel}</dt>
-            <dd>
-              {prov?.model ?? 'deterministic_safety_demo'} ({prov?.model_status ?? 'NOT_A_TRAINED_MODEL'})
             </dd>
           </div>
         </dl>
 
         <div className="next-step-box">{badgeCopy.guidance}</div>
 
-        {(audienceMode === 'hydrologist' || decision.wasOverriddenToAbstain) && (
-          <details
-            className="expert-disclosure"
-            open={audienceMode === 'hydrologist'}
-            data-testid="hydrologist-audit-panel"
-          >
-            <summary>{t.hydrologistPanelTitle}</summary>
-            <div className="expert-body">
-              <div className="location-note">
-                <strong>{t.rawBackendNoteLabel}:</strong> Raw backend synthetic payload returned{' '}
-                <code>state={decision.rawBackendState}</code> (
-                <code>abstained={String(response.abstained)}</code>, <code>p_bust=null</code>). Per
-                §3 Decision Table, UI resolves this to <code>ABSTAIN</code> until a calibrated
-                non-synthetic model validates the signal.
-              </div>
-              <dl className="tech-grid">
-                <div className="tech-item">
-                  <dt>prediction_id</dt>
-                  <dd>{response.prediction_id}</dd>
-                </div>
-                <div className="tech-item">
-                  <dt>reason_codes</dt>
-                  <dd>{response.reason_codes.join(', ') || 'NONE'}</dd>
-                </div>
-                {Object.entries(primaryFeatures).map(([k, v]) => (
-                  <div className="tech-item" key={k}>
-                    <dt>feature.{k}</dt>
-                    <dd>{v === null ? 'null' : String(v)}</dd>
-                  </div>
-                ))}
-              </dl>
-              <div>
-                <button type="button" className="btn btn--inline" onClick={handleCopyRaw}>
-                  {copiedJson ? 'Copied JSON' : 'Copy JSON payload'}
-                </button>
-              </div>
-              <pre className="raw-json">{JSON.stringify(response, null, 2)}</pre>
-            </div>
-          </details>
-        )}
+        <p className="muted-note">
+          Calibrated P(BUST): <strong data-testid="p-bust-display">{decision.pBustDisplay}</strong> ·
+          Full technical provenance and SHA-256 hashes are in <strong>Provenance</strong> and{' '}
+          <strong>Dataset Status</strong>.
+        </p>
       </article>
     );
   }
@@ -396,7 +291,7 @@ export function ScreenDashboard({
         <section className="card" aria-label="Select forecast record to inspect">
           <div className="panel-header">
             <span className="panel-title">
-              <SlidersHorizontal size={16} aria-hidden="true" /> Inspection Parameters
+              <SlidersHorizontal size={16} aria-hidden="true" /> Quick Check
             </span>
             <span className="panel-badge">POINT 0.25°</span>
           </div>
@@ -430,7 +325,7 @@ export function ScreenDashboard({
           </div>
 
           <div className="location-note">
-            <strong>Support:</strong> <code>point: 26.5°N, 88.75°E</code> · {t.pointVsBasinNote}
+            <strong>Area covered:</strong> <code>point: 26.5°N, 88.75°E</code> · {t.pointVsBasinNote}
           </div>
         </section>
 
@@ -457,7 +352,7 @@ export function ScreenDashboard({
                   <p className="glossary-plain">{item.plain}</p>
                   {isOpen && (
                     <p className="glossary-tech">
-                      <strong>Technical definition:</strong> {item.technical}
+                      <strong>Detail:</strong> {item.technical}
                     </p>
                   )}
                 </div>
