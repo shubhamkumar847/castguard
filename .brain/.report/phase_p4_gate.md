@@ -6,8 +6,8 @@ Status: `TESTING`
 - Date: 2026-12-03
 - Commands verified:
   - `npm --prefix frontend test` → `6 passed (6)` (`src/test/reliability.test.tsx`)
-  - `npm --prefix frontend run build` → `tsc -b && vite build` passed (`52.70 kB` gzip JS)
-  - Headless Microsoft Edge (`vite preview --port 3000` + ephemeral `demo-001` API stub) → verified desktop (`.brain/.work/members/evidence/aditya_ui_preview.png`) and mobile (`.brain/.work/members/evidence/aditya_ui_mobile.png`)
+  - `npm --prefix frontend run build` → `tsc -b && vite build` passed (`57.75 kB` gzip JS)
+  - Headless Microsoft Edge (`vite preview --port 3000` + ephemeral `demo-001` API stub) → verified desktop (`aditya_ui_preview.png`), mobile (`aditya_ui_mobile.png`), Hindi (`aditya_ui_hi.png`), Bengali (`aditya_ui_bn.png`), and Nepali (`aditya_ui_ne.png`)
   - `python .brain/tools/validate_brain.py` → `PASS`
   - `python scripts/check_causality.py` → `PASS`
 - Limitations:

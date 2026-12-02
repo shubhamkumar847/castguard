@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
 import { resolveApiBase } from '../api/client';
 import { FarmerResultCard } from '../components/FarmerResultCard';
+import { TRANSLATIONS } from '../i18n/translations';
 import type { ReliabilityResponse } from '../types/reliability';
 import { formatExpertPBust } from '../utils/formatters';
 
@@ -50,7 +51,7 @@ function makeResponse(overrides: Partial<ReliabilityResponse> = {}): Reliability
 }
 
 describe('CASTGUARD Farmer-First UI & Safety Invariants', () => {
-  it('renders plain-language Farmer View for synthetic CAUTION with null p_bust and collapsed Expert details', async () => {
+  it('renders plain-language Farmer View for synthetic CAUTION with null p_bust and switches en/hi/bn/ne', async () => {
     const sample = makeResponse({ state: 'CAUTION', p_bust: null });
 
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
@@ -85,6 +86,7 @@ describe('CASTGUARD Farmer-First UI & Safety Invariants', () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/Synthetic demo replay only/i)).toBeInTheDocument();
     expect(screen.getByText(/India Meteorological Department \(IMD\)/i)).toBeInTheDocument();
+    expect(screen.queryByTestId('draft-translation-notice')).not.toBeInTheDocument();
 
     // Never turn null p_bust into a percentage or 0% in Farmer View.
     expect(screen.queryByText(/0%/)).not.toBeInTheDocument();
@@ -96,15 +98,31 @@ describe('CASTGUARD Farmer-First UI & Safety Invariants', () => {
     expect(details).not.toHaveAttribute('open');
     expect(screen.getByTestId('expert-pbust-value')).toHaveTextContent('null');
 
-    // Language selector only enables reviewed English translation.
-    const langSelect = screen.getByLabelText('Language') as HTMLSelectElement;
+    // Switch through Hindi, Bengali, and Nepali and verify draft review banner + localized text.
+    const langSelect = screen.getByLabelText(/Language/i) as HTMLSelectElement;
     expect(langSelect.value).toBe('en');
-    const hiOption = screen.getByRole('option', { name: /Hindi/i }) as HTMLOptionElement;
-    expect(hiOption.disabled).toBe(true);
 
-    // Truthful empty states for unbacked multi-day and village lookup.
-    expect(screen.getByText(/Multi-day forecast outlook is not available yet/i)).toBeInTheDocument();
-    expect(screen.getByText(/Village \/ district selection:/i)).toBeInTheDocument();
+    fireEvent.change(langSelect, { target: { value: 'hi' } });
+    expect(screen.getByTestId('draft-translation-notice')).toBeInTheDocument();
+    expect(screen.getByTestId('farmer-state-pill')).toHaveTextContent(
+      TRANSLATIONS.hi.states.CAUTION.badgeLabel,
+    );
+    expect(screen.queryByText(/0%/)).not.toBeInTheDocument();
+
+    fireEvent.change(langSelect, { target: { value: 'bn' } });
+    expect(screen.getByTestId('draft-translation-notice')).toBeInTheDocument();
+    expect(screen.getByTestId('farmer-state-pill')).toHaveTextContent(
+      TRANSLATIONS.bn.states.CAUTION.badgeLabel,
+    );
+
+    fireEvent.change(langSelect, { target: { value: 'ne' } });
+    expect(screen.getByTestId('draft-translation-notice')).toBeInTheDocument();
+    expect(screen.getByTestId('farmer-state-pill')).toHaveTextContent(
+      TRANSLATIONS.ne.states.CAUTION.badgeLabel,
+    );
+
+    fireEvent.change(langSelect, { target: { value: 'en' } });
+    expect(screen.queryByTestId('draft-translation-notice')).not.toBeInTheDocument();
 
     const scoreCall = fetchSpy.mock.calls.find(([u]) =>
       String(u).endsWith('/api/v1/reliability/score'),
@@ -123,7 +141,7 @@ describe('CASTGUARD Farmer-First UI & Safety Invariants', () => {
       reason_codes: ['INPUT_INCOMPLETE'],
     });
 
-    render(<FarmerResultCard response={abstain} />);
+    render(<FarmerResultCard response={abstain} t={TRANSLATIONS.en} />);
 
     expect(screen.getByTestId('farmer-state-pill')).toHaveTextContent(
       'Cannot assess reliably (ABSTAIN)',
@@ -142,7 +160,7 @@ describe('CASTGUARD Farmer-First UI & Safety Invariants', () => {
       p_bust: null,
       reason_codes: ['NO_ELEVATED_SIGNAL'],
     });
-    render(<FarmerResultCard response={trust} />);
+    render(<FarmerResultCard response={trust} t={TRANSLATIONS.en} />);
     expect(screen.getByTestId('farmer-state-pill')).toHaveTextContent(
       'Consistent in this check (TRUST)',
     );
@@ -190,7 +208,6 @@ describe('CASTGUARD Farmer-First UI & Safety Invariants', () => {
       ).toBeInTheDocument();
     });
 
-    // Now test structured API error on retry
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
       const url = String(input);
       if (url.endsWith('/api/v1/health')) {

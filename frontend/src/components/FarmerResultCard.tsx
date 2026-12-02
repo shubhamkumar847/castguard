@@ -1,18 +1,15 @@
 import { AlertTriangle, Calendar, CheckCircle2, ShieldQuestion } from 'lucide-react';
+import type { LanguageStrings } from '../i18n/translations';
 import type { ReliabilityResponse } from '../types/reliability';
-import {
-  computeLeadHours,
-  FARMER_STATE_COPY,
-  formatReadableDateTime,
-  PLAIN_REASON_EXPLANATIONS,
-} from '../utils/formatters';
+import { computeLeadHours, formatReadableDateTime } from '../utils/formatters';
 
 interface FarmerResultCardProps {
   response: ReliabilityResponse;
+  t: LanguageStrings;
 }
 
-export function FarmerResultCard({ response }: FarmerResultCardProps) {
-  const copy = FARMER_STATE_COPY[response.state];
+export function FarmerResultCard({ response, t }: FarmerResultCardProps) {
+  const copy = t.states[response.state];
   const leadHours = computeLeadHours(response.issue_time, response.valid_time);
 
   const StateIcon =
@@ -27,9 +24,7 @@ export function FarmerResultCard({ response }: FarmerResultCardProps) {
       className={`card result-card--${response.state}`}
       aria-label="Forecast reliability summary"
     >
-      <p className="question-label">
-        Can I rely on this forecast enough to make a decision for my field?
-      </p>
+      <p className="question-label">{t.question}</p>
 
       <span className={`state-pill state-pill--${response.state}`} data-testid="farmer-state-pill">
         <StateIcon size={20} aria-hidden="true" />
@@ -40,18 +35,14 @@ export function FarmerResultCard({ response }: FarmerResultCardProps) {
 
       <p>{copy.explanation}</p>
 
-      <div className="next-step-box">
-        <strong>Suggested next step:</strong> {copy.nextStep}
-      </div>
+      <div className="next-step-box">{copy.nextStep}</div>
 
       {response.reason_codes.length > 0 && (
         <div>
-          <strong style={{ fontSize: '0.95rem' }}>Why this status:</strong>
+          <strong style={{ fontSize: '0.95rem' }}>{t.whyStatus}</strong>
           <ul className="reason-plain-list">
             {response.reason_codes.map((code) => (
-              <li key={code}>
-                {PLAIN_REASON_EXPLANATIONS[code] ?? `Reported check signal: ${code}.`}
-              </li>
+              <li key={code}>{t.reasons[code] ?? code}</li>
             ))}
           </ul>
         </div>
@@ -59,32 +50,28 @@ export function FarmerResultCard({ response }: FarmerResultCardProps) {
 
       <div className="window-box">
         <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-          <Calendar size={17} aria-hidden="true" /> Checked forecast window
+          <Calendar size={17} aria-hidden="true" /> {t.windowTitle}
         </strong>
         <span>
-          <strong>Issued:</strong> {formatReadableDateTime(response.issue_time)}
+          <strong>{t.issuedLabel}</strong> {formatReadableDateTime(response.issue_time)}
         </span>
         <span>
-          <strong>Valid until:</strong> {formatReadableDateTime(response.valid_time)}
-          {leadHours !== null ? ` (+${leadHours} hours ahead)` : ''}
+          <strong>{t.validUntilLabel}</strong> {formatReadableDateTime(response.valid_time)}
+          {leadHours !== null ? ` (+${leadHours} ${t.hoursAheadSuffix})` : ''}
         </span>
-        <span className="muted-note">
-          Multi-day forecast outlook is not available yet — this API checks one replay window at a
-          time and does not supply weather amounts.
-        </span>
+        <span className="muted-note">{t.multiDayUnavailable}</span>
       </div>
 
       <p className="muted-note">
-        <strong>Important:</strong> Forecast reliability tells you how trustworthy the weather
-        forecast looks — not whether rain or flooding will occur.
+        <strong>{t.importantLabel}</strong> {t.reliabilityDifference}
       </p>
 
       <div className="imd-box">
-        <strong>For severe weather or flood safety:</strong> Always follow official{' '}
+        {t.imdPrefix}{' '}
         <a href="https://mausam.imd.gov.in/" target="_blank" rel="noreferrer">
-          India Meteorological Department (IMD)
+          {t.imdName}
         </a>{' '}
-        warnings and local authorities.
+        {t.imdSuffix}
       </div>
     </article>
   );

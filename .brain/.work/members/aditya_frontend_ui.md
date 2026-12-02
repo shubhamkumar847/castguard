@@ -11,7 +11,7 @@
 | **P4.1** | Mobile-first Farmer View + Expert Details `<details>` + `p_bust: null` safety + `?api=` support + unit tests | `TESTING` | Live E2E check against Python backend blocked locally on Windows Python `3.10.11` (`fromisoformat('...Z')` in `backend/castguard/cases.py`) |
 | **P4.2** | Village / district location selector (replacing raw case IDs) | `BLOCKED` | Needs backend (`P1`) & data-owner (`P2`) location lookup metadata |
 | **P4.3** | Simple multi-day forecast / reliability row | `BLOCKED` | Needs multi-window API & verified forecast fields (cannot invent weather values) |
-| **P4.4** | Active Hindi, Bengali, Nepali translations | `BLOCKED` | Needs native & domain-expert translation review before enabling disabled selector options |
+| **P4.4** | Active Hindi, Bengali, Nepali translations (`?lang=hi|bn|ne`) | `TESTING` (Draft) | Draft `hi`/`bn`/`ne` switcher & Indic rendering tested; requires native & domain review before removing `Draft translation — native accuracy review pending` banner |
 
 ### Proposed Shared `.brain` Updates (For Team Review — Not Silently Edited)
 
@@ -21,18 +21,18 @@
 ## Owned deliverables
 
 - `frontend/index.html`, `frontend/package.json`, `frontend/vite.config.ts`, `frontend/tsconfig*.json`, `frontend/README.md`
-- `frontend/src/App.tsx`, `frontend/src/main.tsx`, `frontend/src/api/client.ts`, `frontend/src/types/reliability.ts`, `frontend/src/utils/formatters.ts`
-- `frontend/src/components/FarmerHeader.tsx` (brand, synthetic-only notice, honest pending-review language selector), `LocationCaseBar.tsx` (truthful village-lookup notice + case selector), `FarmerResultCard.tsx` (plain-language `TRUST`/`CAUTION`/`ABSTAIN` answer + IMD guidance), `ExpertDetails.tsx` (collapsed `<details>` with `p_bust: null`, `lat/lon`, `evidence`, `reason_codes`, `provenance`, raw JSON + Copy), `StateFeedback.tsx` (loading, empty cases, connection error + retry)
+- `frontend/src/App.tsx`, `frontend/src/main.tsx`, `frontend/src/api/client.ts`, `frontend/src/types/reliability.ts`, `frontend/src/utils/formatters.ts`, `frontend/src/i18n/translations.ts`
+- `frontend/src/components/FarmerHeader.tsx` (brand, synthetic-only notice, `en`/`hi`/`bn`/`ne` language selector + draft review banner), `LocationCaseBar.tsx` (truthful village-lookup notice + case selector), `FarmerResultCard.tsx` (plain-language `TRUST`/`CAUTION`/`ABSTAIN` answer + IMD guidance), `ExpertDetails.tsx` (collapsed `<details>` with `p_bust: null`, `lat/lon`, `evidence`, `reason_codes`, `provenance`, raw JSON + Copy), `StateFeedback.tsx` (loading, empty cases, connection error + retry)
 - `frontend/src/styles/tokens.css` & `frontend/src/styles/app.css` (calm green/earth light theme, `18px` body font, Indic font fallbacks)
 - `frontend/src/test/reliability.test.tsx` & `frontend/src/test/setup.ts`
-- Visual evidence: `.brain/.work/members/evidence/aditya_ui_preview.png` (1280px desktop) and `.brain/.work/members/evidence/aditya_ui_mobile.png` (520px mobile, verified against ephemeral Node mock matching `backend/castguard/responses.py`)
+- Visual evidence: `.brain/.work/members/evidence/aditya_ui_preview.png` (1280px English), `.brain/.work/members/evidence/aditya_ui_mobile.png` (520px mobile), `.brain/.work/members/evidence/aditya_ui_hi.png` (Hindi), `.brain/.work/members/evidence/aditya_ui_bn.png` (Bengali), and `.brain/.work/members/evidence/aditya_ui_ne.png` (Nepali), verified against ephemeral Node mock matching `backend/castguard/responses.py`
 
 ## Commands & verification evidence
 
 - `npm --prefix frontend install`: pruned unused `leaflet`/`chart.js` packages; 185 packages audited.
-- `npm --prefix frontend test` (`vitest run`): `6 passed (6)` in `src/test/reliability.test.tsx` (verifies `CAUTION` with `p_bust: null` never displays `%`/`0%`, collapsed Expert details, `ABSTAIN` & `TRUST` plain-language copy, disabled unreviewed translations, truthful empty states, API offline error without mocked data substitution, empty cases list, structured `{"error", "message"}` handling, and `?api=` URL validation).
-- `npm --prefix frontend run build` (`tsc -b && vite build`): passed (`dist/assets/index-*.js` `163.64 kB` / `52.70 kB` gzip; CSS `6.27 kB` / `1.84 kB` gzip).
-- Headless Microsoft Edge visual check (`vite preview --port 3000` + ephemeral `demo-001` API stub): captured desktop (`aditya_ui_preview.png`) and mobile (`aditya_ui_mobile.png`) screenshots cleanly.
+- `npm --prefix frontend test` (`vitest run`): `6 passed (6)` in `src/test/reliability.test.tsx` (verifies `CAUTION` with `p_bust: null` never displays `%`/`0%`, collapsed Expert details, `ABSTAIN` & `TRUST` plain-language copy, `en`/`hi`/`bn`/`ne` switching with draft review banner, truthful empty states, API offline error without mocked data substitution, empty cases list, structured `{"error", "message"}` handling, and `?api=` URL validation).
+- `npm --prefix frontend run build` (`tsc -b && vite build`): passed (`dist/assets/index-*.js` `186.14 kB` / `57.75 kB` gzip; CSS `6.50 kB` / `1.87 kB` gzip).
+- Headless Microsoft Edge visual check (`vite preview --port 3000` + ephemeral `demo-001` API stub): captured English desktop/mobile plus `?lang=hi`, `?lang=bn`, and `?lang=ne` screenshots cleanly.
 - `python .brain/tools/validate_brain.py` & `python scripts/check_causality.py`: `PASS`.
 
 ## Limitations & dependencies

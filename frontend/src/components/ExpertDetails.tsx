@@ -9,9 +9,13 @@ import {
 
 interface ExpertDetailsProps {
   response: ReliabilityResponse;
+  summaryLabel?: string;
 }
 
-export function ExpertDetails({ response }: ExpertDetailsProps) {
+export function ExpertDetails({
+  response,
+  summaryLabel = 'Expert details (technical state, reason codes & provenance)',
+}: ExpertDetailsProps) {
   const [copied, setCopied] = useState(false);
   const features = extractPrimaryFeatures(response);
   const prov = response.provenance[0] ?? {};
@@ -30,7 +34,7 @@ export function ExpertDetails({ response }: ExpertDetailsProps) {
   return (
     <details className="expert-disclosure">
       <summary>
-        <span>Expert details (technical state, reason codes &amp; provenance)</span>
+        <span>{summaryLabel}</span>
         <ChevronDown size={18} aria-hidden="true" />
       </summary>
 
