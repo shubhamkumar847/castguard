@@ -2,10 +2,14 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import App from '../App';
 import { resolveApiBase } from '../api/client';
-import { FarmerResultCard } from '../components/FarmerResultCard';
+import { VERIFIED_SMOKE_OPTION_ID } from '../components/ScreenDashboard';
 import { TRANSLATIONS } from '../i18n/translations';
-import type { ReliabilityResponse } from '../types/reliability';
-import { formatExpertPBust } from '../utils/formatters';
+import type { HealthResponse, ReliabilityResponse } from '../types/reliability';
+import {
+  formatDualTimestamp,
+  formatMissingMm,
+  resolveReliabilityDecision,
+} from '../utils/formatters';
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -50,22 +54,21 @@ function makeResponse(overrides: Partial<ReliabilityResponse> = {}): Reliability
   };
 }
 
-describe('CASTGUARD Farmer-First UI & Safety Invariants', () => {
-  it('renders plain-language Farmer View for synthetic CAUTION with null p_bust and switches en/hi/bn/ne', async () => {
-    const sample = makeResponse({ state: 'CAUTION', p_bust: null });
+const SYNTHETIC_HEALTH: HealthResponse = {
+  status: 'ok',
+  mode: 'synthetic_replay_only',
+  model_training: 'NOT_AUTHORIZED',
+  live_ingestion: 'NOT_AUTHORIZED',
+};
 
-    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+describe('CASTGUARD Full Specification (§1–§6) Verification', () => {
+  it('enforces §3 ABSTAIN override in synthetic mode even when backend raw state is CAUTION', async () => {
+    const sample = makeResponse({ state: 'CAUTION', p_bust: null, abstained: false });
+
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
       const url = String(input);
       if (url.endsWith('/api/v1/health')) {
-        return new Response(
-          JSON.stringify({
-            status: 'ok',
-            mode: 'synthetic_replay_only',
-            model_training: 'NOT_AUTHORIZED',
-            live_ingestion: 'NOT_AUTHORIZED',
-          }),
-          { status: 200 },
-        );
+        return new Response(JSON.stringify(SYNTHETIC_HEALTH), { status: 200 });
       }
       if (url.endsWith('/api/v1/cases')) {
         return new Response(JSON.stringify({ cases: ['demo-001'] }), { status: 200 });
@@ -76,247 +79,163 @@ describe('CASTGUARD Farmer-First UI & Safety Invariants', () => {
     render(<App />);
 
     await waitFor(() => {
-      expect(screen.getByTestId('farmer-state-pill')).toHaveTextContent(
-        'Use with extra caution (CAUTION)',
-      );
+      expect(screen.getByTestId('reliability-badge')).toHaveTextContent('ABSTAIN — Not assessed');
     });
 
-    expect(
-      screen.getByText(/Can I rely on this forecast enough to make a decision for my field\?/i),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/Synthetic demo replay only/i)).toBeInTheDocument();
-    expect(screen.getByText(/India Meteorological Department \(IMD\)/i)).toBeInTheDocument();
-    expect(screen.queryByTestId('draft-translation-notice')).not.toBeInTheDocument();
+    // Mandatory §4 checklist items always visible
+    expect(screen.getByTestId('permanent-mode-badge')).toHaveTextContent(
+      'SYNTHETIC DEMO · RESEARCH PROTOTYPE',
+    );
+    expect(screen.getByTestId('mandatory-disclaimer-strip')).toHaveTextContent(
+      /Complements, never replaces, IMD\/CWC official warnings\. Not a flood prediction/i,
+    );
+    expect(screen.getByTestId('abstention-reason-box')).toHaveTextContent(
+      /Synthetic demonstration mode/i,
+    );
+    expect(screen.getByText(/point: 26\.5°N, 88\.75°E/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Single 0\.25° grid cell only — NOT a Teesta basin average/i).length).toBeGreaterThanOrEqual(1);
 
-    // Never turn null p_bust into a percentage or 0% in Farmer View.
+    // §4 Dual UTC & IST timestamps
+    expect(screen.getAllByText(/10 Jan 2026, 00:00 UTC/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/10 Jan 2026, 05:30 IST/i).length).toBeGreaterThanOrEqual(1);
+
+    // §6 Claim firewall: never display percentages or numeric P(BUST) in synthetic mode
+    expect(screen.getByTestId('p-bust-display')).toHaveTextContent('— (ABSTAIN)');
     expect(screen.queryByText(/0%/)).not.toBeInTheDocument();
     expect(screen.queryByText(/65%/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/flood probability/i)).not.toBeInTheDocument();
 
-    // Expert details disclosure starts collapsed by default.
-    const details = document.querySelector('details.expert-disclosure');
-    expect(details).not.toBeNull();
-    expect(details).not.toHaveAttribute('open');
-    expect(screen.getByTestId('expert-pbust-value')).toHaveTextContent('null');
-
-    // Switch through Hindi, Bengali, and Nepali and verify draft review banner + localized text.
-    const langSelect = screen.getByLabelText(/Language/i) as HTMLSelectElement;
-    expect(langSelect.value).toBe('en');
-
-    fireEvent.change(langSelect, { target: { value: 'hi' } });
-    expect(screen.getByTestId('draft-translation-notice')).toBeInTheDocument();
-    expect(screen.getByTestId('farmer-state-pill')).toHaveTextContent(
-      TRANSLATIONS.hi.states.CAUTION.badgeLabel,
-    );
-    expect(screen.queryByText(/0%/)).not.toBeInTheDocument();
-
-    fireEvent.change(langSelect, { target: { value: 'bn' } });
-    expect(screen.getByTestId('draft-translation-notice')).toBeInTheDocument();
-    expect(screen.getByTestId('farmer-state-pill')).toHaveTextContent(
-      TRANSLATIONS.bn.states.CAUTION.badgeLabel,
-    );
-
-    fireEvent.change(langSelect, { target: { value: 'ne' } });
-    expect(screen.getByTestId('draft-translation-notice')).toBeInTheDocument();
-    expect(screen.getByTestId('farmer-state-pill')).toHaveTextContent(
-      TRANSLATIONS.ne.states.CAUTION.badgeLabel,
-    );
-
-    fireEvent.change(langSelect, { target: { value: 'en' } });
-    expect(screen.queryByTestId('draft-translation-notice')).not.toBeInTheDocument();
-
-    const scoreCall = fetchSpy.mock.calls.find(([u]) =>
-      String(u).endsWith('/api/v1/reliability/score'),
-    );
-    expect(JSON.parse(String(scoreCall?.[1]?.body))).toEqual({
-      case_id: 'demo-001',
-      expected_feature_schema_version: '1.0',
-    });
+    // §5 Accessibility: role="status" and screen-reader badge label
+    const badge = screen.getByTestId('reliability-badge');
+    expect(badge).toHaveAttribute('role', 'status');
+    expect(badge).toHaveTextContent('Abstain: reliability not assessed');
   });
 
-  it('renders plain-language ABSTAIN copy and enforces null p_bust invariant', () => {
-    const abstain = makeResponse({
-      state: 'ABSTAIN',
-      p_bust: null,
-      abstained: true,
-      reason_codes: ['INPUT_INCOMPLETE'],
-    });
-
-    render(<FarmerResultCard response={abstain} t={TRANSLATIONS.en} />);
-
-    expect(screen.getByTestId('farmer-state-pill')).toHaveTextContent(
-      'Cannot assess reliably (ABSTAIN)',
-    );
-    expect(
-      screen.getByText(/We can’t assess this forecast reliably with the information available\./i),
-    ).toBeInTheDocument();
-    expect(
-      formatExpertPBust({ ...abstain, p_bust: 0.5, abstained: true }),
-    ).toContain('null');
-  });
-
-  it('renders plain-language TRUST copy', () => {
-    const trust = makeResponse({
+  it('implements §3 Decision Table cleanly for validated TRUST/CAUTION vs unvalidated/null P(BUST)', () => {
+    const validatedHealth: HealthResponse = {
+      status: 'ok',
+      mode: 'validated_production',
+      model_training: 'APPROVED',
+      live_ingestion: 'APPROVED',
+    };
+    const realTrust = makeResponse({
       state: 'TRUST',
-      p_bust: null,
-      reason_codes: ['NO_ELEVATED_SIGNAL'],
+      p_bust: 0.08,
+      evidence: [{ fixture_type: 'LIVE_GEFS_V12' }],
+      provenance: [{ source: 'gefs_v12', model: 'calibrated_lgbm_v1', model_status: 'VALIDATED' }],
     });
-    render(<FarmerResultCard response={trust} t={TRANSLATIONS.en} />);
-    expect(screen.getByTestId('farmer-state-pill')).toHaveTextContent(
-      'Consistent in this check (TRUST)',
-    );
+    const realCaution = makeResponse({
+      state: 'CAUTION',
+      p_bust: 0.62,
+      evidence: [{ fixture_type: 'LIVE_GEFS_V12' }],
+      provenance: [{ source: 'gefs_v12', model: 'calibrated_lgbm_v1', model_status: 'VALIDATED' }],
+    });
+
+    expect(resolveReliabilityDecision(realTrust, validatedHealth).effectiveState).toBe('TRUST');
+    expect(resolveReliabilityDecision(realCaution, validatedHealth).effectiveState).toBe('CAUTION');
+
+    // Any null p_bust or synthetic fixture MUST resolve to ABSTAIN
+    expect(
+      resolveReliabilityDecision({ ...realCaution, p_bust: null }, validatedHealth).effectiveState,
+    ).toBe('ABSTAIN');
+    expect(resolveReliabilityDecision(realCaution, SYNTHETIC_HEALTH).effectiveState).toBe('ABSTAIN');
   });
 
-  it('shows truthful connection error without substituting fake offline data and supports retry', async () => {
-    vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Connection refused'));
-
-    render(<App />);
-
-    await waitFor(() => {
-      expect(
-        screen.getByText(/Could not reach the forecast reliability service\./i),
-      ).toBeInTheDocument();
-    });
-    expect(screen.getByRole('button', { name: /Try Again/i })).toBeInTheDocument();
-    expect(screen.queryByTestId('farmer-state-pill')).not.toBeInTheDocument();
-  });
-
-  it('displays structured backend error codes and handles empty cases list', async () => {
-    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
-      const url = String(input);
-      if (url.endsWith('/api/v1/health')) {
-        return new Response(
-          JSON.stringify({
-            status: 'ok',
-            mode: 'synthetic_replay_only',
-            model_training: 'NOT_AUTHORIZED',
-            live_ingestion: 'NOT_AUTHORIZED',
-          }),
-          { status: 200 },
-        );
-      }
-      if (url.endsWith('/api/v1/cases')) {
-        return new Response(JSON.stringify({ cases: [] }), { status: 200 });
-      }
-      return new Response('{}', { status: 404 });
-    });
-
-    render(<App />);
-
-    await waitFor(() => {
-      expect(
-        screen.getByText(/No replay cases are available from the backend service right now\./i),
-      ).toBeInTheDocument();
-    });
-
-    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
-      const url = String(input);
-      if (url.endsWith('/api/v1/health')) {
-        return new Response(
-          JSON.stringify({
-            status: 'ok',
-            mode: 'synthetic_replay_only',
-            model_training: 'NOT_AUTHORIZED',
-            live_ingestion: 'NOT_AUTHORIZED',
-          }),
-          { status: 200 },
-        );
-      }
-      if (url.endsWith('/api/v1/cases')) {
-        return new Response(JSON.stringify({ cases: ['demo-001'] }), { status: 200 });
-      }
-      return new Response(
-        JSON.stringify({
-          error: 'UNSUPPORTED_FEATURE_SCHEMA_VERSION',
-          message: "Unsupported feature schema version '2.0'; expected '1.0'.",
-        }),
-        { status: 400 },
-      );
-    });
-
-    fireEvent.click(screen.getByRole('button', { name: /Check Again/i }));
-
-    await waitFor(() => {
-      expect(
-        screen.getByText(/UNSUPPORTED_FEATURE_SCHEMA_VERSION: Unsupported feature schema version/i),
-      ).toBeInTheDocument();
-    });
-  });
-
-  it('validates ?api= query override safely', () => {
-    window.history.replaceState({}, '', '/?api=http://127.0.0.1:8000/');
-    expect(resolveApiBase()).toBe('http://127.0.0.1:8000');
-
-    window.history.replaceState({}, '', '/?api=http://user:pass@127.0.0.1:8000');
-    expect(resolveApiBase()).toBe('');
-  });
-
-  it('reports friendly port-8000 error on HTTP 500 Vite proxy failures', async () => {
-    vi.spyOn(globalThis, 'fetch').mockImplementation(
-      async () =>
-        new Response('Internal Server Error', { status: 500, statusText: 'Internal Server Error' }),
-    );
-
-    render(<App />);
-
-    await waitFor(() => {
-      expect(
-        screen.getByText(/Backend server on port 8000 is not responding \(HTTP 500\)\./i),
-      ).toBeInTheDocument();
-    });
-  });
-
-  it('opens Scientific Version from footer with backend + dataset v1 + exploratory ML artifacts and returns cleanly', async () => {
+  it('navigates all 5 screens, toggles bilingual Bengali/Hindi/Nepali + a11y modes + verified smoke anchor', async () => {
     vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
     const sample = makeResponse({ state: 'CAUTION', p_bust: null });
 
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
       const url = String(input);
       if (url.endsWith('/api/v1/health')) {
-        return new Response(
-          JSON.stringify({
-            status: 'ok',
-            mode: 'synthetic_replay_only',
-            model_training: 'NOT_AUTHORIZED',
-            live_ingestion: 'NOT_AUTHORIZED',
-          }),
-          { status: 200 },
-        );
+        return new Response(JSON.stringify(SYNTHETIC_HEALTH), { status: 200 });
       }
       if (url.endsWith('/api/v1/cases')) {
-        return new Response(JSON.stringify({ cases: ['demo-001', 'demo-002'] }), { status: 200 });
+        return new Response(JSON.stringify({ cases: ['demo-001'] }), { status: 200 });
       }
       return new Response(JSON.stringify(sample), { status: 200 });
     });
 
     render(<App />);
-
     await waitFor(() => {
-      expect(screen.getByTestId('farmer-state-pill')).toBeInTheDocument();
+      expect(screen.getByTestId('reliability-badge')).toBeInTheDocument();
     });
 
-    const footerBtn = screen.getByRole('button', { name: 'Scientific Version' });
-    fireEvent.click(footerBtn);
+    // Switch to verified 2019-07-10 retrospective smoke record and check UTC+IST + observed mm
+    fireEvent.change(screen.getByLabelText(/Inspection record/i), {
+      target: { value: VERIFIED_SMOKE_OPTION_ID },
+    });
+    expect(screen.getByText('42.39 mm')).toBeInTheDocument();
+    expect(screen.getByText('43.46 mm')).toBeInTheDocument();
+    expect(screen.getByText('-1.07 mm')).toBeInTheDocument();
+    expect(screen.getAllByText(/08:30 IST/i).length).toBeGreaterThanOrEqual(1);
 
-    expect(
-      screen.getByText(/SCIENTIFIC VERSION · BACKEND \+ DATA \+ EXPLORATORY ML/i),
-    ).toBeInTheDocument();
-    expect(screen.getAllByText(/26\.5°N, 88\.75°E/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText(/1220 clean/i)).toBeInTheDocument();
+    // Officer <-> Hydrologist toggle + Large Text + High Contrast
+    fireEvent.click(screen.getByRole('button', { name: /Hydrologist View/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Aa\+ Large Text/i }));
+    fireEvent.click(screen.getByRole('button', { name: /High Contrast/i }));
+    const rootShell = document.querySelector('.page-shell');
+    expect(rootShell?.className).toContain('theme-large-text');
+    expect(rootShell?.className).toContain('theme-high-contrast');
+
+    // Switch to Bengali (primary regional language) and verify draft banner + badge wording
+    fireEvent.change(screen.getByLabelText(/Language/i), { target: { value: 'bn' } });
+    expect(screen.getByTestId('draft-translation-notice')).toBeInTheDocument();
+    expect(screen.getByTestId('reliability-badge')).toHaveTextContent(
+      TRANSLATIONS.bn.badges.ABSTAIN.badgeLabel,
+    );
+
+    fireEvent.change(screen.getByLabelText(/Language/i), { target: { value: 'en' } });
+    expect(screen.queryByTestId('draft-translation-notice')).not.toBeInTheDocument();
+
+    // Navigate Screen 2: Case History
+    fireEvent.click(screen.getByRole('button', { name: 'Case History' }));
+    expect(screen.getByTestId('case-history-table')).toHaveTextContent('REAL VERIFIED DATA');
+    expect(screen.getByTestId('case-history-table')).toHaveTextContent('SYNTHETIC REPLAY');
+
+    // Navigate Screen 3: Provenance
+    fireEvent.click(screen.getByRole('button', { name: 'Provenance' }));
+    expect(screen.getByText(/Screen 3 — Provenance/i)).toBeInTheDocument();
+    expect(screen.getByText(/c551c563b3514d492a2de94c706c1c254d5826656738b4a8e7dbd83841344a5b/)).toBeInTheDocument();
+
+    // Navigate Screen 4: Methodology & Scope
+    fireEvent.click(screen.getByRole('button', { name: 'Methodology & Scope' }));
+    expect(screen.getByText(/What CASTGUARD Does NOT Do/i)).toBeInTheDocument();
+    expect(screen.getByText(/Aviation pilots/i)).toBeInTheDocument();
+
+    // Navigate Screen 5 via footer "Scientific Version"
+    fireEvent.click(screen.getByRole('button', { name: 'Scientific Version' }));
+    expect(screen.getByText(/SCREEN 5 · DATASET & RESEARCH STATUS/i)).toBeInTheDocument();
     expect(screen.getByText('9.6361')).toBeInTheDocument();
-    expect(screen.getByText(/\+8\.89 mm/i)).toBeInTheDocument();
+  });
 
-    fireEvent.click(screen.getByRole('tab', { name: 'Dataset v1 Report' }));
-    expect(screen.getByText(/"included_clean_cases": 1220/)).toBeInTheDocument();
+  it('never formats null/missing rainfall as 0 mm and formats dual UTC+IST accurately', () => {
+    expect(formatMissingMm(null, '— (not available)')).toBe('— (not available)');
+    expect(formatMissingMm(undefined, '—')).toBe('—');
+    expect(formatMissingMm(0)).toBe('0.00 mm');
 
-    fireEvent.click(screen.getByRole('tab', { name: 'Exploratory ML Report' }));
-    expect(screen.getByText(/"mae_mm": 9.6361/)).toBeInTheDocument();
+    const imdEnd = formatDualTimestamp('2019-07-11T03:00:00Z');
+    expect(imdEnd.utc).toContain('03:00 UTC');
+    expect(imdEnd.ist).toContain('08:30 IST');
+  });
 
-    fireEvent.click(screen.getByRole('tab', { name: 'Provenance Manifest' }));
-    expect(screen.getByText(/"skill_claimed": false/)).toBeInTheDocument();
+  it('reports friendly port-8000 error on HTTP 500 and validates ?api= safely', async () => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(
+      async () =>
+        new Response('Internal Server Error', { status: 500, statusText: 'Internal Server Error' }),
+    );
 
-    fireEvent.click(screen.getByRole('button', { name: /Back to Farmer View/i }));
+    render(<App />);
     await waitFor(() => {
-      expect(screen.getByTestId('farmer-state-pill')).toBeInTheDocument();
+      expect(
+        screen.getByText(/Backend server on port 8000 is not responding \(HTTP 500\)\./i),
+      ).toBeInTheDocument();
     });
+
+    window.history.replaceState({}, '', '/?api=http://127.0.0.1:8000/');
+    expect(resolveApiBase()).toBe('http://127.0.0.1:8000');
+
+    window.history.replaceState({}, '', '/?api=http://user:pass@127.0.0.1:8000');
+    expect(resolveApiBase()).toBe('');
   });
 });

@@ -1,51 +1,9 @@
-import type { ReliabilityResponse, ReliabilityState } from '../types/reliability';
-
-export interface FarmerStateCopy {
-  state: ReliabilityState;
-  badgeLabel: string;
-  headline: string;
-  explanation: string;
-  nextStep: string;
-}
-
-export const FARMER_STATE_COPY: Record<ReliabilityState, FarmerStateCopy> = {
-  TRUST: {
-    state: 'TRUST',
-    badgeLabel: 'Consistent in this check',
-    headline: 'This forecast looks consistent in our check',
-    explanation:
-      'Available forecast signals agree with each other in this check. This does not guarantee exact weather outcomes.',
-    nextStep:
-      'You can use the forecast for routine field planning, while still checking official IMD weather updates.',
-  },
-  CAUTION: {
-    state: 'CAUTION',
-    badgeLabel: 'Use with extra caution',
-    headline: 'Use this forecast with extra caution',
-    explanation:
-      'Forecast signals disagree more than usual for this window, so weather outcomes may differ from the forecast.',
-    nextStep:
-      'Wait for the next forecast update or verify with another trusted source before major field work (such as spraying, irrigation, or harvesting).',
-  },
-  ABSTAIN: {
-    state: 'ABSTAIN',
-    badgeLabel: 'Cannot assess reliably',
-    headline: 'We can’t assess this forecast reliably with the information available.',
-    explanation:
-      'Required forecast information is missing or outside what this check supports. Never treat this as safe or low risk.',
-    nextStep:
-      'Do not rely on this check for field decisions. Follow official IMD weather and flood warnings.',
-  },
-};
-
-export const PLAIN_REASON_EXPLANATIONS: Record<string, string> = {
-  NO_ELEVATED_SIGNAL: 'Forecast signals are within normal synthetic check limits.',
-  ELEVATED_DISAGREEMENT:
-    'Different forecast indicators disagree more than usual for this time window.',
-  INPUT_INCOMPLETE: 'Some required forecast data was missing at issue time.',
-  OUT_OF_SUPPORTED_SCOPE:
-    'Conditions fall outside what this prototype check is designed to cover.',
-};
+import type {
+  EffectiveDecision,
+  HealthResponse,
+  ReliabilityResponse,
+  ReliabilityState,
+} from '../types/reliability';
 
 export function computeLeadHours(issueTime: string, validTime: string): number | null {
   const issueMs = Date.parse(issueTime);
@@ -56,27 +14,41 @@ export function computeLeadHours(issueTime: string, validTime: string): number |
   return Math.round((validMs - issueMs) / (1000 * 60 * 60));
 }
 
-export function formatReadableDateTime(iso: string): string {
+export function formatDualTimestamp(iso: string): { utc: string; ist: string } {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) {
-    return iso;
+    return { utc: iso, ist: iso };
   }
-  return date.toLocaleString('en-IN', {
-    day: 'numeric',
+
+  const fmtOpts = (tz: string): Intl.DateTimeFormatOptions => ({
+    day: '2-digit',
     month: 'short',
     year: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
-    hour12: true,
-    timeZone: 'UTC',
-  }) + ' UTC';
+    hour12: false,
+    timeZone: tz,
+  });
+
+  const utc = `${date.toLocaleString('en-GB', fmtOpts('UTC'))} UTC`;
+  const ist = `${date.toLocaleString('en-GB', fmtOpts('Asia/Kolkata'))} IST`;
+  return { utc, ist };
 }
 
-export function formatExpertPBust(response: ReliabilityResponse): string {
-  if (response.state === 'ABSTAIN' || response.abstained || response.p_bust === null) {
-    return 'null (withheld — no trained probability issued)';
+export function formatPointLabel(lat?: number | null, lon?: number | null): string {
+  if (typeof lat !== 'number' || typeof lon !== 'number') {
+    return 'point: 26.5°N, 88.75°E';
   }
-  return `${response.p_bust}`;
+  const latStr = `${Math.abs(lat)}°${lat >= 0 ? 'N' : 'S'}`;
+  const lonStr = `${Math.abs(lon)}°${lon >= 0 ? 'E' : 'W'}`;
+  return `point: ${latStr}, ${lonStr}`;
+}
+
+export function formatMissingMm(val: number | null | undefined, missingLabel = '—'): string {
+  if (val === null || val === undefined || Number.isNaN(val)) {
+    return missingLabel;
+  }
+  return `${val.toFixed(2)} mm`;
 }
 
 export function extractPrimaryFeatures(
@@ -95,4 +67,89 @@ export function extractFixtureType(response: ReliabilityResponse): string {
     return first.fixture_type;
   }
   return 'UNSPECIFIED';
+}
+
+export function isValidatedModelResponse(
+  response: ReliabilityResponse,
+  health: HealthResponse | null,
+): boolean {
+  if (health?.mode === 'synthetic_replay_only' || health?.model_training === 'NOT_AUTHORIZED') {
+    return false;
+  }
+  if (extractFixtureType(response) === 'SYNTHETIC_REPLAY_ONLY') {
+    return false;
+  }
+  const notTrained = response.provenance.some(
+    (p) => p.model_status === 'NOT_A_TRAINED_MODEL' || p.source === 'synthetic_fixture',
+  );
+  return !notTrained;
+}
+
+/**
+ * §3 Reliability Badge Decision Table + §6 Claim Firewall:
+ * Synthetic mode / null p_bust / unvalidated model MUST resolve to ABSTAIN
+ * with an explicit reason — never a confident CAUTION/TRUST with no model behind it.
+ */
+export function resolveReliabilityDecision(
+  response: ReliabilityResponse,
+  health: HealthResponse | null,
+): EffectiveDecision {
+  const rawBackendState: ReliabilityState = response.state;
+  const fixture = extractFixtureType(response);
+  const isSynthetic =
+    fixture === 'SYNTHETIC_REPLAY_ONLY' || health?.mode === 'synthetic_replay_only';
+  const isValidatedModel = isValidatedModelResponse(response, health);
+
+  if (response.abstained || rawBackendState === 'ABSTAIN') {
+    return {
+      effectiveState: 'ABSTAIN',
+      rawBackendState,
+      isSynthetic,
+      isValidatedModel,
+      wasOverriddenToAbstain: false,
+      reasonKey: isSynthetic ? 'SYNTHETIC_DEMO_UNVALIDATED' : 'ABSTAIN_BACKEND',
+      pBustDisplay: '— (ABSTAIN)',
+    };
+  }
+
+  if (isSynthetic) {
+    return {
+      effectiveState: 'ABSTAIN',
+      rawBackendState,
+      isSynthetic: true,
+      isValidatedModel: false,
+      wasOverriddenToAbstain: true,
+      reasonKey: 'SYNTHETIC_DEMO_UNVALIDATED',
+      pBustDisplay: '— (ABSTAIN)',
+    };
+  }
+
+  if (!isValidatedModel || response.p_bust === null) {
+    return {
+      effectiveState: 'ABSTAIN',
+      rawBackendState,
+      isSynthetic: false,
+      isValidatedModel: false,
+      wasOverriddenToAbstain: true,
+      reasonKey: 'NO_VALIDATED_MODEL',
+      pBustDisplay: '— (ABSTAIN)',
+    };
+  }
+
+  return {
+    effectiveState: rawBackendState,
+    rawBackendState,
+    isSynthetic: false,
+    isValidatedModel: true,
+    wasOverriddenToAbstain: false,
+    reasonKey: rawBackendState === 'CAUTION' ? 'CAUTION_VALIDATED' : 'TRUST_VALIDATED',
+    pBustDisplay: response.p_bust.toFixed(2),
+  };
+}
+
+export function formatExpertPBust(response: ReliabilityResponse): string {
+  if (response.state === 'ABSTAIN' || response.abstained || response.p_bust === null) {
+    return '— (withheld — no validated P(BUST) model; ABSTAIN)';
+  }
+  return `${response.p_bust}`;
 }

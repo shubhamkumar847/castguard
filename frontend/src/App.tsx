@@ -1,38 +1,54 @@
 import { useCallback, useEffect, useState } from 'react';
 import { fetchCases, fetchHealth, scoreReliabilityCase } from './api/client';
-import { ExpertDetails } from './components/ExpertDetails';
-import { FarmerHeader } from './components/FarmerHeader';
-import { FarmerResultCard } from './components/FarmerResultCard';
-import { LocationCaseBar } from './components/LocationCaseBar';
+import { AppHeader } from './components/AppHeader';
 import { ScientificView } from './components/ScientificView';
-import {
-  BackendErrorAlert,
-  EmptyCasesAlert,
-  LoadingCard,
-} from './components/StateFeedback';
+import { ScreenCaseHistory } from './components/ScreenCaseHistory';
+import { ScreenDashboard, VERIFIED_SMOKE_OPTION_ID } from './components/ScreenDashboard';
+import { ScreenMethodology } from './components/ScreenMethodology';
+import { ScreenProvenance } from './components/ScreenProvenance';
 import {
   resolveInitialLanguage,
   TRANSLATIONS,
   type LanguageCode,
 } from './i18n/translations';
-import type { HealthResponse, ReliabilityResponse } from './types/reliability';
+import type {
+  AppScreen,
+  HealthResponse,
+  ReliabilityResponse,
+  UserAudienceMode,
+} from './types/reliability';
 
-type AppView = 'farmer' | 'scientific';
-
-function resolveInitialView(): AppView {
+function resolveInitialScreen(): AppScreen {
   if (typeof window === 'undefined') {
-    return 'farmer';
+    return 'dashboard';
   }
-  const param = new URLSearchParams(window.location.search).get('view');
-  return param === 'scientific' ? 'scientific' : 'farmer';
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('view') === 'scientific') {
+    return 'research';
+  }
+  const screen = params.get('screen')?.trim().toLowerCase();
+  if (
+    screen === 'dashboard' ||
+    screen === 'history' ||
+    screen === 'provenance' ||
+    screen === 'methodology' ||
+    screen === 'research'
+  ) {
+    return screen;
+  }
+  return 'dashboard';
 }
 
 export function App() {
-  const [view, setView] = useState<AppView>(() => resolveInitialView());
+  const [activeScreen, setActiveScreen] = useState<AppScreen>(() => resolveInitialScreen());
+  const [audienceMode, setAudienceMode] = useState<UserAudienceMode>('officer');
+  const [largeText, setLargeText] = useState<boolean>(false);
+  const [highContrast, setHighContrast] = useState<boolean>(false);
   const [language, setLanguage] = useState<LanguageCode>(() => resolveInitialLanguage());
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [cases, setCases] = useState<string[]>([]);
-  const [selectedCaseId, setSelectedCaseId] = useState<string>('demo-001');
+  const [selectedReplayId, setSelectedReplayId] = useState<string>('demo-001');
+  const [selectedRecordId, setSelectedRecordId] = useState<string>('demo-001');
   const [response, setResponse] = useState<ReliabilityResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -65,7 +81,8 @@ export function App() {
         caseIdToScore && casesData.cases.includes(caseIdToScore)
           ? caseIdToScore
           : casesData.cases[0];
-      setSelectedCaseId(targetId);
+      setSelectedReplayId(targetId);
+      setSelectedRecordId(targetId);
 
       const scored = await scoreReliabilityCase(targetId);
       setResponse(scored);
@@ -83,73 +100,98 @@ export function App() {
     void runCheck('demo-001');
   }, [runCheck]);
 
-  const switchView = useCallback((nextView: AppView) => {
-    setView(nextView);
+  const switchScreen = useCallback((screen: AppScreen) => {
+    setActiveScreen(screen);
     if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, []);
 
+  const handleSelectRecord = (recordId: string) => {
+    setSelectedRecordId(recordId);
+    if (recordId !== VERIFIED_SMOKE_OPTION_ID) {
+      setSelectedReplayId(recordId);
+      void runCheck(recordId);
+    }
+  };
+
+  const handleRefresh = () => {
+    if (selectedRecordId === VERIFIED_SMOKE_OPTION_ID) {
+      setSelectedRecordId(selectedReplayId);
+      void runCheck(selectedReplayId);
+    } else {
+      void runCheck(selectedReplayId);
+    }
+  };
+
+  const shellClasses = [
+    'page-shell',
+    activeScreen !== 'dashboard' || audienceMode === 'hydrologist' ? 'page-shell--wide' : '',
+    largeText ? 'theme-large-text' : '',
+    highContrast ? 'theme-high-contrast' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <div className={view === 'scientific' ? 'page-shell page-shell--wide' : 'page-shell'}>
-      <FarmerHeader
+    <div className={shellClasses}>
+      <AppHeader
         health={health}
         language={language}
         onLanguageChange={setLanguage}
+        activeScreen={activeScreen}
+        onScreenChange={switchScreen}
+        audienceMode={audienceMode}
+        onAudienceModeChange={setAudienceMode}
+        largeText={largeText}
+        onToggleLargeText={() => setLargeText((v) => !v)}
+        highContrast={highContrast}
+        onToggleHighContrast={() => setHighContrast((v) => !v)}
         t={t}
       />
 
       <main style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-        {view === 'scientific' ? (
+        {activeScreen === 'dashboard' && (
+          <ScreenDashboard
+            health={health}
+            cases={cases}
+            selectedRecordId={selectedRecordId}
+            onSelectRecord={handleSelectRecord}
+            onRefresh={handleRefresh}
+            loading={loading}
+            error={error}
+            emptyCases={emptyCases}
+            response={response}
+            audienceMode={audienceMode}
+            t={t}
+          />
+        )}
+
+        {activeScreen === 'history' && (
+          <ScreenCaseHistory cases={cases} activeResponse={response} health={health} />
+        )}
+
+        {activeScreen === 'provenance' && (
+          <ScreenProvenance activeResponse={response} audienceMode={audienceMode} />
+        )}
+
+        {activeScreen === 'methodology' && <ScreenMethodology />}
+
+        {activeScreen === 'research' && (
           <ScientificView
             health={health}
             cases={cases}
-            selectedCaseId={selectedCaseId}
+            selectedCaseId={selectedReplayId}
             onCaseChange={(id) => {
-              setSelectedCaseId(id);
+              setSelectedReplayId(id);
               void runCheck(id);
             }}
-            onRefreshBackend={() => void runCheck(selectedCaseId)}
+            onRefreshBackend={() => void runCheck(selectedReplayId)}
             loading={loading}
             error={error}
             response={response}
-            onBackToFarmer={() => switchView('farmer')}
+            onBackToFarmer={() => switchScreen('dashboard')}
           />
-        ) : (
-          <>
-            <LocationCaseBar
-              cases={cases}
-              selectedCaseId={selectedCaseId}
-              onCaseChange={(id) => {
-                setSelectedCaseId(id);
-                void runCheck(id);
-              }}
-              onCheck={() => void runCheck(selectedCaseId)}
-              loading={loading}
-              t={t}
-            />
-
-            {error && (
-              <BackendErrorAlert
-                message={error}
-                onRetry={() => void runCheck(selectedCaseId)}
-                t={t}
-              />
-            )}
-
-            {emptyCases && !loading && !error && (
-              <EmptyCasesAlert onRetry={() => void runCheck(selectedCaseId)} t={t} />
-            )}
-
-            {loading && <LoadingCard text={t.loadingText} />}
-
-            {!loading && !error && response && (
-              <>
-                <FarmerResultCard response={response} t={t} />
-                <ExpertDetails response={response} summaryLabel={t.expertSummary} />
-              </>
-            )}
-          </>
         )}
       </main>
 
@@ -161,9 +203,9 @@ export function App() {
           <button
             type="button"
             className="footer-version-link"
-            onClick={() => switchView(view === 'farmer' ? 'scientific' : 'farmer')}
+            onClick={() => switchScreen(activeScreen === 'research' ? 'dashboard' : 'research')}
           >
-            {view === 'farmer' ? 'Scientific Version' : 'Farmer View'}
+            {activeScreen === 'research' ? 'Back to Dashboard' : 'Scientific Version'}
           </button>
         </div>
       </footer>

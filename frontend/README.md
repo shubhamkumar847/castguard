@@ -1,14 +1,16 @@
-# CASTGUARD Frontend (Farmer-First Replay UI)
+# CASTGUARD Frontend (5-Screen Official & Hydrologist Reliability Dashboard)
 
 Owner: **Aditya** (`feature/aditya-frontend-ui`, Phase P4)
 
-## Design & Honesty Scope
+## Design & Claim-Firewall Scope (§1–§6)
 
-- **Default Farmer View:** Answers *"Can I rely on this forecast enough to make a decision for my field?"* in plain language (`TRUST`, `CAUTION`, `ABSTAIN`) with one practical next-step sentence and clear **official IMD warning** guidance.
-- **Scientific Version (Footer Toggle / `?view=scientific`):** Accessible via the **Scientific Version** button directly below the footer attribution line. Renders the full repository data from `backend/` (`/api/v1/health`, `/api/v1/cases`, `/api/v1/reliability/score`), `data/DATASET_V1_COVERAGE_REPORT.json`, `data/EXPLORATORY_MODEL_V1_REPORT.json`, and `data/PROVENANCE_MANIFEST.json` (plus tabbed raw JSON) in the same calm green/earth light theme, preserving all honesty/scope guards (`26.5°N, 88.75°E` single cell only, `bust_threshold_defined = false`, `p_bust = null`, `skill_claimed = false`).
-- **No fabricated probabilities or data:** Respects `p_bust: null` across synthetic mode (never converts `null` into `%` or `0%`), keeps raw `lat/lon`, `reason_codes`, `evidence`, `provenance`, and JSON inside a collapsed **Expert details** `<details>` disclosure, and uses truthful pending/empty states for unbacked features (multi-day outlook, village/district lookup).
-- **Multi-language Switcher (`en`, `hi`, `bn`, `ne`):** Supports English (`en`) plus draft Hindi (`hi`), Bengali (`bn`), and Nepali (`ne`) UI copy (also via `?lang=hi|bn|ne|en`). Whenever a non-English language is active, a visible `Draft translation — native accuracy review pending` banner is shown until native review completes.
-- **Lightweight & Accessible:** High-contrast green/earth light theme, `18px` body text, `>= 44–48px` touch targets, Indic-script font fallbacks, and zero external requests (no external map tiles, charts, or CDN fonts; production JS is `67.00 kB` gzipped).
+- **Screen 1 — Dashboard (Default):** Central **Forecast Record Card** (`point: 26.5°N, 88.75°E` — never claimed as Teesta basin average), dual **UTC & IST** issue/valid windows (`03:00 UTC = 08:30 IST`), lead time, source/version, explicit `— (not available)` missing-value handling (never `0 mm`), **Officer View ↔ Hydrologist View** toggle, and interactive plain-language jargon glossary (**Bust**, **Abstain**, **Lead time**, **Accumulation window**). Supports both live synthetic replay cases and inspecting the verified `2019-07-10` retrospective smoke record (`42.39 mm` vs `43.46 mm`).
+- **§3 Reliability Badge Semantics & Claim Firewall:** Triple-encoded **colorblind-safe** badges (`Blue ✓ No elevated bust signal`, `Amber ⚠ CAUTION`, `Slate-Gray – ABSTAIN`) with `role="status"` + `aria-live="polite"` and descriptive screen-reader text. Any synthetic mode response, `p_bust: null`, or unvalidated model automatically resolves to **`ABSTAIN`** with an explicit non-validation reason (never displaying numeric `P(BUST)`, `0%`, flood probability, water levels, or false operational warnings).
+- **Screen 2 — Case History:** Chronological table separating `REAL VERIFIED DATA` vs `SYNTHETIC REPLAY`, plus the 2010–2019 annual verification archive (`1,220` clean days from `dataset_v1`).
+- **Screen 3 — Provenance:** Expandable hydrologist audit panel listing NOAA GEFSv12 `c00` + IMD `0.25°` sources, exact SHA-256 digests, decoder cross-checks (`ECMWF ecCodes 2.50.0`, `max_abs_diff = 0.0`), QC flags, and known caveats (`03:00 UTC = 08:30 IST`, point vs basin, single NWP member).
+- **Screen 4 — Methodology & Scope:** Explicit Golden Rule (`CASTGUARD never issues weather forecasts`; `low bust risk ≠ low flood risk`), Does vs Does NOT Do claim firewall, §3 decision table, and intended user tiers (highlighting general public direct alerting & aviation as out of scope).
+- **Screen 5 — Dataset & Research Status (also footer `Scientific Version` link / `?view=scientific`):** Full metrics from `data/DATASET_V1_COVERAGE_REPORT.json`, `data/EXPLORATORY_MODEL_V1_REPORT.json` (labeled offline exploratory `abs_error_mm` regression only), and `data/PROVENANCE_MANIFEST.json`.
+- **Accessibility & Multilingual (`en`, `bn`, `hi`, `ne`):** Permanent mode badge + mandatory IMD/CWC disclaimer strip, `Aa+ Large Text` & `High Contrast` toggles, and bilingual UI switcher (`en` + `bn` primary regional + `hi`/`ne` drafts with visible pending-review notice). Production JS bundle is `74.59 kB` gzipped with zero external requests.
 
 ## Local Development
 

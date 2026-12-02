@@ -5,34 +5,69 @@
   --bg-notice: #eef3ed;
 
   --border-soft: #cfd8cc;
-  --border-strong: #92a692;
+  --border-strong: #6e8271;
 
   --text-primary: #132219;
-  --text-secondary: #374a3e;
-  --text-muted: #55685b;
+  --text-secondary: #32463a;
+  --text-muted: #4b5e51;
 
   --brand-green: #146c43;
   --brand-green-hover: #0f5434;
 
-  --trust-fg: #0f5132;
-  --trust-bg: #e8f5ee;
-  --trust-border: #75b798;
+  /* Colorblind-safe badge palette: Blue (Trust), Amber (Caution), Slate-Gray (Abstain) */
+  --trust-fg: #1e40af;
+  --trust-bg: #eff6ff;
+  --trust-border: #60a5fa;
 
-  --caution-fg: #663c00;
+  --caution-fg: #78350f;
   --caution-bg: #fef3c7;
-  --caution-border: #d99b26;
+  --caution-border: #d97706;
 
-  --abstain-fg: #3b2f63;
-  --abstain-bg: #f1eff8;
-  --abstain-border: #8b7cb8;
+  --abstain-fg: #334155;
+  --abstain-bg: #f1f5f9;
+  --abstain-border: #64748b;
 
   --error-fg: #842029;
   --error-bg: #f8d7da;
   --error-border: #d47b83;
 
-  --font-sans: 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Noto Sans', 'Noto Sans Bengali', 'Noto Sans Devanagari', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
+  --base-font-size: 17px;
   --radius-md: 12px;
   --radius-lg: 16px;
+}
+
+.theme-large-text {
+  --base-font-size: 20px;
+}
+
+.theme-high-contrast {
+  --bg-page: #ffffff;
+  --bg-card: #ffffff;
+  --bg-muted: #f2f4f7;
+  --bg-notice: #e6f0ff;
+
+  --border-soft: #1f2937;
+  --border-strong: #000000;
+
+  --text-primary: #000000;
+  --text-secondary: #111827;
+  --text-muted: #1f2937;
+
+  --brand-green: #0a4d2e;
+  --brand-green-hover: #06351f;
+
+  --trust-fg: #0c2d8a;
+  --trust-bg: #e0edff;
+  --trust-border: #1e40af;
+
+  --caution-fg: #4a2100;
+  --caution-bg: #fde68a;
+  --caution-border: #92400e;
+
+  --abstain-fg: #0f172a;
+  --abstain-bg: #e2e8f0;
+  --abstain-border: #334155;
 }

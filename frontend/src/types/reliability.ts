@@ -1,5 +1,9 @@
 export type ReliabilityState = 'TRUST' | 'CAUTION' | 'ABSTAIN';
 
+export type AppScreen = 'dashboard' | 'history' | 'provenance' | 'methodology' | 'research';
+
+export type UserAudienceMode = 'officer' | 'hydrologist';
+
 export interface GeoLocation {
   lat: number;
   lon: number;
@@ -46,4 +50,32 @@ export interface HealthResponse {
 
 export interface CasesResponse {
   cases: string[];
+}
+
+export interface EffectiveDecision {
+  effectiveState: ReliabilityState;
+  rawBackendState: ReliabilityState;
+  isSynthetic: boolean;
+  isValidatedModel: boolean;
+  wasOverriddenToAbstain: boolean;
+  reasonKey:
+    | 'SYNTHETIC_DEMO_UNVALIDATED'
+    | 'NO_VALIDATED_MODEL'
+    | 'TRUST_VALIDATED'
+    | 'CAUTION_VALIDATED'
+    | 'ABSTAIN_BACKEND';
+  pBustDisplay: string;
+}
+
+export interface CaseHistoryRow {
+  id: string;
+  dateUtc: string;
+  windowSummary: string;
+  forecastMm: number | null;
+  observedMm: number | null;
+  signedErrorMm: number | null;
+  signal: ReliabilityState;
+  signalNote: string;
+  sourceLabel: string;
+  recordKind: 'SYNTHETIC_REPLAY' | 'REAL_VERIFIED_RETROSPECTIVE';
 }

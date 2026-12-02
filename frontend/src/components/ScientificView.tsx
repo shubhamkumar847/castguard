@@ -57,9 +57,9 @@ export function ScientificView({
       <div className="sci-topbar">
         <button type="button" className="btn btn--inline" onClick={onBackToFarmer}>
           <ArrowLeft size={16} aria-hidden="true" />
-          Back to Farmer View
+          Back to Dashboard
         </button>
-        <span className="sci-tag">SCIENTIFIC VERSION · BACKEND + DATA + EXPLORATORY ML</span>
+        <span className="sci-tag">SCREEN 5 · DATASET &amp; RESEARCH STATUS (SCIENTIFIC VERSION)</span>
       </div>
 
       <div className="notice-banner" role="note">
@@ -493,7 +493,7 @@ export function ScientificView({
       <div style={{ display: 'flex', justifyContent: 'center' }}>
         <button type="button" className="btn btn--inline" onClick={onBackToFarmer}>
           <ArrowLeft size={16} aria-hidden="true" />
-          Return to Farmer View
+          Return to Dashboard
         </button>
       </div>
     </div>

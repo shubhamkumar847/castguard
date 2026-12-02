@@ -5,9 +5,9 @@ Status: `TESTING`
 - Owner: Aditya (`feature/aditya-frontend-ui`, synced to `main` `bba590e`)
 - Date: 2026-12-03
 - Commands verified:
-  - `npm --prefix frontend test` → `8 passed (8)` (`src/test/reliability.test.tsx`)
-  - `npm --prefix frontend run build` → `tsc -b && vite build` passed (`67.00 kB` gzip JS, `2.33 kB` gzip CSS)
-  - Headless Microsoft Edge (`vite preview --port 3000` + ephemeral `demo-001` API stub) → verified desktop (`aditya_ui_preview.png`), mobile (`aditya_ui_mobile.png`), Hindi (`aditya_ui_hi.png`), Bengali (`aditya_ui_bn.png`), Nepali (`aditya_ui_ne.png`), footer button (`aditya_ui_desktop_with_sci_footer.png`), and Scientific Version (`aditya_ui_scientific.png`)
+  - `npm --prefix frontend test` → `5 passed (5)` (`src/test/reliability.test.tsx`)
+  - `npm --prefix frontend run build` → `tsc -b && vite build` passed (`74.59 kB` gzip JS, `3.10 kB` gzip CSS)
+  - Headless Microsoft Edge (`vite preview --port 3000` + ephemeral `demo-001` API stub) → verified Screen 1 Dashboard (`aditya_screen1_dashboard.png`), Bengali Mobile (`aditya_screen1_bn_mobile.png`), Screen 2 Case History (`aditya_screen2_history.png`), Screen 3 Provenance (`aditya_screen3_provenance.png`), Screen 4 Methodology (`aditya_screen4_methodology.png`), and Screen 5 Dataset Status (`aditya_ui_scientific.png`)
   - `python .brain/tools/validate_brain.py` → `PASS`
   - `python scripts/check_causality.py` → `PASS`
 - Limitations:
