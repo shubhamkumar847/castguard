@@ -5,11 +5,13 @@
   "additionalProperties": false,
   "required": [
     "prediction_id",
+    "case_id",
     "issue_time",
     "valid_time",
     "variable",
     "location",
     "state",
+    "abstained",
     "advisory_only",
     "evidence",
     "provenance",
@@ -18,6 +20,10 @@
   "properties": {
     "prediction_id": {
       "type": "string"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
     },
     "issue_time": {
       "type": "string",
@@ -62,6 +68,9 @@
       "minimum": 0,
       "maximum": 1
     },
+    "abstained": {
+      "type": "boolean"
+    },
     "advisory_only": {
       "const": true
     },
@@ -81,6 +90,41 @@
       "type": "array",
       "items": {
         "type": "string"
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "state": {
+        "const": "ABSTAIN"
+      }
+    },
+    "required": [
+      "state"
+    ]
+  },
+  "then": {
+    "properties": {
+      "p_bust": {
+        "const": null
+      },
+      "abstained": {
+        "const": true
+      }
+    },
+    "required": [
+      "p_bust"
+    ]
+  },
+  "else": {
+    "properties": {
+      "p_bust": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "abstained": {
+        "const": false
       }
     }
   }
