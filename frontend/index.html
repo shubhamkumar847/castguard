@@ -1,1 +1,18 @@
-<!doctype html><html><head><meta charset="utf-8"><title>CASTGUARD Synthetic Replay</title><style>body{font:16px system-ui;max-width:900px;margin:40px auto;color:#241a20}button{padding:10px 16px}pre{background:#f7eef2;padding:16px;white-space:pre-wrap}</style></head><body><h1>CASTGUARD</h1><p>Forecast Reliability Intelligence — synthetic replay only.</p><button id="run">Score demo-001</button><p id="state"></p><pre id="out">No score yet.</pre><script>document.getElementById('run').onclick=async()=>{const r=await fetch('http://127.0.0.1:8000/api/v1/reliability/score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({case_id:'demo-001'})});const x=await r.json();document.getElementById('state').textContent=x.state?`State: ${x.state} | P(BUST): ${x.p_bust===null?'withheld':x.p_bust}`:'Error';document.getElementById('out').textContent=JSON.stringify(x,null,2)};</script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CASTGUARD — Forecast Reliability Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
