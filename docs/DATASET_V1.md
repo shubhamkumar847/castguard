@@ -4,6 +4,12 @@
 >
 > **Scope Boundary:** Single IMD/GEFSv12 `0.25°` grid point (`26.5°N, 88.75°E`) only. **NOT** a Teesta basin average. **NO** bust threshold, bust label, `P(BUST)`, operational score, flood probability, or flood warning is defined or emitted. Kept completely separate from the synthetic replay application (`backend/`, `frontend/`).
 
+## Summary
+
+In an exploratory retrospective point-scale experiment at 26.5°N, 88.75°E, a LightGBM L1 regressor estimated absolute rainfall forecast error, defined as |GEFSv12 reforecast c00 rainfall − IMD 0.25° gridded rainfall| for the +3 h to +27 h accumulation window. It used forecast-time GEFS precipitation-accumulation and calendar features, was trained on June–September cases from 2010–2016, selected using 2017 validation data, and evaluated on 244 held-out June–September cases from 2018–2019. On that test set, its MAE for estimating absolute error was 9.64 mm, versus 16.89 mm for the training-set global-median baseline and 16.81 mm for the training-set month-specific-median baseline. This is a retrospective, single-grid-point error-estimation result; it does not establish improved rainfall forecasts, basin-wide or operational skill, or a calibrated probability of a large-error event.
+
+**Supporting reports:** [DATASET_V1_COVERAGE_REPORT.json](../data/DATASET_V1_COVERAGE_REPORT.json) · [EXPLORATORY_MODEL_V1_REPORT.json](../data/EXPLORATORY_MODEL_V1_REPORT.json)
+
 ---
 
 ## 1. Exact Point, Forecast–Observation Pairing & Time Convention
@@ -51,7 +57,7 @@
 | `signed_error_mm` (`fcst - obs`) | -211.4057 | -1.2370 | +8.9058 | +8.8927 | +25.1223 | +51.3724 | +160.4501 |
 | `abs_error_mm` | 0.0000 | 6.2319 | 17.0008 | 22.9125 | 30.8969 | 68.1705 | 211.4057 |
 
-- **Storage & redistribution:** Raw files (`data/raw/`), processed CSVs (`data/processed/point_dataset_v1_2010_2019_26.5N_88.75E.csv` and `..._all.csv`), and the local model artifact (`model_artifacts/exploratory_lgbm_abs_error_v1.pkl`) are gitignored and kept local only (IMD non-commercial/attribution terms apply; cite Pai et al., 2014, *MAUSAM* 65(1), 1–18, and NOAA NODD). Only compact summary reports (`data/DATASET_V1_COVERAGE_REPORT.json`, `data/EXPLORATORY_MODEL_V1_REPORT.json`) are tracked in Git.
+- **Storage & redistribution:** Raw files (`data/raw/`), processed CSVs (`data/processed/point_dataset_v1_2010_2019_26.5N_88.75E.csv` and `..._all.csv`), and the local model artifact (`model_artifacts/exploratory_lgbm_abs_error_v1.pkl`) are gitignored and kept local only (IMD non-commercial/attribution terms apply; cite Pai et al., 2014, *MAUSAM* 65(1), 1–18, and NOAA NODD). Only compact summary reports ([DATASET_V1_COVERAGE_REPORT.json](../data/DATASET_V1_COVERAGE_REPORT.json), [EXPLORATORY_MODEL_V1_REPORT.json](../data/EXPLORATORY_MODEL_V1_REPORT.json)) are tracked in Git.
 
 ---
 
