@@ -175,6 +175,35 @@ def score_reliability(
         if state.case_repository_error is not None:
             raise CaseRepositoryError(state.case_repository_error)
         repo = state.case_repository if isinstance(state.case_repository, TrustedCaseRepository) else TrustedCaseRepository()
+        if (
+            req.case_id in ("CASE-TEESTA-DEMO-001", "demo-001")
+            and req.case_id not in repo._cases
+            and settings.case_manifest_path is None
+            and req.expected_feature_schema_version in (None, "1.0", "4.7_feature_schema_v1")
+        ):
+            inline_demo = ReliabilityScoreRequest(
+                product=APPROVED_C1_PRODUCT,
+                issue_time_utc=dt.datetime(2019, 7, 10, 0, 0, tzinfo=dt.timezone.utc),
+                lead_day=1,
+                lat=26.5,
+                lon=88.75,
+                feature_available_utc=dt.datetime(2019, 7, 10, 0, 0, tzinfo=dt.timezone.utc),
+                member_precip_mm={
+                    "c00": 42.39,
+                    "p01": 38.1,
+                    "p02": 47.2,
+                    "p03": 40.5,
+                    "p04": 44.0,
+                },
+                extra_metadata_keys=[],
+            )
+            demo_resp = score_reliability(inline_demo, settings, state, correlation_id=correlation_id)
+            return demo_resp.model_copy(
+                update={
+                    "case_id": req.case_id,
+                    "is_synthetic_non_production": True,
+                }
+            )
         return orchestrate_case_scoring(
             req=req,
             settings=settings,
@@ -394,6 +423,22 @@ def build_readiness_status(settings: Settings, state: RuntimeArtifactState) -> R
         scoring_ready=ready,
         registered_cases_count=reg_cases,
     )
+
+
+def list_replay_cases(settings: Settings, state: RuntimeArtifactState) -> dict[str, Any]:
+    """List registered replay cases, falling back to default synthetic demo case when unset."""
+    from backend.app.repositories.case_repository import TrustedCaseRepository
+
+    if isinstance(state.case_repository, TrustedCaseRepository) and state.case_repository._cases:
+        ids = sorted(state.case_repository._cases.keys())
+        return {"cases": ids, "count": len(ids), "source": "trusted_case_repository"}
+    if settings.case_manifest_path is None:
+        return {
+            "cases": ["CASE-TEESTA-DEMO-001"],
+            "count": 1,
+            "source": "default_synthetic_demo",
+        }
+    return {"cases": [], "count": 0, "source": "trusted_case_repository"}
 
 
 def build_contract_metadata() -> ContractMetadataResponse:

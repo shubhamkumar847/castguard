@@ -74,8 +74,8 @@ def _assert_matches_response_schema(testcase: unittest.TestCase, resp: dict) -> 
     testcase.assertIsInstance(resp["prediction_id"], str)
     testcase.assertIsInstance(resp["case_id"], str)
     testcase.assertGreaterEqual(len(resp["case_id"]), 1)
-    datetime.fromisoformat(resp["issue_time"])
-    datetime.fromisoformat(resp["valid_time"])
+    datetime.fromisoformat(resp["issue_time"].replace("Z", "+00:00"))
+    datetime.fromisoformat(resp["valid_time"].replace("Z", "+00:00"))
     testcase.assertIsInstance(resp["variable"], str)
 
     testcase.assertEqual(set(resp["location"].keys()), {"lat", "lon"})

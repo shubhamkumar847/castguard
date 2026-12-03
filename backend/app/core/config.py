@@ -34,7 +34,12 @@ class Settings(BaseSettings):
     log_level: LogLevelName = "INFO"
     api_v1_prefix: str = Field(default="/api/v1", min_length=2)
     cors_origins: Annotated[list[str], NoDecode] = Field(
-        default_factory=lambda: ["http://localhost:5173", "http://127.0.0.1:5173"]
+        default_factory=lambda: [
+            "http://localhost:3000",
+            "http://127.0.0.1:3000",
+            "http://localhost:5173",
+            "http://127.0.0.1:5173",
+        ]
     )
     nasa_earthdata_token: SecretStr | None = Field(
         default=None,

@@ -18,6 +18,7 @@ from backend.app.services.reliability_service import (
     RuntimeArtifactState,
     build_contract_metadata,
     build_readiness_status,
+    list_replay_cases,
     load_runtime_artifacts,
     score_reliability,
 )
@@ -80,6 +81,20 @@ def read_reliability_readiness(
 ) -> ReliabilityReadinessResponse:
     """Return runtime artifact and C4/C5 readiness telemetry."""
     return build_readiness_status(settings, state)
+
+
+@router.get(
+    "/cases",
+    status_code=status.HTTP_200_OK,
+    summary="List Replay Cases",
+    description="Return registered replay case identifiers or default synthetic demo check ID.",
+)
+def read_cases(
+    settings: Settings = Depends(get_active_settings),
+    state: RuntimeArtifactState = Depends(get_artifact_state),
+) -> dict[str, object]:
+    """Return deterministic case listing for frontend inspection selector."""
+    return list_replay_cases(settings, state)
 
 
 @router.get(

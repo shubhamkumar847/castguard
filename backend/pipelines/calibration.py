@@ -31,7 +31,7 @@ from backend.pipelines.training import (
 
 CalibrationMethod = Literal["platt", "isotonic"]
 ReliabilityState = Literal["TRUST", "CAUTION", "ABSTAIN"]
-APPROVED_TRUST_WORDING = "NO ELEVATED BUST SIGNAL"
+APPROVED_TRUST_WORDING = "No elevated bust signal"
 APPROVED_CAUTION_WORDING = "ELEVATED BUST SIGNAL"
 APPROVED_ABSTAIN_WORDING = "ABSTAIN — INSUFFICIENT OR OUT-OF-SCOPE EVIDENCE"
 

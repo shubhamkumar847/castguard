@@ -20,7 +20,12 @@ def test_default_settings_load_cleanly_without_env_file(monkeypatch: pytest.Monk
     assert settings.environment == "development"
     assert settings.log_level == "INFO"
     assert settings.api_v1_prefix == "/api/v1"
-    assert settings.cors_origins == ["http://localhost:5173", "http://127.0.0.1:5173"]
+    assert settings.cors_origins == [
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ]
     assert "*" not in settings.cors_origins
 
 

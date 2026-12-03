@@ -1,6 +1,6 @@
 # CASTGUARD Automated API Verification Report
 
-**Generated At (UTC):** `2026-12-02T22:35:03.515273+00:00`  
+**Generated At (UTC):** `2026-12-03T00:36:55.855982+00:00`  
 **Target Live Server:** `http://127.0.0.1:8000` (`ONLINE`)  
 **Scope Boundary:** Phase 0–8 verification only (no scientific overrides, no policy approvals, no Phase 9+)
 
@@ -29,7 +29,7 @@
 
 ### Mode A — Live HTTP Tests (`http://127.0.0.1:8000`)
 - **Server Availability:** `ONLINE`
-- **Summary:** `total=28`, `PASS=24`, `FAIL=3`, `SKIPPED=1`
+- **Summary:** `total=28`, `PASS=27`, `FAIL=0`, `SKIPPED=1`
 
 | Test Name | Expected Behavior | Actual Behavior | Status |
 |---|---|---|---|
@@ -41,9 +41,9 @@
 | `tests.api.test_health_api::test_live_health_unsupported_http_methods[PATCH]` | Unsupported HTTP methods on /health return sanitized 405 | Passed assertions | **`PASS`** |
 | `tests.api.test_metadata_api::test_live_metadata_contract_c1_c2_c3_and_open_gates` | Metadata accurately matches C1-C3 Option A, 4964 cells, C4/C5 OPEN | Passed assertions | **`PASS`** |
 | `tests.api.test_openapi_contract::test_live_openapi_swagger_and_redoc_availability_and_refs` | OpenAPI, Swagger UI, ReDoc return 200 with valid schemas and 0 broken $refs | Passed assertions | **`PASS`** |
-| `tests.api.test_openapi_contract::test_live_openapi_score_response_example_contradictions_audit` | OpenAPI ReliabilityScoreResponse examples must avoid TRUST+abstained=True contradictions | AssertionError: OpenAPI ReliabilityScoreResponse lacks explicit curated examples, causing Swagger UI to synthesize contradictory defaults: state='TRUST', abstained=True, p_bust=0.0, label='string'. assert False | **`FAIL`** |
-| `tests.api.test_openapi_contract::test_live_openapi_readiness_example_contradictions_audit` | OpenAPI Readiness defaults must avoid C4/C5 approved with not_ready contradictions | AssertionError: OpenAPI ReliabilityReadinessResponse synthesized example claims c4_approved=True, c5_approved=True while status='not_ready' and scoring_ready=False. assert not (True and True)  +  where True = <built-in method get of dict ob | **`FAIL`** |
-| `tests.api.test_openapi_contract::test_live_openapi_trust_label_casing_consistency_audit` | TRUST label wording casing matches between /metadata/contract and runtime response | AssertionError: Label casing contradiction: GET /api/v1/metadata/contract exposes approved_trust_wording='NO ELEVATED BUST SIGNAL', whereas runtime TRUST decision invariant requires 'No elevated bust signal'. assert 'NO ELEVATED BUST SIGNAL | **`FAIL`** |
+| `tests.api.test_openapi_contract::test_live_openapi_score_response_example_contradictions_audit` | OpenAPI ReliabilityScoreResponse examples must avoid TRUST+abstained=True contradictions | Passed assertions | **`PASS`** |
+| `tests.api.test_openapi_contract::test_live_openapi_readiness_example_contradictions_audit` | OpenAPI Readiness defaults must avoid C4/C5 approved with not_ready contradictions | Passed assertions | **`PASS`** |
+| `tests.api.test_openapi_contract::test_live_openapi_trust_label_casing_consistency_audit` | TRUST label wording casing matches between /metadata/contract and runtime response | Passed assertions | **`PASS`** |
 | `tests.api.test_readiness_api::test_live_readiness_schema_and_fail_closed_invariants` | Readiness exposes all 19 fields and fails closed when C4/C5/artifacts open | Passed assertions | **`PASS`** |
 | `tests.api.test_reliability_score_api::test_live_score_unknown_case_returns_404_case_not_found` | Unknown case returns HTTP 404 CASE_NOT_FOUND with correlation_id | Passed assertions | **`PASS`** |
 | `tests.api.test_reliability_score_api::test_live_score_invalid_case_id_returns_422[]` | Traversal/malformed case_id rejected with HTTP 422 VALIDATION_ERROR | Passed assertions | **`PASS`** |
@@ -92,11 +92,9 @@
 
 - **Swagger UI (`/docs`):** `HTTP 200`
 - **ReDoc (`/redoc`):** `HTTP 200`
-- **OpenAPI JSON (`/openapi.json`):** `HTTP 200` (`title=CASTGUARD`, `version=1.0.0`, `paths=4`, `schemas=8`, `0` broken `$ref`s)
-- **Schema / Example Consistency Audit Findings (`3` identified):**
-  - **`FAIL` `tests.api.test_openapi_contract::test_live_openapi_score_response_example_contradictions_audit`:** AssertionError: OpenAPI ReliabilityScoreResponse lacks explicit curated examples, causing Swagger UI to synthesize contradictory defaults: state='TRUST', abstained=True, p_bust=0.0, label='string'. assert False
-  - **`FAIL` `tests.api.test_openapi_contract::test_live_openapi_readiness_example_contradictions_audit`:** AssertionError: OpenAPI ReliabilityReadinessResponse synthesized example claims c4_approved=True, c5_approved=True while status='not_ready' and scoring_ready=False. assert not (True and True)  +  where True = <built-in method get of dict ob
-  - **`FAIL` `tests.api.test_openapi_contract::test_live_openapi_trust_label_casing_consistency_audit`:** AssertionError: Label casing contradiction: GET /api/v1/metadata/contract exposes approved_trust_wording='NO ELEVATED BUST SIGNAL', whereas runtime TRUST decision invariant requires 'No elevated bust signal'. assert 'NO ELEVATED BUST SIGNAL
+- **OpenAPI JSON (`/openapi.json`):** `HTTP 200` (`title=CASTGUARD`, `version=1.0.0`, `paths=5`, `schemas=8`, `0` broken `$ref`s)
+- **Schema / Example Consistency Audit Findings (`0` identified):**
+  - Zero OpenAPI example/schema contradictions detected.
 
 ## F. Security Boundaries
 
@@ -122,7 +120,7 @@
 |---|---|---|
 | **API Availability** | `PASS` | Live backend at `http://127.0.0.1:8000` responded across all HTTP probes |
 | **API Functional Correctness** | `PASS` | All live functional/negative endpoint checks & Mode B isolated checks passed (`7.8` live replay `SKIPPED — NO REGISTERED TRUSTED SYNTHETIC CASE`) |
-| **Contract Correctness** | `FAIL_CONTRACT_EXAMPLES` | Runtime endpoints match Pydantic contracts, while `3` OpenAPI example/label-casing audit tests intentionally failed reporting exact doc/schema contradictions |
+| **Contract Correctness** | `PASS` | Runtime endpoints match Pydantic contracts, while `0` OpenAPI example/label-casing audit tests intentionally failed reporting exact doc/schema contradictions |
 | **Scientific Approval** | `BLOCKED` | `C4`, `C5`, `P5-SPLIT-POLICY`, `P5-LGBM-CFG`, and `P6-THRESHOLD-POLICY` remain `OPEN` / `PROPOSED` |
 | **Scoring Readiness** | `NOT_READY` | `/api/v1/reliability/readiness` reports `status='not_ready'`, `scoring_ready=False`, `fallback_mode='FAIL_CLOSED_ABSTAIN'` |
 | **Production Readiness** | `BLOCKED` | Awaits Project Owner approvals (`C4`, `C5`, policies) and `AUTH-CTRL` implementation |

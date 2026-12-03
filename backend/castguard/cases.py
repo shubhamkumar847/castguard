@@ -35,8 +35,9 @@ def _parse_iso_datetime(value: Any, field_name: str) -> datetime:
         raise CaseValidationError(f"{field_name} must be a non-empty ISO date-time string")
     if "T" not in value and " " not in value:
         raise CaseValidationError(f"{field_name} must be a full ISO date-time string")
+    normalized = f"{value[:-1]}+00:00" if value.endswith("Z") else value
     try:
-        return datetime.fromisoformat(value)
+        return datetime.fromisoformat(normalized)
     except ValueError as exc:
         raise CaseValidationError(f"{field_name} is not a valid ISO date-time: {value!r}") from exc
 

@@ -1,0 +1,95 @@
+:root {
+  /* Veyra v3 / NOAA Institutional Workstation Palette */
+  --noaa-dark-blue: #1b3a6b;
+  --noaa-blue: #205493;
+  --noaa-nav-blue: #14355a;
+  --noaa-light-blue: #dce4ef;
+  --noaa-accent: #0071bc;
+  --noaa-gold: #ffd200;
+  --noaa-cyan: #02bfe7;
+
+  --bg-page: #f5f5f5;
+  --bg-card: #ffffff;
+  --bg-muted: #f8fafc;
+  --bg-notice: #f0f9ff;
+
+  --border-soft: #e0e0e0;
+  --border-strong: #c0c0c0;
+  --border-width: 1px;
+
+  --text-primary: #212121;
+  --text-secondary: #374151;
+  --text-muted: #555555;
+
+  --brand-green: #205493;
+  --brand-green-hover: #1b3a6b;
+
+  /* Colorblind-safe badge palette: Blue (Trust), Amber (Caution), Slate-Gray (Abstain) */
+  --trust-fg: #1e40af;
+  --trust-bg: #eff6ff;
+  --trust-border: #60a5fa;
+
+  --caution-fg: #78350f;
+  --caution-bg: #fef3c7;
+  --caution-border: #d97706;
+
+  --abstain-fg: #334155;
+  --abstain-bg: #f1f5f9;
+  --abstain-border: #64748b;
+
+  --error-fg: #842029;
+  --error-bg: #fde8e8;
+  --error-border: #d47b83;
+
+  --font-sans: 'Source Sans 3', 'Inter', 'Noto Sans Bengali', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Applied directly on <html> so ALL rem units scale uniformly across the UI */
+html.theme-large-text {
+  font-size: 20px;
+}
+
+/* High Contrast WCAG AAA mode: crisp white canvas, pure black ink, solid 2px borders */
+html.theme-high-contrast {
+  --noaa-dark-blue: #000000;
+  --noaa-blue: #002776;
+  --noaa-nav-blue: #000f2e;
+  --noaa-light-blue: #cbd5e1;
+  --noaa-gold: #ffea00;
+
+  --bg-page: #ffffff;
+  --bg-card: #ffffff;
+  --bg-muted: #f3f4f6;
+  --bg-notice: #e5efff;
+
+  --border-soft: #000000;
+  --border-strong: #000000;
+  --border-width: 2px;
+
+  --text-primary: #000000;
+  --text-secondary: #000000;
+  --text-muted: #111111;
+
+  --trust-fg: #001a66;
+  --trust-bg: #dce8ff;
+  --trust-border: #001a66;
+
+  --caution-fg: #3d1c00;
+  --caution-bg: #ffe58f;
+  --caution-border: #5c2b00;
+
+  --abstain-fg: #000000;
+  --abstain-bg: #e2e8f0;
+  --abstain-border: #000000;
+
+  --error-fg: #5c0009;
+  --error-bg: #ffd6db;
+  --error-border: #80000d;
+}

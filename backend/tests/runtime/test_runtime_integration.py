@@ -169,7 +169,7 @@ def test_fastapi_endpoint_serves_phase6_fail_closed_and_synthetic_bundle_path() 
         r_ok = client.post("/api/v1/reliability/score", json=api_payload).json()
         assert r_ok["state"] == "TRUST"
         assert r_ok["label"] == TRUST_EXACT_LABEL
-        assert r_ok["decision_label"] == "NO ELEVATED BUST SIGNAL"
+        assert r_ok["decision_label"] == TRUST_EXACT_LABEL
         assert r_ok["abstained"] is False
         assert r_ok["p_bust"] is not None
         assert r_ok["is_synthetic_non_production"] is True
