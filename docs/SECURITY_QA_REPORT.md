@@ -74,5 +74,39 @@
 - **Synthetic-only scope:** `backend/castguard/` is a deterministic synthetic replay prototype (`p_bust` is `null` in synthetic mode); it does not perform live NWP ingestion, model training, or empirical calibration, and proves software-path behavior only.
 - **Unresolved risks:**
   1. `SHA256SUMS.txt` checksum drift (`SEC-QA-001`) until regenerated on `main`.
-  2. `test_point_dataset_v1_unittest.py` import failure in environments without `urllib3` (`SEC-QA-002`).
-  3. FastAPI (`backend/app/`) pytest suites (`tests/api/`, `backend/tests/`) were not executed in this stdlib-focused security/unittest pass.
+  2. `test_point_dataset_v1_unittest.py` and FastAPI `pytest` suites require `environment-data.yml` / backend dependencies (`urllib3`, `pydantic_settings`) (`SEC-QA-002`).
+  3. `backend/app/` public deployment is blocked until `AUTH-CTRL` (`HIGH`) is implemented (`SEC-QA-003A`).
+
+---
+
+## Revision 2 (Follow-up to `beb69d4`)
+
+### What Changed and Why
+1. **Flaky Test Fix (`tests/test_synthetic_replay_unittest.py`):**
+   - Root cause: `backend/castguard/server.py` writes the HTTP response (`self.wfile.write`) before calling `_log_request`, allowing the client to return before the `castguard.http` log record is emitted.
+   - Fix (test-only): kept `with self.assertLogs("castguard.http", level=logging.INFO)` open and polled `captured.records` in `0.01s` increments up to `2.0s` before exiting the context.
+   - Stability proof (`1..20 | ForEach-Object { python -m unittest tests.test_synthetic_replay_unittest 2>&1 | Select-Object -Last 1 }`): **`20/20 OK`**.
+
+2. **FastAPI Serving Backend Review (`backend/app/`):**
+   - Inspected `backend/app/main.py`, `backend/app/core/config.py`, `backend/app/core/logging.py`, `backend/app/core/exceptions.py`, and `Brain/08_VALIDATION_AND_HANDOFF/PHASE_8_SECURITY_AUDIT.md`.
+   - Existing test coverage mapped by control:
+     - Malformed JSON, missing/unexpected fields, unknown `case_id`, invalid timestamps/locations/features: `tests/api/test_error_handling.py`, `tests/api/test_reliability_score_api.py`, `backend/tests/phase7/test_api_score_errors_and_openapi.py`.
+     - No stack traces or path/secret leaks in errors or logs: `backend/tests/test_app_health_and_security.py`, `backend/tests/test_logging_and_redaction.py`, `tests/api/test_security_boundaries.py`.
+     - No user-controlled file paths, unsafe deserialization, or outbound calls; `TrustedCaseRepository` blocks `../` traversal and isolates `OfflineVerificationRecord` (`t0` causality): `tests/api/test_security_boundaries.py`, `backend/tests/phase8/test_phase8_replay_provenance_and_security.py`.
+     - Localhost-only CORS defaults (`*` forbidden in `production`/`staging`; `Origin: null` blocked): `backend/app/core/config.py`, `tests/api/test_security_boundaries.py`.
+     - Response schema compliance and `ABSTAIN` (`p_bust: null`, `abstained: true`) invariants: `backend/tests/runtime/test_response_invariants.py`, `tests/api/test_reliability_score_api.py`.
+   - Pytest execution in this base environment (`Windows-11-10.0.26340-SP0`, Python `3.14.10`):
+     - `python -m pytest tests/api -m isolated` → Collection error (`ModuleNotFoundError: No module named 'pydantic_settings'`).
+     - `python -m pytest backend/tests --ignore=backend/tests/phase8/test_phase8_readers_and_alignment.py` → `12` collection errors (`ModuleNotFoundError: No module named 'pydantic_settings'`).
+     - `python -m pytest tests/api -m live` → **`NOT RUN`** (`backend.app.main:app` cannot start without `pydantic_settings`).
+
+3. **Reconciled Auth Findings:**
+   - **`SEC-QA-003A` (HIGH — `backend/app/`, `AUTH-CTRL`):** Consistent with `Brain/08_VALIDATION_AND_HANDOFF/PHASE_8_SECURITY_AUDIT.md`, `backend/app/` has no authentication or RBAC (`ABSENT_NOT_IMPLEMENTED`). **Public deployment is blocked** until auth/RBAC is implemented.
+   - **`SEC-QA-003B` (Info — `backend/castguard/`):** Legacy `127.0.0.1` synthetic-replay-only prototype has no auth/rate-limiting; acceptable only for local synthetic replay.
+
+4. **Updated Findings (`SEC-QA-001` & `SEC-QA-002`):**
+   - **`SEC-QA-001` (Medium — Open):** `.brain/SHA256SUMS.txt` is stale. Mismatch counts are line-ending-dependent (e.g., LF vs CRLF checkouts). Observed on `Windows-11-10.0.26340-SP0`, Python `3.14.10`, `git config core.autocrlf=true`: `entries=114 missing=1 (./backend/README.md) mismatches=26` (plus further drift from new/updated files on `feature/priyanshu-security-testing`).
+   - **`SEC-QA-002` (Low — Open):** `tests/` data and ML unittest modules and `backend/app/` pytest suites require `environment-data.yml` / backend dependencies; missing modules observed in this run: `urllib3`, `pydantic_settings`.
+
+5. **Governance Records Updated:**
+   - Updated `.brain/.report/security_review.md`, `.brain/.report/phase_p3_gate.md`, `.brain/.work/phase_register.csv` (`P3` row only, `human_approval=PENDING`), and `.brain/.work/members/priyanshu_security_testing.md`.

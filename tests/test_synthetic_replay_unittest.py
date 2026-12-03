@@ -3,6 +3,7 @@ import json
 import logging
 import sys
 import threading
+import time
 import unittest
 from datetime import datetime
 from pathlib import Path
@@ -540,6 +541,9 @@ class HttpApiTests(unittest.TestCase):
                 body=json.dumps({"case_id": "demo-001"}).encode("utf-8"),
                 headers={"Authorization": "Bearer super-secret-token-12345"},
             )
+            deadline = time.monotonic() + 2.0
+            while not captured.records and time.monotonic() < deadline:
+                time.sleep(0.01)
         self.assertEqual(status, 200)
         self.assertEqual(len(captured.records), 1)
         log_entry = json.loads(captured.records[0].getMessage())
