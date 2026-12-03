@@ -4,9 +4,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import pickle
 import sys
+import warnings
 from pathlib import Path
 from typing import Any
+
+import numpy as np
 
 from backend.app.core.config import Settings
 from backend.app.schemas.reliability import (
@@ -47,8 +51,58 @@ def _sha256_file_short(path: Path) -> str | None:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+_V21_ESTIMATOR_CACHE: dict[str, Any] = {}
+
+
+class _CompatInferenceRNG:
+    """Inference-only RNG placeholder for cross-major NumPy (2.x -> 1.x) estimator unpickling."""
+
+    def __init__(self, *_args: Any, **_kwargs: Any) -> None:
+        self.state: Any = None
+
+    def __setstate__(self, state: Any) -> None:
+        self.state = state
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(np.random.default_rng(0), name)
+
+
+class _CrossNumpyUnpickler(pickle.Unpickler):
+    """Map NumPy 2.x numpy._core references cleanly onto NumPy 1.x numpy.core."""
+
+    def find_class(self, module: str, name: str) -> Any:
+        if module.startswith("numpy._core"):
+            module = "numpy.core" + module[len("numpy._core") :]
+        if module == "numpy.random._pickle" and name in ("__generator_ctor", "__bit_generator_ctor"):
+            return lambda *a, **kw: _CompatInferenceRNG()
+        return super().find_class(module, name)
+
+
+def _load_v21_estimator_compat(model_path: Path) -> Any:
+    """Load AreaErrorEstimatorV21 from pickle, caching by SHA-256 and handling NumPy 2->1 compat."""
+    _ensure_scripts_on_path()
+    from infer_exploratory_area_v2 import AreaErrorEstimatorV21
+
+    sha = _sha256_file_short(model_path)
+    if sha and sha in _V21_ESTIMATOR_CACHE:
+        return _V21_ESTIMATOR_CACHE[sha]
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        try:
+            est = AreaErrorEstimatorV21.from_artifact(model_path)
+        except (ModuleNotFoundError, ValueError, TypeError):
+            with model_path.open("rb") as fh:
+                artifact = _CrossNumpyUnpickler(fh).load()
+            est = AreaErrorEstimatorV21(artifact, model_sha256=sha or "unknown")
+
+    if sha:
+        _V21_ESTIMATOR_CACHE[sha] = est
+    return est
+
+
 def _list_area_v2_subbasins() -> list[dict[str, Any]]:
-    """Return all 25 exact HydroBASINS sub-basins, enriched if local manifest exists."""
+    """Return all 25 exact HydroBASINS sub-basins, enriched from manifest or loaded .pkl metadata."""
     _ensure_scripts_on_path()
     from build_area_dataset_v2 import AREA_LABELS, TEESTA_L7_HYBAS_ID
 
@@ -58,6 +112,16 @@ def _list_area_v2_subbasins() -> list[dict[str, Any]]:
         for item in local_manifest.get("areas", []):
             if isinstance(item, dict) and "hybas_id" in item:
                 manifest_by_id[int(item["hybas_id"])] = item
+
+    v21_model_path = REPO_ROOT / AREA_V21_MODEL_REL
+    if not manifest_by_id and v21_model_path.is_file():
+        try:
+            est = _load_v21_estimator_compat(v21_model_path)
+            for item in est.area_metadata.values():
+                if isinstance(item, dict) and "hybas_id" in item:
+                    manifest_by_id[int(item["hybas_id"])] = item
+        except Exception:
+            pass
 
     rows: list[dict[str, Any]] = []
     for hid, (region_group, area_label) in AREA_LABELS.items():
@@ -233,14 +297,16 @@ def score_area_error_v21(
                 "predictions": abstain_preds,
                 "p_bust": None,
             }
-        active_estimator = AreaErrorEstimatorV21.from_artifact(model_path)
+        active_estimator = _load_v21_estimator_compat(model_path)
 
-    result = active_estimator.score_snapshot(
-        req.records_by_area,
-        forecast_source=req.forecast_source,
-        valid_window_hours=tuple(req.valid_window_hours),
-        strict_per_area_ood=req.strict_per_area_ood,
-    )
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        result = active_estimator.score_snapshot(
+            req.records_by_area,
+            forecast_source=req.forecast_source,
+            valid_window_hours=tuple(req.valid_window_hours),
+            strict_per_area_ood=req.strict_per_area_ood,
+        )
     meta = dict(result.get("metadata") or {})
     meta["model_artifact_present"] = True
     meta["model_relative_path"] = AREA_V21_MODEL_REL

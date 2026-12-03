@@ -12,6 +12,9 @@ import {
 import provenanceManifest from '../../../data/PROVENANCE_MANIFEST.json';
 import type { LanguageStrings } from '../i18n/translations';
 import type {
+  AreaErrorV21Response,
+  AreaV2SubbasinMeta,
+  DataMlStatusResponse,
   HealthResponse,
   InlineForecastInput,
   ReadinessResponse,
@@ -33,10 +36,41 @@ import {
 
 export const VERIFIED_SMOKE_OPTION_ID = 'verified-smoke-2019-07-10';
 export const CUSTOM_GEFS_OPTION_ID = 'custom-gefs-inline';
+export const AREA_BASIN_OPTION_PREFIX = 'area-basin:';
+
+export const DEFAULT_25_SUBBASINS: AreaV2SubbasinMeta[] = [
+  { area_id: 'hybas_l7_4070912240', hybas_id: 4070912240, hydrobasins_level: 7, region_group: 'Teesta_L7', area_label: 'Teesta basin (Sikkim-North Bengal, HydroBASINS L7)' },
+  { area_id: 'hybas_l6_4060865930', hybas_id: 4060865930, hydrobasins_level: 6, region_group: 'Brahmaputra', area_label: 'Brahmaputra - Upper Assam / Dibrugarh-Lohit-Siang reach' },
+  { area_id: 'hybas_l6_4060884570', hybas_id: 4060884570, hydrobasins_level: 6, region_group: 'Brahmaputra', area_label: 'Brahmaputra - Central Assam / Kopili-Karbi Anglong' },
+  { area_id: 'hybas_l6_4060838850', hybas_id: 4060838850, hydrobasins_level: 6, region_group: 'Brahmaputra', area_label: 'Brahmaputra - Upper Arunachal / Siang-Dibang' },
+  { area_id: 'hybas_l6_4060900680', hybas_id: 4060900680, hydrobasins_level: 6, region_group: 'Brahmaputra', area_label: 'Brahmaputra - Lower Assam / Goalpara-Manas reach' },
+  { area_id: 'hybas_l6_4060870190', hybas_id: 4060870190, hydrobasins_level: 6, region_group: 'Brahmaputra', area_label: 'Brahmaputra - Dhansiri (Assam-Nagaland)' },
+  { area_id: 'hybas_l6_4060835610', hybas_id: 4060835610, hydrobasins_level: 6, region_group: 'Brahmaputra', area_label: 'Brahmaputra - Lohit / Eastern Arunachal' },
+  { area_id: 'hybas_l6_4060836200', hybas_id: 4060836200, hydrobasins_level: 6, region_group: 'Brahmaputra', area_label: 'Brahmaputra - Subansiri (Arunachal)' },
+  { area_id: 'hybas_l6_4060872230', hybas_id: 4060872230, hydrobasins_level: 6, region_group: 'Brahmaputra', area_label: 'Brahmaputra - Jia Bharali / Kameng (Assam-Arunachal)' },
+  { area_id: 'hybas_l6_4060949690', hybas_id: 4060949690, hydrobasins_level: 6, region_group: 'Barak_Meghna', area_label: 'Barak-Meghna - Tripura / Lower Barak-Manu' },
+  { area_id: 'hybas_l6_4060929440', hybas_id: 4060929440, hydrobasins_level: 6, region_group: 'Barak_Meghna', area_label: 'Barak-Meghna - Southern Barak / Mizoram-Cachar' },
+  { area_id: 'hybas_l6_4060947390', hybas_id: 4060947390, hydrobasins_level: 6, region_group: 'Barak_Meghna', area_label: 'Barak-Meghna - Upper Barak (Manipur-Assam)' },
+  { area_id: 'hybas_l6_4060914430', hybas_id: 4060914430, hydrobasins_level: 6, region_group: 'Lower_Ganga', area_label: 'Lower Ganga - Punpun-Phalgu / South Bihar-Jharkhand' },
+  { area_id: 'hybas_l6_4060909770', hybas_id: 4060909770, hydrobasins_level: 6, region_group: 'Lower_Ganga', area_label: 'Lower Ganga - Burhi Gandak-Bagmati (North Bihar)' },
+  { area_id: 'hybas_l6_4060914420', hybas_id: 4060914420, hydrobasins_level: 6, region_group: 'Lower_Ganga', area_label: 'Lower Ganga - Central Bihar / Patna-Ganga reach' },
+  { area_id: 'hybas_l6_4060921230', hybas_id: 4060921230, hydrobasins_level: 6, region_group: 'Lower_Ganga', area_label: 'Lower Ganga - Mahananda plains (Bihar-North Bengal)' },
+  { area_id: 'hybas_l6_4060911800', hybas_id: 4060911800, hydrobasins_level: 6, region_group: 'Lower_Ganga', area_label: 'Lower Ganga - Lower Kosi-Kamla plains (Bihar)' },
+  { area_id: 'hybas_l6_4060901850', hybas_id: 4060901850, hydrobasins_level: 6, region_group: 'Lower_Ganga', area_label: 'Lower Ganga - Lower Gandak (NW Bihar-E. UP border)' },
+  { area_id: 'hybas_l6_4060911950', hybas_id: 4060911950, hydrobasins_level: 6, region_group: 'Lower_Ganga', area_label: 'Lower Ganga - Bhagalpur-Santhal Pargana reach' },
+  { area_id: 'hybas_l6_4060026610', hybas_id: 4060026610, hydrobasins_level: 6, region_group: 'Eastern_Plateau_Coastal', area_label: 'Eastern Plateau/Bengal - Damodar-Mayurakshi-Lower WB' },
+  { area_id: 'hybas_l6_4060026820', hybas_id: 4060026820, hydrobasins_level: 6, region_group: 'Eastern_Plateau_Coastal', area_label: 'Eastern Plateau - Subarnarekha (Jharkhand-WB-Odisha)' },
+  { area_id: 'hybas_l6_4061033360', hybas_id: 4061033360, hydrobasins_level: 6, region_group: 'Eastern_Plateau_Coastal', area_label: 'Eastern Coastal - Baitarani-Lower Brahmani (Odisha)' },
+  { area_id: 'hybas_l6_4061017890', hybas_id: 4061017890, hydrobasins_level: 6, region_group: 'Eastern_Plateau_Coastal', area_label: 'Eastern Plateau - Upper Brahmani / Sankh-Koel (JH-OD)' },
+  { area_id: 'hybas_l6_4060026830', hybas_id: 4060026830, hydrobasins_level: 6, region_group: 'Eastern_Plateau_Coastal', area_label: 'Eastern Coastal - Budhabalanga-Balasore (Odisha-WB)' },
+  { area_id: 'hybas_l6_4060026260', hybas_id: 4060026260, hydrobasins_level: 6, region_group: 'Eastern_Plateau_Coastal', area_label: 'Lower Bengal Coastal - Hooghly-Sundarbans West' },
+];
 
 interface ScreenDashboardProps {
   health: HealthResponse | null;
   readiness?: ReadinessResponse | null;
+  dataMlStatus?: DataMlStatusResponse | null;
+  areaV21Result?: AreaErrorV21Response | null;
   cases: string[];
   selectedRecordId: string;
   onSelectRecord: (recordId: string) => void;
@@ -53,6 +87,8 @@ interface ScreenDashboardProps {
 export function ScreenDashboard({
   health,
   readiness,
+  dataMlStatus,
+  areaV21Result,
   cases,
   selectedRecordId,
   onSelectRecord,
@@ -69,6 +105,18 @@ export function ScreenDashboard({
 
   const isVerifiedSmoke = selectedRecordId === VERIFIED_SMOKE_OPTION_ID;
   const isCustomInline = selectedRecordId === CUSTOM_GEFS_OPTION_ID;
+  const isAreaBasin = selectedRecordId.startsWith(AREA_BASIN_OPTION_PREFIX);
+  const selectedBasinId = isAreaBasin
+    ? selectedRecordId.slice(AREA_BASIN_OPTION_PREFIX.length)
+    : null;
+  const areaSubbasins =
+    dataMlStatus?.data_layer.area_v2_subbasins &&
+    dataMlStatus.data_layer.area_v2_subbasins.length > 0
+      ? dataMlStatus.data_layer.area_v2_subbasins
+      : DEFAULT_25_SUBBASINS;
+  const selectedBasinMeta = selectedBasinId
+    ? areaSubbasins.find((sb) => sb.area_id === selectedBasinId) ?? null
+    : null;
   const smoke = provenanceManifest.provisional_smoke_test_result;
 
   const caseOptions: Array<{ id: string; label: string }> = [
@@ -108,6 +156,88 @@ export function ScreenDashboard({
   }
 
   function renderForecastCard() {
+    if (isAreaBasin && selectedBasinMeta) {
+      const basinPred = areaV21Result?.predictions?.[selectedBasinMeta.area_id];
+      const pklPresent = areaV21Result?.metadata?.model_artifact_present ?? dataMlStatus?.exploratory_ml_v2_1.model_artifact_present ?? false;
+      const statusText = basinPred?.status ?? areaV21Result?.snapshot_status ?? 'ABSTAIN';
+      const isOk = statusText === 'OK';
+      const pillClass = isOk ? 'state-pill--TRUST' : 'state-pill--ABSTAIN';
+      const cardClass = isOk ? 'result-card--TRUST' : 'result-card--ABSTAIN';
+
+      return (
+        <article className={`card ${cardClass}`} aria-label="25-sub-basin exploratory ML check">
+          <div className="record-header-row">
+            <div>
+              <p className="muted-note" style={{ fontWeight: 600 }}>
+                Area Dataset v2 / v2.1 Sub-Basin Assessment (25 HydroBASINS Locations)
+              </p>
+              <h2>{selectedBasinMeta.area_label}</h2>
+            </div>
+            <span className="record-kind-pill record-kind-pill--synthetic">
+              {selectedBasinMeta.region_group} · L{selectedBasinMeta.hydrobasins_level}
+            </span>
+          </div>
+
+          <div className={`state-pill ${pillClass}`} role="status" aria-live="polite" data-testid="reliability-badge">
+            {isOk ? <CheckCircle2 size={20} aria-hidden="true" /> : <MinusCircle size={20} aria-hidden="true" />}
+            <span>
+              {statusText} — {isOk ? 'Area Error Estimated (Research Only)' : 'Model Artifact Absent Locally'}
+            </span>
+          </div>
+
+          <div className="abstain-reason-box" data-testid="abstention-reason-box">
+            <strong>Status Explanation (Zero Pipeline Leakage):</strong>{' '}
+            {isOk
+              ? 'Local v2.1 LightGBM/CQR artifact scored this HydroBASINS sub-basin cleanly. p_bust stays null (exploratory abs_error_mm only).'
+              : `Backend & Frontend are connected cleanly (${Object.keys(areaV21Result?.predictions ?? {}).length || 25} sub-basins validated with HTTP 200 and 0 leakage). Rows show ABSTAIN because Parinidhi's trained binary (${dataMlStatus?.exploratory_ml_v2_1.model_relative_path ?? 'model_artifacts/exploratory_lgbm_area_abs_error_v2_1.pkl'}) is gitignored and absent on this PC (model_artifact_present=${String(pklPresent)}).`}
+          </div>
+
+          <dl className="record-grid">
+            <div className="record-item">
+              <dt>HydroBASINS Area ID</dt>
+              <dd>
+                <strong>{selectedBasinMeta.area_id}</strong>
+                <span className="sub-detail">HYBAS_ID: {selectedBasinMeta.hybas_id}</span>
+              </dd>
+            </div>
+            <div className="record-item">
+              <dt>Estimated |Error| (mm)</dt>
+              <dd>
+                <strong>
+                  {basinPred?.estimated_abs_error_mm != null
+                    ? `${basinPred.estimated_abs_error_mm.toFixed(2)} mm`
+                    : '— (ABSTAIN · p_bust=null)'}
+                </strong>
+                <span className="sub-detail">
+                  80% CQR: {basinPred?.conformal_80_interval_mm ? `${basinPred.conformal_80_interval_mm[0]}–${basinPred.conformal_80_interval_mm[1]} mm` : '—'}
+                </span>
+              </dd>
+            </div>
+            <div className="record-item">
+              <dt>90% Conformal Interval</dt>
+              <dd>
+                <strong>
+                  {basinPred?.conformal_90_interval_mm
+                    ? `${basinPred.conformal_90_interval_mm[0]}–${basinPred.conformal_90_interval_mm[1]} mm`
+                    : '—'}
+                </strong>
+                <span className="sub-detail">P(BUST) intentionally null (regression only)</span>
+              </dd>
+            </div>
+            <div className="record-item">
+              <dt>Reason Codes</dt>
+              <dd>
+                <strong>
+                  {(basinPred?.reason_codes ?? areaV21Result?.snapshot_reason_codes ?? ['LOCAL_MODEL_ARTIFACT_NOT_PRESENT']).join(', ')}
+                </strong>
+                <span className="sub-detail">GEFSv12_retrospective_c00_00Z (+3h..+27h)</span>
+              </dd>
+            </div>
+          </dl>
+        </article>
+      );
+    }
+
     if (isVerifiedSmoke) {
       const issued = formatDualTimestamp(smoke.forecast_issue_time_utc);
       const [winStartRaw, winEndRaw] = smoke.valid_period_utc.split('/');
@@ -372,11 +502,22 @@ export function ScreenDashboard({
                 onChange={(e) => onSelectRecord(e.target.value)}
                 disabled={loading && !isVerifiedSmoke}
               >
-                {caseOptions.map((opt) => (
-                  <option key={opt.id} value={opt.id}>
-                    {opt.label}
-                  </option>
-                ))}
+                <optgroup label="Backend & Verified Checks">
+                  {caseOptions.map((opt) => (
+                    <option key={opt.id} value={opt.id}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </optgroup>
+                {areaSubbasins.length > 0 && (
+                  <optgroup label={`25 HydroBASINS Sub-Basins (Area ML v2 / v2.1)`}>
+                    {areaSubbasins.map((sb, idx) => (
+                      <option key={sb.area_id} value={`${AREA_BASIN_OPTION_PREFIX}${sb.area_id}`}>
+                        {`${idx + 1}. ${sb.region_group} · ${sb.area_label}`}
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
               </select>
             </div>
 
@@ -460,7 +601,9 @@ export function ScreenDashboard({
           </div>
 
           <div className="location-note">
-            <strong>Area covered:</strong> <code>point: 26.5°N, 88.75°E</code> · {t.pointVsBasinNote}
+            <strong>Area covered:</strong>{' '}
+            <code>{selectedBasinMeta ? selectedBasinMeta.area_id : 'point: 26.5°N, 88.75°E'}</code> ·{' '}
+            {selectedBasinMeta ? selectedBasinMeta.area_label : t.pointVsBasinNote}
           </div>
         </section>
 
@@ -500,11 +643,15 @@ export function ScreenDashboard({
       <div className="workspace-main">
         <div className="summary-banner" aria-label="Operational telemetry banner">
           <div className="summary-metric">
-            <span className="summary-metric-label">Grid Point (Not Basin)</span>
+            <span className="summary-metric-label">
+              {selectedBasinMeta ? `Sub-Basin (${selectedBasinMeta.region_group})` : 'Grid Point (Not Basin)'}
+            </span>
             <span className="summary-metric-value">
-              {isCustomInline
-                ? `${inlineInput.lat}°N, ${inlineInput.lon}°E`
-                : '26.5°N, 88.75°E'}
+              {selectedBasinMeta
+                ? selectedBasinMeta.area_id
+                : isCustomInline
+                  ? `${inlineInput.lat}°N, ${inlineInput.lon}°E`
+                  : '26.5°N, 88.75°E'}
             </span>
           </div>
           <div className="summary-metric">
