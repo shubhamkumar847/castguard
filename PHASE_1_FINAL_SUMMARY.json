@@ -1,0 +1,93 @@
+{
+  "project": "CASTGUARD",
+  "phase": "Phase 1 — Backend Foundation & Environment Setup",
+  "subphases_completed": [
+    "1.1",
+    "1.2",
+    "1.3",
+    "1.4",
+    "1.5",
+    "1.6",
+    "1.7",
+    "1.8",
+    "1.9",
+    "1.10"
+  ],
+  "date": "2026-12-02",
+  "verdict": "PHASE_1_COMPLETE_WITH_LIMITATIONS",
+  "phase_2_authorized": false,
+  "phase_0_preserved_status": {
+    "subphases_0_1_to_0_6": "DONE",
+    "subphase_0_7": "BLOCKED",
+    "open_owner_conditions": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "phase0_regression_tests": {
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "environment": {
+    "python_version": "3.11.9",
+    "venv_python": "D:\\Jalpaiguri Hackathon\\.venv\\Scripts\\python.exe",
+    "pip_check_exit_code": 0,
+    "installed_phase1_core_packages": {
+      "fastapi": "0.165.0",
+      "uvicorn": "0.55.0",
+      "pydantic": "2.14.4",
+      "pydantic-settings": "2.16.3",
+      "httpx": "0.29.0"
+    }
+  },
+  "testing": {
+    "pytest_command": "D:\\Jalpaiguri Hackathon\\.venv\\Scripts\\python.exe -B -m pytest backend/tests backend/model_training/tests -v",
+    "total_collected": 43,
+    "passed": 43,
+    "failed": 0,
+    "skipped": 0,
+    "phase1_passed": 20,
+    "phase0_passed": 23,
+    "warnings_count": 1,
+    "warning_summary": "StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated; install httpx2 instead."
+  },
+  "live_uvicorn_verification": {
+    "asgi_target": "backend.app.main:app",
+    "health_endpoint": "/api/v1/health",
+    "health_http_status": 200,
+    "docs_http_status": 200,
+    "openapi_http_status": 200,
+    "openapi_paths": [
+      "/api/v1/health"
+    ],
+    "correlation_id_header_verified": true,
+    "json_access_logs_verified": true
+  },
+  "security_and_git": {
+    "env_file_present": false,
+    "env_example_present": true,
+    "gitignore_hardened": true,
+    "protected_paths_exposed_in_git_status": false
+  },
+  "known_limitations": [
+    "External planning documents CASTGUARD_Revised_Master_Plan_v2.md and CASTGUARD_Final_Backend_Phase_Subphase_Roadmap_v1.md (AUD-013) remain absent from the workspace and were not fabricated.",
+    "Phase 0 Project Owner scientific/policy decisions C1-C5 remain open and continue to gate any Phase 2 work.",
+    "Upstream starlette==1.10.0 emits StarletteDeprecationWarning with httpx==0.29.0 in TestClient.",
+    "Host HTTP proxy environment variables require trust_env=False in loopback test clients probing 127.0.0.1."
+  ],
+  "deliverables": {
+    "subphase_docs_dir": "backend/docs/phase_01_backend_foundation",
+    "subphase_doc_count": 10,
+    "root_reports": [
+      "PHASE_1_IMPLEMENTATION_REPORT.md",
+      "PHASE_1_TEST_REPORT.md",
+      "PHASE_1_CHANGELOG.md",
+      "PHASE_1_VERIFICATION_MATRIX.md",
+      "PHASE_1_FINAL_SUMMARY.json"
+    ]
+  }
+}

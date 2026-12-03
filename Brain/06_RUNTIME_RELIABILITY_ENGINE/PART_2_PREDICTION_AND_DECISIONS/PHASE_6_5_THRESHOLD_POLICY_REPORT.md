@@ -1,0 +1,7 @@
+# CASTGUARD Phase 6.5 — Versioned Decision Threshold Policy Report
+
+- **Objective:** Implement deterministic, validation-lineage-verified, C4-gated threshold policy loading and enforcement (`P6-THRESHOLD-POLICY`).
+- **Files Created:** [`threshold_policy.py`](file:///D:/Jalpaiguri%20Hackathon/backend/runtime/decision/threshold_policy.py), [`threshold_policy_default.yaml`](file:///D:/Jalpaiguri%20Hackathon/backend/runtime/configs/threshold_policy_default.yaml), [`test_threshold_policy.py`](file:///D:/Jalpaiguri%20Hackathon/backend/tests/runtime/test_threshold_policy.py).
+- **C4 Governance Rule:** `C4` remains `OPEN`. `threshold_policy_default.yaml` carries `approval_status: "PROPOSED"`, `c4_approved_by_owner: false`, and `validate_threshold_policy()` enforces fail-closed `POLICY_NOT_APPROVED` in production mode without inventing operational cutoffs or permitting test-set tuning (`validation_dataset_split != "validation"` rejected as `POLICY_INVALID_CONFIG`).
+- **Tests & Results:** `2/2` suites passed in `test_threshold_policy.py` verifying default `PROPOSED` blocking, test-tuned rejection, target/calibration version mismatch checks, SHA-256 tamper detection, and opt-in synthetic validation lineage matching.
+- **Final Status:** Implementation: `IMPLEMENTED_WITH_LIMITATIONS` *(Framework Complete)* | Testing: `PASSED (2/2)` | Scientific Approval: `BLOCKED` (`C4=OPEN`, `P6-THRESHOLD-POLICY=PROPOSED`) | Production Readiness: `BLOCKED`.

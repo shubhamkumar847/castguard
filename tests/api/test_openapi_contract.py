@@ -16,6 +16,7 @@ EXPECTED_PATHS = (
     "/api/v1/health",
     "/api/v1/reliability/score",
     "/api/v1/reliability/readiness",
+    "/api/v1/cases",
     "/api/v1/metadata/contract",
 )
 
