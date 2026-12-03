@@ -145,6 +145,11 @@ python -m pytest tests/test_area_dataset_v2_unittest.py backend/tests --ignore=b
 
 # API contract suites (isolated + live against running :8000 server)
 python -m pytest tests/api -m isolated
+
+# For the live suite, start the server with the test reader/scorer SHA-256 digests:
+$env:CASTGUARD_API_KEY_HASHES = (python -c "import hashlib, json; h=lambda s: hashlib.sha256(s.encode()).hexdigest(); print(json.dumps({h('castguard-test-reader-key'):'reader', h('castguard-test-scorer-key'):'scorer'}))")
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+# In a second terminal:
 python -m pytest tests/api -m live
 
 # Frontend unit tests & production build
