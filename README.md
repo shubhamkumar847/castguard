@@ -12,6 +12,68 @@ See also:
 
 ---
 
+## System Architecture
+
+### 1. End-to-End Platform & Governance Flow
+
+```mermaid
+flowchart TB
+    subgraph L1["Layer 1: Data Sources & Offline Research Tracks (No Live Ingestion)"]
+        GEFS["NOAA GEFSv12 Reforecast (00Z, c00 and p01-p04)"]
+        IMD["IMD 0.25-deg Gridded Rainfall (indian_mainland, 4964 cells)"]
+        V1V2["Offline Point V1 and 25-Sub-Basin V2 Pipelines"]
+        SYNTH["Phase 5 Synthetic Validation Bundle (LightGBM + Isotonic, SHA-256)"]
+        GEFS --> V1V2
+        IMD --> V1V2
+    end
+
+    subgraph L2["Layer 2: Scientific Contracts & Causality Boundary"]
+        CAUSAL["Causality Guard (feature_available_utc <= issue_time_utc)"]
+        SCOPE["C1-C3 Scope Validator (GEFSv12, Leads 1-9, 03Z-03Z UTC)"]
+        GATES["C4 BUST Threshold & C5 Data Access Gates (Status: OPEN)"]
+        REPO["TrustedCaseRepository (Immutable Replay Cases, Zero Target Labels)"]
+    end
+
+    subgraph L3["Layer 3: FastAPI Serving & Fail-Closed Engine (Port 8000)"]
+        FASTAPI["FastAPI App (health, readiness, metadata/contract, cases, score)"]
+        ORCH["ReliabilityOrchestrator & RuntimeReliabilityEngine"]
+        ABSTAIN_OUT["Fail-Closed Output: ABSTAIN (p_bust = null)"]
+        FASTAPI --> ORCH
+        ORCH --> ABSTAIN_OUT
+    end
+
+    subgraph L4["Layer 4: Sentinel Web Workstation (Port 3000)"]
+        DASH["React + Vite Views (Dashboard, Case History, Provenance, Methodology, Dataset Status)"]
+        KISHAN["Kishan Mode (?mode=kishan) with en / bn / hi / ne & Aa+ / High Contrast"]
+        FASTAPI <--> DASH
+        DASH <--> KISHAN
+    end
+
+    V1V2 -. "Offline Reports Only (integrated_into_synthetic_api: false)" .-> GATES
+    SYNTH -. "Verified Synthetic Test Artifact (Disabled in Production Default)" .-> ORCH
+    CAUSAL --> ORCH
+    SCOPE --> ORCH
+    GATES --> ORCH
+    REPO --> ORCH
+```
+
+### 2. Request Validation & Fail-Closed Scoring Pipeline (`POST /api/v1/reliability/score`)
+
+```mermaid
+flowchart LR
+    REQ["POST /api/v1/reliability/score (case_id or GEFSv12 payload)"] --> VALID{"Pydantic Schema & Safe case_id Check"}
+    VALID -- "Malformed / Unknown / Bad Schema" --> ERR["HTTP 400 / 404 / 422 Sanitized ErrorResponse"]
+    VALID -- "Valid" --> CAUSAL{"Causality & C1-C3 Scope Valid?"}
+    CAUSAL -- "Future Leakage or Out-of-Scope" --> ABSTAIN["ABSTAIN (p_bust = null)"]
+    CAUSAL -- "Pass" --> GATE{"C4/C5 Approved & Verified Model/Policy Loaded?"}
+    GATE -- "C4/C5 OPEN or Artifact Unconfigured" --> ABSTAIN
+    GATE -- "Approved Verified Bundle" --> THRESH{"Calibrated P(BUST) vs Policy Threshold"}
+    THRESH -- "Below CAUTION Threshold" --> TRUST["TRUST: No elevated bust signal"]
+    THRESH -- "At or Above CAUTION Threshold" --> CAUTION["CAUTION: ELEVATED BUST SIGNAL"]
+```
+
+---
+
 ## Current Integration & Governance Status
 
 - **Backend API (`backend/app/main.py`):** FastAPI service exposing health, contract metadata, readiness telemetry, replay case listing, and reliability scoring. While `C4` (BUST threshold `tau_mm` & formula) and `C5` (multi-year IMD data approval) remain `OPEN`, live scoring runs **fail-closed** (`model_loaded: false`, `calibration_loaded: false`) and returns **`ABSTAIN` (`p_bust: null`)**. Legacy `.brain` replay compatibility is preserved under `backend/castguard/`.
