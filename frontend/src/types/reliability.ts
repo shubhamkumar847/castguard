@@ -126,6 +126,17 @@ export interface CasesResponse {
   source?: string;
 }
 
+export interface AreaV2SubbasinMeta {
+  area_id: string;
+  hybas_id: number;
+  hydrobasins_level: number;
+  region_group: string;
+  area_label: string;
+  centroid_lat?: number | null;
+  centroid_lon?: number | null;
+  imd_valid_cells?: number | null;
+}
+
 export interface DataMlStatusResponse {
   status: string;
   governance: {
@@ -144,6 +155,8 @@ export interface DataMlStatusResponse {
     provisional_smoke_forecast_mm?: number | null;
     provisional_smoke_observed_mm?: number | null;
     area_v2_scripts_present: boolean;
+    area_v2_subbasin_count?: number;
+    area_v2_subbasins?: AreaV2SubbasinMeta[];
   };
   exploratory_ml_v1: {
     report_path: string;
@@ -175,6 +188,19 @@ export interface DataMlStatusResponse {
   };
 }
 
+export interface AreaV21PredictionItem {
+  area_id: string;
+  area_label?: string | null;
+  region_group?: string | null;
+  status: string;
+  reason_codes?: string[];
+  estimated_abs_error_mm?: number | null;
+  conformal_80_interval_mm?: [number, number] | null;
+  conformal_90_interval_mm?: [number, number] | null;
+  p_bust?: null;
+  [key: string]: unknown;
+}
+
 export interface AreaErrorV21Response {
   metadata: {
     model_version?: string;
@@ -188,7 +214,7 @@ export interface AreaErrorV21Response {
   };
   snapshot_status: string;
   snapshot_reason_codes: string[];
-  predictions: Record<string, unknown>;
+  predictions: Record<string, AreaV21PredictionItem>;
   p_bust: null;
 }
 

@@ -226,9 +226,15 @@ export function App() {
     setMlProbeLoading(true);
     setMlProbeError(null);
     try {
-      const sampleAreaPayload = {
-        hybas_teesta_probe_01: {
-          area_id: 'hybas_teesta_probe_01',
+      const statusData = await fetchDataMlStatus();
+      setDataMlStatus(statusData);
+
+      const subbasins = statusData.data_layer.area_v2_subbasins ?? [];
+      const fallbackIds = subbasins.length > 0 ? subbasins.map((s) => s.area_id) : ['hybas_l7_4070912240'];
+      const recordsByArea: Record<string, Record<string, unknown>> = {};
+      for (const areaId of fallbackIds) {
+        recordsByArea[areaId] = {
+          area_id: areaId,
           valid_month: 7,
           valid_day_of_year: 191,
           forecast_mm: 42.39,
@@ -240,14 +246,13 @@ export function App() {
           fcst_24_27h_mm: 4.23,
           fcst_cell_max_mm: 59.85,
           fcst_cell_std_mm: 10.6,
-        },
-      };
-      const [statusData, synthRes, v21Res] = await Promise.all([
-        fetchDataMlStatus(),
+        };
+      }
+
+      const [synthRes, v21Res] = await Promise.all([
         scoreSyntheticPreview(inlineInput),
-        scoreAreaErrorV21(sampleAreaPayload),
+        scoreAreaErrorV21(recordsByArea),
       ]);
-      setDataMlStatus(statusData);
       setSyntheticPreview(synthRes);
       setAreaV21Result(v21Res);
     } catch (err) {

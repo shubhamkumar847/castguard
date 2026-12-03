@@ -91,9 +91,20 @@ const FASTAPI_CONTRACT: ContractMetadataResponse = {
   approved_trust_wording: 'No elevated bust signal',
 };
 
+const MOCK_25_SUBBASINS = [
+  { area_id: 'hybas_l7_4070912240', hybas_id: 4070912240, hydrobasins_level: 7, region_group: 'Teesta_L7', area_label: 'Teesta basin (Sikkim-North Bengal, HydroBASINS L7)' },
+  ...Array.from({ length: 24 }, (_, idx) => ({
+    area_id: `hybas_l6_${4060800000 + idx}`,
+    hybas_id: 4060800000 + idx,
+    hydrobasins_level: 6,
+    region_group: idx < 8 ? 'Brahmaputra' : idx < 11 ? 'Barak_Meghna' : idx < 18 ? 'Lower_Ganga' : 'Eastern_Plateau_Coastal',
+    area_label: `Sub-basin ${idx + 2}`,
+  })),
+];
+
 function mockFastApi(scoreOverride?: ReliabilityResponse) {
   const sample = scoreOverride ?? makeResponse();
-  return vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+  return vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
     const url = String(input);
     if (url.endsWith('/api/v1/health')) {
       return new Response(JSON.stringify(FASTAPI_HEALTH), { status: 200 });
@@ -122,6 +133,8 @@ function mockFastApi(scoreOverride?: ReliabilityResponse) {
             provenance_manifest_path: 'data/PROVENANCE_MANIFEST.json',
             included_clean_cases: 1220,
             area_v2_scripts_present: true,
+            area_v2_subbasin_count: 25,
+            area_v2_subbasins: MOCK_25_SUBBASINS,
           },
           exploratory_ml_v1: {
             report_path: 'data/EXPLORATORY_MODEL_V1_REPORT.json',
@@ -168,12 +181,27 @@ function mockFastApi(scoreOverride?: ReliabilityResponse) {
       );
     }
     if (url.endsWith('/api/v1/ml/area-error-v21')) {
+      const parsedBody = JSON.parse(String(init?.body ?? '{}')) as {
+        records_by_area?: Record<string, unknown>;
+      };
+      const preds = Object.fromEntries(
+        Object.keys(parsedBody.records_by_area ?? {}).map((aid) => [
+          aid,
+          {
+            area_id: aid,
+            status: 'ABSTAIN',
+            reason_codes: ['LOCAL_MODEL_ARTIFACT_NOT_PRESENT'],
+            estimated_abs_error_mm: null,
+            p_bust: null,
+          },
+        ]),
+      );
       return new Response(
         JSON.stringify({
           metadata: { research_only: true, model_artifact_present: false },
           snapshot_status: 'ABSTAIN',
           snapshot_reason_codes: ['LOCAL_MODEL_ARTIFACT_NOT_PRESENT'],
-          predictions: {},
+          predictions: preds,
           p_bust: null,
         }),
         { status: 200 },
@@ -287,13 +315,15 @@ describe('CASTGUARD Backend-Frontend Integration & §1–§6 Safety', () => {
     expect(screen.getByText('42.39 mm')).toBeInTheDocument();
     expect(screen.getAllByText(/43\.46 mm/i).length).toBeGreaterThanOrEqual(2);
 
-    // Dataset Status (Scientific Version) & Test ML Layers live bridge
+    // Dataset Status (Scientific Version) & Test ML Layers live bridge across all 25 locations
     fireEvent.click(screen.getByRole('button', { name: 'Scientific Version' }));
     await waitFor(() => {
       expect(screen.getByText(/1220 clean JJAS days/i)).toBeInTheDocument();
+      expect(screen.getByText(/All 25 HydroBASINS Sub-Basins/i)).toBeInTheDocument();
     });
     fireEvent.click(screen.getByRole('button', { name: /Test ML Layers/i }));
     await waitFor(() => {
+      expect(screen.getByText(/locations=25/i)).toBeInTheDocument();
       expect(screen.getByText(/LOCAL_MODEL_ARTIFACT_NOT_PRESENT/i)).toBeInTheDocument();
       expect(screen.getByText(/calibrated P\(BUST\)=0\.14/i)).toBeInTheDocument();
     });

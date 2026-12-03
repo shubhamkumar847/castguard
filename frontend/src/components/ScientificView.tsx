@@ -277,13 +277,56 @@ export function ScientificView({
                 <div className="tech-item">
                   <dt>Area Error V2.1 Bridge (/ml/area-error-v21)</dt>
                   <dd>
-                    status={areaV21Result.snapshot_status} ·{' '}
+                    status={areaV21Result.snapshot_status} · locations=
+                    {Object.keys(areaV21Result.predictions ?? {}).length} ·{' '}
                     {areaV21Result.snapshot_reason_codes.join(', ') || 'SCORED'} · p_bust=null
                   </dd>
                 </div>
               )}
             </dl>
           )}
+
+          {dataMlStatus?.data_layer.area_v2_subbasins &&
+            dataMlStatus.data_layer.area_v2_subbasins.length > 0 && (
+              <div style={{ marginTop: '10px' }}>
+                <strong>
+                  All {dataMlStatus.data_layer.area_v2_subbasins.length} HydroBASINS Sub-Basins (ML Area v2 / v2.1 Scope)
+                </strong>
+                <div className="table-wrap" style={{ maxHeight: '260px', overflowY: 'auto' }}>
+                  <table className="sci-table">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Area ID</th>
+                        <th>Region</th>
+                        <th>Sub-Basin Label</th>
+                        <th>V2.1 API Status</th>
+                        <th>Est. |Error| (mm)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {dataMlStatus.data_layer.area_v2_subbasins.map((sb, idx) => {
+                        const pred = areaV21Result?.predictions?.[sb.area_id];
+                        return (
+                          <tr key={sb.area_id}>
+                            <td className="mono">{idx + 1}</td>
+                            <td className="mono">{sb.area_id}</td>
+                            <td>{sb.region_group}</td>
+                            <td>{sb.area_label}</td>
+                            <td className="mono">{pred?.status ?? (areaV21Result ? areaV21Result.snapshot_status : 'REGISTERED')}</td>
+                            <td className="mono">
+                              {pred?.estimated_abs_error_mm != null
+                                ? `${pred.estimated_abs_error_mm.toFixed(2)}`
+                                : 'null (ABSTAIN)'}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
         </div>
       </section>
 
