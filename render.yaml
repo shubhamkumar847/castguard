@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: castguard-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    autoDeploy: false
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: CASTGUARD_APP_NAME
+        value: CASTGUARD
+      - key: CASTGUARD_APP_VERSION
+        value: 1.0.0
+      - key: CASTGUARD_ENVIRONMENT
+        value: production
+      - key: CASTGUARD_DEBUG
+        value: "false"
+      - key: CASTGUARD_LOG_LEVEL
+        value: INFO
+      - key: CASTGUARD_API_V1_PREFIX
+        value: /api/v1
+      - key: CASTGUARD_AUTH_ENABLED
+        value: "true"
+      - key: CASTGUARD_ALLOW_INSECURE_DEV_AUTH_BYPASS
+        value: "false"
+      - key: CASTGUARD_CORS_ORIGINS
+        sync: false
+      - key: CASTGUARD_API_KEY_HASHES
+        sync: false
