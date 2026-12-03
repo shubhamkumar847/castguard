@@ -67,8 +67,26 @@ def test_settings_load_from_dotenv_file_and_comma_cors(tmp_path: Path) -> None:
         {"environment": "production", "cors_origins": ["*"]},
         {"environment": "staging", "cors_origins": ["*"]},
         {"environment": "production", "debug": True},
+        {"environment": "production", "auth_enabled": False},
+        {"environment": "staging", "allow_insecure_dev_auth_bypass": True},
+        {"api_key_hashes": {"not-a-sha256": "scorer"}},
+        {"api_key_hashes": {"a" * 64: "admin"}},
     ],
 )
 def test_invalid_configuration_rejected_cleanly(kwargs: dict) -> None:
     with pytest.raises(ValidationError):
         Settings(_env_file=None, **kwargs)
+
+
+def test_auth_settings_defaults_and_key_hash_parsing() -> None:
+    defaults = Settings(_env_file=None)
+    assert defaults.auth_enabled is True
+    assert defaults.allow_insecure_dev_auth_bypass is False
+
+    digest = "a" * 64
+    parsed = Settings(_env_file=None, api_key_hashes=f"reader:{digest}")
+    assert parsed.api_key_hashes == {digest: "reader"}
+    summary = parsed.safe_summary()
+    assert summary["auth_enabled"] is True
+    assert summary["configured_principal_count"] == 1
+    assert digest not in str(summary)

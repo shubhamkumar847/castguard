@@ -47,7 +47,9 @@ Professional local Windows launcher for the CASTGUARD FastAPI backend (`backend.
 - **Scientific Contract Endpoint:** `http://127.0.0.1:8000/api/v1/metadata/contract`
 - **Reliability Scoring Endpoint:** `POST http://127.0.0.1:8000/api/v1/reliability/score`
 
-> **Governance Notice:** A healthy HTTP startup (`status="healthy"`) does **not** override open scientific/governance gates (`C4`, `C5`, `AUD-013`, `P5/P6` proposed policies, `AUTH-CTRL`). `/api/v1/reliability/readiness` accurately reports `status="not_ready"` and `POST /api/v1/reliability/score` fails closed to `ABSTAIN` (`abstained=true`, `p_bust=null`) as designed.
+> **Governance & Auth Notice:** A healthy HTTP startup (`status="healthy"`) does **not** override open scientific/governance gates (`C4`, `C5`, `AUD-013`, `P5/P6` proposed policies). `/api/v1/reliability/readiness` accurately reports `status="not_ready"` and `POST /api/v1/reliability/score` fails closed to `ABSTAIN` (`abstained=true`, `p_bust=null`) as designed.
+>
+> All `/api/v1/*` endpoints except `GET /api/v1/health` require API-key authentication (`Authorization: Bearer <key>` or `X-API-Key: <key>`) checked in constant time against SHA-256 digests in `CASTGUARD_API_KEY_HASHES` (`reader` for read-only metadata/readiness/cases, `scorer` for scoring endpoints). `CASTGUARD_AUTH_ENABLED=true` and `CASTGUARD_ALLOW_INSECURE_DEV_AUTH_BYPASS=false` by default; any bypass is forbidden in `staging` or `production`.
 
 ---
 

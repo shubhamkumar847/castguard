@@ -19,6 +19,7 @@ from backend.runtime.decision.threshold_policy import (
     load_threshold_policy_yaml,
 )
 from backend.runtime.inference.model_loader import TrustedModelLoader
+from backend.tests.auth_helpers import TEST_API_KEY_HASHES, TEST_SCORER_HEADERS
 from backend.tests.phase7.test_case_repository import _sample_sealed_case
 
 SYNTH_BUNDLE_DIR = Path("data/reports/phase5_synthetic_validation/bundle_v0_1_0_synth")
@@ -52,7 +53,7 @@ def test_deterministic_end_to_end_replay_and_complete_provenance() -> None:
         uncertainty_notes="synthetic",
     )
 
-    app = create_app(Settings(environment="test"))
+    app = create_app(Settings(environment="test", api_key_hashes=TEST_API_KEY_HASHES))
     app.state.artifact_state = RuntimeArtifactState(
         case_repository=repo,
         phase6_integrity=integrity,
@@ -61,7 +62,7 @@ def test_deterministic_end_to_end_replay_and_complete_provenance() -> None:
         phase6_allow_test_policy=True,
     )
 
-    with TestClient(app) as client:
+    with TestClient(app, headers=TEST_SCORER_HEADERS) as client:
         r1 = client.post(
             "/api/v1/reliability/score",
             json={"case_id": "CASE-P8-REPLAY", "expected_feature_schema_version": "4.7_feature_schema_v1"},
@@ -105,12 +106,12 @@ def test_deterministic_end_to_end_replay_and_complete_provenance() -> None:
 
 def test_security_boundaries_no_secrets_no_debug_in_prod_and_auth_absence() -> None:
     # 1. Production environment blocks debug mode cleanly
-    app = create_app(Settings(environment="test"))
+    app = create_app(Settings(environment="test", api_key_hashes=TEST_API_KEY_HASHES))
     assert app.debug is False
     assert not Path(".env").exists()
 
     # 2. Default fail-closed production ABSTAIN exposes no secrets or local paths
-    with TestClient(app) as client:
+    with TestClient(app, headers=TEST_SCORER_HEADERS) as client:
         app.state.artifact_state = RuntimeArtifactState(phase6_policy=load_threshold_policy_yaml())
         body = client.post(
             "/api/v1/reliability/score",

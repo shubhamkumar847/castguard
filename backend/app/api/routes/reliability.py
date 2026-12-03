@@ -6,6 +6,12 @@ from fastapi import APIRouter, Depends, Request, status
 
 from backend.app.api.routes.health import get_active_settings
 from backend.app.core.config import Settings
+from backend.app.core.security import (
+    AuthPrincipal,
+    READER_OR_SCORER_ROLES,
+    SCORER_ONLY_ROLES,
+    require_roles,
+)
 from backend.app.schemas.common import ErrorResponse
 from backend.app.schemas.reliability import (
     AreaErrorV21ScoreRequest,
@@ -57,6 +63,8 @@ def get_artifact_state(
     ),
     responses={
         400: {"model": ErrorResponse, "description": "Malformed JSON request payload."},
+        401: {"model": ErrorResponse, "description": "Authentication credentials missing or invalid."},
+        403: {"model": ErrorResponse, "description": "Caller lacks required scorer role."},
         404: {"model": ErrorResponse, "description": "Unknown trusted replay case identifier."},
         422: {"model": ErrorResponse, "description": "Schema, case ID format, or causality validation failure."},
         503: {"model": ErrorResponse, "description": "Case repository integrity or required artifact dependency unavailable."},
@@ -68,6 +76,7 @@ def post_reliability_score(
     request: Request,
     settings: Settings = Depends(get_active_settings),
     state: RuntimeArtifactState = Depends(get_artifact_state),
+    _principal: AuthPrincipal = Depends(require_roles(*SCORER_ONLY_ROLES)),
 ) -> ReliabilityScoreResponse:
     """Compute causal forecast bust probability & TRUST/CAUTION/ABSTAIN policy."""
     cid = getattr(request.state, "correlation_id", None)
@@ -84,6 +93,7 @@ def post_reliability_score(
 def read_reliability_readiness(
     settings: Settings = Depends(get_active_settings),
     state: RuntimeArtifactState = Depends(get_artifact_state),
+    _principal: AuthPrincipal = Depends(require_roles(*READER_OR_SCORER_ROLES)),
 ) -> ReliabilityReadinessResponse:
     """Return runtime artifact and C4/C5 readiness telemetry."""
     return build_readiness_status(settings, state)
@@ -98,6 +108,7 @@ def read_reliability_readiness(
 def read_cases(
     settings: Settings = Depends(get_active_settings),
     state: RuntimeArtifactState = Depends(get_artifact_state),
+    _principal: AuthPrincipal = Depends(require_roles(*READER_OR_SCORER_ROLES)),
 ) -> dict[str, object]:
     """Return deterministic case listing for frontend inspection selector."""
     return list_replay_cases(settings, state)
@@ -110,7 +121,9 @@ def read_cases(
     summary="CASTGUARD Approved Scientific Contract Metadata",
     description="Expose approved C1/C2/C3 bounds, open C4/C5 gates, and safety semantics.",
 )
-def read_metadata_contract() -> ContractMetadataResponse:
+def read_metadata_contract(
+    _principal: AuthPrincipal = Depends(require_roles(*READER_OR_SCORER_ROLES)),
+) -> ContractMetadataResponse:
     """Return immutable scientific & safety boundary contract metadata."""
     return build_contract_metadata()
 
@@ -124,7 +137,9 @@ def read_metadata_contract() -> ContractMetadataResponse:
         "and Phase 5 synthetic LightGBM + Isotonic bundle verification."
     ),
 )
-def read_data_ml_status() -> dict[str, object]:
+def read_data_ml_status(
+    _principal: AuthPrincipal = Depends(require_roles(*READER_OR_SCORER_ROLES)),
+) -> dict[str, object]:
     """Return integrated Data and ML layer telemetry for Frontend & audit views."""
     return build_data_ml_status()
 
@@ -138,7 +153,10 @@ def read_data_ml_status() -> dict[str, object]:
         "when local gitignored model artifact exists; fails closed to ABSTAIN otherwise. Never emits P(BUST)."
     ),
 )
-def post_area_error_v21(payload: AreaErrorV21ScoreRequest) -> dict[str, object]:
+def post_area_error_v21(
+    payload: AreaErrorV21ScoreRequest,
+    _principal: AuthPrincipal = Depends(require_roles(*SCORER_ONLY_ROLES)),
+) -> dict[str, object]:
     """Run causal v2.1 research-only inference or fail closed when artifact is absent."""
     return score_area_error_v21(payload)
 
@@ -157,6 +175,7 @@ def post_synthetic_preview(
     payload: ReliabilityScoreRequest,
     request: Request,
     settings: Settings = Depends(get_active_settings),
+    _principal: AuthPrincipal = Depends(require_roles(*SCORER_ONLY_ROLES)),
 ) -> ReliabilityScoreResponse:
     """Score synthetic LightGBM + Isotonic preview without altering fail-closed /reliability/score."""
     cid = getattr(request.state, "correlation_id", None)

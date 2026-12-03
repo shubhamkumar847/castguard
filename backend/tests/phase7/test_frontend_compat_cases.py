@@ -6,11 +6,12 @@ from fastapi.testclient import TestClient
 
 from backend.app.core.config import Settings
 from backend.app.main import create_app
+from backend.tests.auth_helpers import TEST_API_KEY_HASHES, TEST_SCORER_HEADERS
 
 
 def test_cases_endpoint_and_default_teesta_demo_score() -> None:
-    app = create_app(Settings(environment="test"))
-    with TestClient(app) as client:
+    app = create_app(Settings(environment="test", api_key_hashes=TEST_API_KEY_HASHES))
+    with TestClient(app, headers=TEST_SCORER_HEADERS) as client:
         cases_resp = client.get("/api/v1/cases")
         assert cases_resp.status_code == 200
         body = cases_resp.json()

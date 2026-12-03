@@ -107,11 +107,23 @@ npm run dev -- --port 3000
 *(Production build/preview runs via `npm run build` and `npm run preview -- --port 3000 --host 127.0.0.1`.)*
 
 ### Key API Endpoints (`/api/v1`)
-- `GET /api/v1/health` — liveness check (`status: "healthy"`)
-- `GET /api/v1/reliability/readiness` — `C4`/`C5` gate, artifact, and `FAIL_CLOSED_ABSTAIN` status
-- `GET /api/v1/metadata/contract` — `C1`–`C3` Option A bounds, open gates, and `No elevated bust signal` label contract
-- `GET /api/v1/cases` — registered replay cases (defaults to `CASE-TEESTA-DEMO-001`)
-- `POST /api/v1/reliability/score` — evaluates `case_id` replay or inline `GEFSv12_reforecast` payload (`TRUST` / `CAUTION` / `ABSTAIN`)
+- `GET /api/v1/health` — liveness check (`status: "healthy"`, public — no credentials required)
+- `GET /api/v1/reliability/readiness` — `C4`/`C5` gate, artifact, and `FAIL_CLOSED_ABSTAIN` status (`reader` or `scorer`)
+- `GET /api/v1/metadata/contract` — `C1`–`C3` Option A bounds, open gates, and `No elevated bust signal` label contract (`reader` or `scorer`)
+- `GET /api/v1/metadata/data-ml-status` — Data/ML pipeline status (`reader` or `scorer`)
+- `GET /api/v1/cases` — registered replay cases (`reader` or `scorer`)
+- `POST /api/v1/reliability/score` — evaluates `case_id` replay or inline `GEFSv12_reforecast` payload (`scorer` only)
+- `POST /api/v1/ml/area-error-v21`, `POST /api/v1/ml/synthetic-preview` — research/synthetic preview endpoints (`scorer` only)
+
+### FastAPI Authentication & RBAC (`backend/app/`)
+- Authentication is **ON by default** (`CASTGUARD_AUTH_ENABLED=true`). Missing or invalid credentials return `401 UNAUTHORIZED`; valid credentials lacking the required role return `403 FORBIDDEN`.
+- Credentials are passed via `Authorization: Bearer <api_key>` or `X-API-Key: <api_key>`, hashed with SHA-256 and compared in constant time (`hmac.compare_digest`) against `CASTGUARD_API_KEY_HASHES`.
+- Roles:
+  - `reader`: read-only access to `/api/v1/reliability/readiness`, `/api/v1/cases`, `/api/v1/metadata/contract`, and `/api/v1/metadata/data-ml-status`.
+  - `scorer`: full access to all `reader` endpoints plus `POST /api/v1/reliability/score`, `POST /api/v1/ml/area-error-v21`, and `POST /api/v1/ml/synthetic-preview`.
+- Local development configuration:
+  - Copy `.env.example` to `.env` and set `CASTGUARD_API_KEY_HASHES` (JSON `{"<64-hex-sha256>": "scorer"}` or comma-separated `reader:<sha256>,scorer:<sha256>`).
+  - An explicit local-only bypass (`CASTGUARD_ALLOW_INSECURE_DEV_AUTH_BYPASS=true` or `CASTGUARD_AUTH_ENABLED=false`) is **off by default** and **forbidden** when `CASTGUARD_ENVIRONMENT` is `staging` or `production`.
 
 ---
 
@@ -133,6 +145,11 @@ python -m pytest tests/test_area_dataset_v2_unittest.py backend/tests --ignore=b
 
 # API contract suites (isolated + live against running :8000 server)
 python -m pytest tests/api -m isolated
+
+# For the live suite, start the server with the test reader/scorer SHA-256 digests:
+$env:CASTGUARD_API_KEY_HASHES = (python -c "import hashlib, json; h=lambda s: hashlib.sha256(s.encode()).hexdigest(); print(json.dumps({h('castguard-test-reader-key'):'reader', h('castguard-test-scorer-key'):'scorer'}))")
+python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+# In a second terminal:
 python -m pytest tests/api -m live
 
 # Frontend unit tests & production build

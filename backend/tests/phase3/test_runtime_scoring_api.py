@@ -12,6 +12,7 @@ from backend.app.main import create_app
 from backend.app.services.reliability_service import RuntimeArtifactState
 from backend.pipelines.calibration import APPROVED_TRUST_WORDING, CalibrationAndOodEngine, CalibrationConfig, save_calibration_artifact
 from backend.pipelines.training import ModelTrainingConfig, ModelTrainingPipeline, save_model_artifact
+from backend.tests.auth_helpers import TEST_API_KEY_HASHES, TEST_SCORER_HEADERS
 from backend.tests.phase3.test_training_and_calibration import _build_synthetic_samples
 
 
@@ -34,8 +35,8 @@ def _valid_score_payload(*, max_spike_mm: float | None = None) -> dict:
 
 
 def test_runtime_endpoints_default_fail_closed_abstain_and_openapi() -> None:
-    app = create_app(Settings(environment="test"))
-    with TestClient(app) as client:
+    app = create_app(Settings(environment="test", api_key_hashes=TEST_API_KEY_HASHES))
+    with TestClient(app, headers=TEST_SCORER_HEADERS) as client:
         # Existing Phase 1 health endpoint remains 200 OK
         assert client.get("/api/v1/health").status_code == 200
 
@@ -68,8 +69,8 @@ def test_runtime_endpoints_default_fail_closed_abstain_and_openapi() -> None:
 
 
 def test_runtime_scoring_rejects_invalid_causality_scope_and_extra_fields() -> None:
-    app = create_app(Settings(environment="test"))
-    with TestClient(app) as client:
+    app = create_app(Settings(environment="test", api_key_hashes=TEST_API_KEY_HASHES))
+    with TestClient(app, headers=TEST_SCORER_HEADERS) as client:
         # 1. Extra forbidden field (observation leakage attempt) -> 422
         bad_obs = _valid_score_payload()
         bad_obs["obs_imd_mm"] = 120.0
@@ -115,13 +116,14 @@ def test_runtime_scoring_with_loaded_verified_artifacts_and_corrupt_fallback(tmp
     app = create_app(
         Settings(
             environment="test",
+            api_key_hashes=TEST_API_KEY_HASHES,
             model_artifact_path=m_path,
             calibration_artifact_path=c_path,
             c4_approved=False,
             c5_approved=False,
         )
     )
-    with TestClient(app) as client:
+    with TestClient(app, headers=TEST_SCORER_HEADERS) as client:
         # Even with paths loaded, C4/C5=False enforces fail-closed ABSTAIN
         r_blocked = client.post("/api/v1/reliability/score", json=_valid_score_payload()).json()
         assert r_blocked["decision"] == "ABSTAIN"
@@ -147,13 +149,14 @@ def test_runtime_scoring_with_loaded_verified_artifacts_and_corrupt_fallback(tmp
     app_bad = create_app(
         Settings(
             environment="test",
+            api_key_hashes=TEST_API_KEY_HASHES,
             model_artifact_path=m_path,
             calibration_artifact_path=c_path,
             c4_approved=True,
             c5_approved=True,
         )
     )
-    with TestClient(app_bad) as client_bad:
+    with TestClient(app_bad, headers=TEST_SCORER_HEADERS) as client_bad:
         r_err = client_bad.post("/api/v1/reliability/score", json=_valid_score_payload()).json()
         assert r_err["decision"] == "ABSTAIN"
         assert "Artifact verification failed" in r_err["abstain_reason"]

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Any, Literal
@@ -73,6 +74,18 @@ class Settings(BaseSettings):
         default=False,
         description="Project Owner C5 approval gate for unrestricted deployment/IMD ops.",
     )
+    auth_enabled: bool = Field(
+        default=True,
+        description="Require API-key authentication on all protected /api/v1/* endpoints.",
+    )
+    allow_insecure_dev_auth_bypass: bool = Field(
+        default=False,
+        description="Explicit local-development auth bypass; off by default and forbidden in staging/production.",
+    )
+    api_key_hashes: Annotated[dict[str, Literal["reader", "scorer"]], NoDecode] = Field(
+        default_factory=dict,
+        description="Mapping of lowercase SHA-256 hex API-key digests to roles ('reader' or 'scorer').",
+    )
 
     @field_validator("log_level", mode="before")
     @classmethod
@@ -123,6 +136,48 @@ class Settings(BaseSettings):
             raise ValueError("api_v1_prefix must start with '/' and must not end with '/'.")
         return cleaned
 
+    @field_validator("api_key_hashes", mode="before")
+    @classmethod
+    def _parse_api_key_hashes(cls, v: Any) -> dict[str, str]:
+        if v is None or v == "":
+            return {}
+        parsed: dict[str, str] = {}
+        if isinstance(v, str):
+            raw = v.strip()
+            if not raw:
+                return {}
+            if raw.startswith("{"):
+                loaded = json.loads(raw)
+                if not isinstance(loaded, dict):
+                    raise ValueError("CASTGUARD_API_KEY_HASHES JSON must be an object.")
+                parsed = {str(k).strip(): str(val).strip() for k, val in loaded.items()}
+            else:
+                for entry in raw.split(","):
+                    item = entry.strip()
+                    if not item:
+                        continue
+                    if ":" not in item:
+                        raise ValueError(
+                            "CASTGUARD_API_KEY_HASHES entries must use '<role>:<sha256_hex>' format."
+                        )
+                    role_part, digest_part = item.split(":", 1)
+                    parsed[digest_part.strip()] = role_part.strip()
+        elif isinstance(v, dict):
+            parsed = {str(k).strip(): str(val).strip() for k, val in v.items()}
+        else:
+            raise ValueError("CASTGUARD_API_KEY_HASHES must be a mapping, JSON object, or role:hash list.")
+
+        normalized: dict[str, str] = {}
+        for digest, role in parsed.items():
+            clean_digest = digest.lower()
+            clean_role = role.lower()
+            if not re.fullmatch(r"[0-9a-f]{64}", clean_digest):
+                raise ValueError("CASTGUARD_API_KEY_HASHES keys must be 64-character SHA-256 hex digests.")
+            if clean_role not in ("reader", "scorer"):
+                raise ValueError(f"Unsupported API key role '{role}'. Must be 'reader' or 'scorer'.")
+            normalized[clean_digest] = clean_role
+        return normalized
+
     @model_validator(mode="after")
     def _enforce_environment_security_rules(self) -> "Settings":
         if self.environment in ("production", "staging") and "*" in self.cors_origins:
@@ -131,6 +186,12 @@ class Settings(BaseSettings):
             )
         if self.environment == "production" and self.debug:
             raise ValueError("CASTGUARD_DEBUG=true is forbidden in production environment.")
+        if self.environment in ("production", "staging") and (
+            not self.auth_enabled or self.allow_insecure_dev_auth_bypass
+        ):
+            raise ValueError(
+                f"Authentication bypass is forbidden in {self.environment} environment."
+            )
         return self
 
     def safe_summary(self) -> dict[str, Any]:
@@ -143,6 +204,8 @@ class Settings(BaseSettings):
             "log_level": self.log_level,
             "api_v1_prefix": self.api_v1_prefix,
             "cors_origins": list(self.cors_origins),
+            "auth_enabled": self.auth_enabled,
+            "configured_principal_count": len(self.api_key_hashes),
             "nasa_earthdata_token": self.nasa_earthdata_token.get_secret_value()
             if self.nasa_earthdata_token is not None
             else None,

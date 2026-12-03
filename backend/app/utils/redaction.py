@@ -15,6 +15,7 @@ _SENSITIVE_KEY_TOKENS = (
     "passwd",
     "api_key",
     "apikey",
+    "x-api-key",
     "auth",
     "credential",
     "private_key",
@@ -22,6 +23,7 @@ _SENSITIVE_KEY_TOKENS = (
 
 _INLINE_SECRET_PATTERNS = (
     re.compile(r"(?i)(authorization\s*[:=]\s*bearer\s+)([^\s,;\"']+)"),
+    re.compile(r"(?i)(x-api-key\s*[:=]\s*)([^\s,;\"']+)"),
     re.compile(r"(?i)(bearer\s+)([A-Za-z0-9._\-]{8,})"),
     re.compile(r"(?i)\b((?:api_?key|token|secret|password|passwd|credential)\s*[:=]\s*)([^\s,;\"']+)"),
 )
