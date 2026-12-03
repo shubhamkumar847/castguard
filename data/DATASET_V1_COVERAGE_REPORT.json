@@ -1,0 +1,300 @@
+{
+  "report_version": "1.0",
+  "generated_utc": "2026-12-02T21:26:38Z",
+  "experiment_label": "exploratory point-scale retrospective dataset; NOT a Teesta basin average; NOT operational skill",
+  "scope": {
+    "point_lat": 26.5,
+    "point_lon": 88.75,
+    "spatial_support": "SINGLE_NEAREST_0.25_DEG_GRID_CELL_POINT_SCALE_ONLY",
+    "forecast_product": "NOAA GEFSv12 Retrospective Reforecast 00Z control member c00 APCP/tp (+3h to +27h)",
+    "verification_product": "IMD 0.25-deg daily gridded rainfall (indYYYY_rfp25.nc, 24h ending 03:00 UTC on valid_date_imd)",
+    "target_definition": "abs_error_mm = abs(forecast_mm - observed_mm)",
+    "bust_threshold_defined": false,
+    "p_bust_defined": false
+  },
+  "coverage": {
+    "requested_ideal_years": "2000-2019 Jun-Sep (2,440 days)",
+    "actual_years": "2010-2019 Jun-Sep (1220 days)",
+    "reduced_coverage_reason": "Measured pooled S3 byte-range throughput was ~1.18 MB/s (~2.13 MB/date for 6 required GRIB2 messages). 2000-2019 (~5.2 GB GEFS + ~457 MB IMD) was estimated at ~85 min; 2010-2019 (~2.6 GB GEFS + ~203 MB IMD) was selected per fallback rule.",
+    "first_valid_date_imd": "2010-06-01",
+    "last_valid_date_imd": "2019-09-30",
+    "first_issue_time_utc": "2010-05-31T00:00:00Z",
+    "last_issue_time_utc": "2019-09-29T00:00:00Z",
+    "scheduled_cases": 1220,
+    "included_clean_cases": 1220,
+    "excluded_cases": 0,
+    "duplicate_case_ids": 0,
+    "quantization_noise_clamped_cases": 0,
+    "heavy_rain_preserved": {
+      "observed_ge_100mm_cases": 37,
+      "forecast_ge_100mm_cases": 22
+    }
+  },
+  "splits_chronological": {
+    "train": {
+      "scheduled": 854,
+      "included": 854,
+      "excluded": 0
+    },
+    "validation": {
+      "scheduled": 122,
+      "included": 122,
+      "excluded": 0
+    },
+    "test": {
+      "scheduled": 244,
+      "included": 244,
+      "excluded": 0
+    }
+  },
+  "by_year": {
+    "2010": {
+      "split": "train",
+      "scheduled": 122,
+      "included": 122,
+      "excluded": 0
+    },
+    "2011": {
+      "split": "train",
+      "scheduled": 122,
+      "included": 122,
+      "excluded": 0
+    },
+    "2012": {
+      "split": "train",
+      "scheduled": 122,
+      "included": 122,
+      "excluded": 0
+    },
+    "2013": {
+      "split": "train",
+      "scheduled": 122,
+      "included": 122,
+      "excluded": 0
+    },
+    "2014": {
+      "split": "train",
+      "scheduled": 122,
+      "included": 122,
+      "excluded": 0
+    },
+    "2015": {
+      "split": "train",
+      "scheduled": 122,
+      "included": 122,
+      "excluded": 0
+    },
+    "2016": {
+      "split": "train",
+      "scheduled": 122,
+      "included": 122,
+      "excluded": 0
+    },
+    "2017": {
+      "split": "validation",
+      "scheduled": 122,
+      "included": 122,
+      "excluded": 0
+    },
+    "2018": {
+      "split": "test",
+      "scheduled": 122,
+      "included": 122,
+      "excluded": 0
+    },
+    "2019": {
+      "split": "test",
+      "scheduled": 122,
+      "included": 122,
+      "excluded": 0
+    }
+  },
+  "exclusion_reasons": {},
+  "value_ranges_clean": {
+    "forecast_mm": {
+      "count": 1220,
+      "min": 0.0,
+      "p25": 10.7975,
+      "median": 23.42,
+      "mean": 27.8332,
+      "p75": 38.6975,
+      "p95": 68.141,
+      "p99": 127.2764,
+      "max": 209.0
+    },
+    "observed_mm": {
+      "count": 1220,
+      "min": 0.0,
+      "p25": 0.8516,
+      "median": 6.5028,
+      "mean": 18.9404,
+      "p75": 24.3195,
+      "p95": 79.8076,
+      "p99": 120.4627,
+      "max": 226.3057
+    },
+    "signed_error_mm": {
+      "count": 1220,
+      "min": -211.4057,
+      "p25": -1.237,
+      "median": 8.9058,
+      "mean": 8.8927,
+      "p75": 25.1223,
+      "p95": 51.3724,
+      "p99": 99.885,
+      "max": 160.4501
+    },
+    "abs_error_mm": {
+      "count": 1220,
+      "min": 0.0,
+      "p25": 6.2319,
+      "median": 17.0008,
+      "mean": 22.9125,
+      "p75": 30.8969,
+      "p95": 68.1705,
+      "p99": 120.2389,
+      "max": 211.4057
+    }
+  },
+  "smoke_case_2019_07_10_check": {
+    "matches_in_clean_dataset": 1,
+    "expected_forecast_mm": 42.39,
+    "expected_observed_mm": 43.4558,
+    "case_id": "gefs-c00-2019071000-valid-20190711-pt-26.5N-88.75E",
+    "split": "test",
+    "forecast_mm": 42.39,
+    "observed_mm": 43.455849,
+    "abs_error_mm": 1.065849,
+    "forecast_match_within_1e_3": true,
+    "observed_match_within_1e_3": true,
+    "in_test_split": true
+  },
+  "imd_annual_files": {
+    "2010": {
+      "status": "OK",
+      "time_units": "days since 1900-12-31 00:00:00",
+      "first_date": "2010-01-01",
+      "last_date": "2010-12-31",
+      "num_days": 365,
+      "imd_lat": 26.5,
+      "imd_lon": 88.75,
+      "missing_value_attr": -999.0,
+      "sha256": "fe7ea2aba9dab02865684040e9c1abfd1402481feac214c78b5bd94cf881b84b",
+      "size_bytes": 25431832
+    },
+    "2011": {
+      "status": "OK",
+      "time_units": "days since 1900-12-31 00:00:00",
+      "first_date": "2011-01-01",
+      "last_date": "2011-12-31",
+      "num_days": 365,
+      "imd_lat": 26.5,
+      "imd_lon": 88.75,
+      "missing_value_attr": -999.0,
+      "sha256": "925e06db22b6797afd393b781e834ee8016cf8850b2501f73dbb13e6c2c936de",
+      "size_bytes": 25431832
+    },
+    "2012": {
+      "status": "OK",
+      "time_units": "days since 1900-12-31 00:00:00",
+      "first_date": "2012-01-01",
+      "last_date": "2012-12-31",
+      "num_days": 366,
+      "imd_lat": 26.5,
+      "imd_lon": 88.75,
+      "missing_value_attr": -999.0,
+      "sha256": "7708a4846e8ef0664962c7042e886f3a5f055af365d536782eff63760dc3f666",
+      "size_bytes": 25501500
+    },
+    "2013": {
+      "status": "OK",
+      "time_units": "days since 1900-12-31 00:00:00",
+      "first_date": "2013-01-01",
+      "last_date": "2013-12-31",
+      "num_days": 365,
+      "imd_lat": 26.5,
+      "imd_lon": 88.75,
+      "missing_value_attr": -999.0,
+      "sha256": "2042932a2aea8288bbf45482272f65b9225e8aafa9a44cf06c65962007f8bc79",
+      "size_bytes": 25431832
+    },
+    "2014": {
+      "status": "OK",
+      "time_units": "days since 1900-12-31 00:00:00",
+      "first_date": "2014-01-01",
+      "last_date": "2014-12-31",
+      "num_days": 365,
+      "imd_lat": 26.5,
+      "imd_lon": 88.75,
+      "missing_value_attr": -999.0,
+      "sha256": "9ecca0e9049f0e6cf366a44420e2e7361bff67bf97ae43c6502999b25da76457",
+      "size_bytes": 25431832
+    },
+    "2015": {
+      "status": "OK",
+      "time_units": "days since 1900-12-31 00:00:00",
+      "first_date": "2015-01-01",
+      "last_date": "2015-12-31",
+      "num_days": 365,
+      "imd_lat": 26.5,
+      "imd_lon": 88.75,
+      "missing_value_attr": -999.0,
+      "sha256": "c276ce7ebff1d74d79123a7c777d9ef61c3c5765aa3b6db464ff6224b30a3926",
+      "size_bytes": 25431832
+    },
+    "2016": {
+      "status": "OK",
+      "time_units": "days since 1900-12-31 00:00:00",
+      "first_date": "2016-01-01",
+      "last_date": "2016-12-31",
+      "num_days": 366,
+      "imd_lat": 26.5,
+      "imd_lon": 88.75,
+      "missing_value_attr": -999.0,
+      "sha256": "e5b0ba1feb2bf10a3347091867237b1c480a71cbd8087037ef846e4346cbcdef",
+      "size_bytes": 25501500
+    },
+    "2017": {
+      "status": "OK",
+      "time_units": "days since 1900-12-31 00:00:00",
+      "first_date": "2017-01-01",
+      "last_date": "2017-12-31",
+      "num_days": 365,
+      "imd_lat": 26.5,
+      "imd_lon": 88.75,
+      "missing_value_attr": -999.0,
+      "sha256": "49786e2d2b661c5d3bcfb3ffd90385c1133ec27a8a04bf272ff2df5029106a9c",
+      "size_bytes": 25431832
+    },
+    "2018": {
+      "status": "OK",
+      "time_units": "days since 1900-12-31 00:00:00",
+      "first_date": "2018-01-01",
+      "last_date": "2018-12-31",
+      "num_days": 365,
+      "imd_lat": 26.5,
+      "imd_lon": 88.75,
+      "missing_value_attr": -999.0,
+      "sha256": "26bd53aeb2d6f3f7d39516c41606db005dede474906b33462d1a0caef69cd6ec",
+      "size_bytes": 25431832
+    },
+    "2019": {
+      "status": "OK",
+      "time_units": "days since 1900-12-31 00:00:00",
+      "first_date": "2019-01-01",
+      "last_date": "2019-12-31",
+      "num_days": 365,
+      "imd_lat": 26.5,
+      "imd_lon": 88.75,
+      "missing_value_attr": -999.0,
+      "sha256": "c551c563b3514d492a2de94c706c1c254d5826656738b4a8e7dbd83841344a5b",
+      "size_bytes": 25431832
+    }
+  },
+  "local_gitignored_outputs": {
+    "clean_csv": "data/processed/point_dataset_v1_2010_2019_26.5N_88.75E.csv",
+    "all_csv": "data/processed/point_dataset_v1_2010_2019_26.5N_88.75E_all.csv",
+    "clean_csv_sha256": "3adc5850891f5ad169fc7ff4d9d14f699589bde60d198fec3fe0cb6ec4be5af5"
+  },
+  "elapsed_seconds": 2760.07
+}

@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CASTGUARD reliability response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "prediction_id",
+    "case_id",
+    "issue_time",
+    "valid_time",
+    "variable",
+    "location",
+    "state",
+    "p_bust",
+    "abstained",
+    "advisory_only",
+    "evidence",
+    "provenance",
+    "reason_codes"
+  ],
+  "properties": {
+    "prediction_id": {
+      "type": "string"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issue_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "variable": {
+      "type": "string"
+    },
+    "location": {
+      "type": "object",
+      "required": [
+        "lat",
+        "lon"
+      ],
+      "properties": {
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "TRUST",
+        "CAUTION",
+        "ABSTAIN"
+      ]
+    },
+    "p_bust": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "abstained": {
+      "type": "boolean"
+    },
+    "advisory_only": {
+      "const": true
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "state": {
+        "const": "ABSTAIN"
+      }
+    },
+    "required": [
+      "state"
+    ]
+  },
+  "then": {
+    "properties": {
+      "p_bust": {
+        "const": null
+      },
+      "abstained": {
+        "const": true
+      }
+    },
+    "required": [
+      "p_bust"
+    ]
+  },
+  "else": {
+    "properties": {
+      "p_bust": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 1
+      },
+      "abstained": {
+        "const": false
+      }
+    }
+  }
+}

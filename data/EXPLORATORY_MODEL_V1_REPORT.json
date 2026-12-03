@@ -1,0 +1,230 @@
+{
+  "report_version": "1.0",
+  "generated_utc": "2026-12-02T21:27:23Z",
+  "experiment_label": "exploratory point-scale retrospective experiment; not operational skill",
+  "scope_guards": {
+    "point_scale_only": true,
+    "grid_point": {
+      "lat": 26.5,
+      "lon": 88.75
+    },
+    "target": "abs_error_mm = abs(forecast_mm - observed_mm)",
+    "bust_threshold_defined": false,
+    "bust_label": null,
+    "p_bust": null,
+    "integrated_into_synthetic_api": false,
+    "tuned_on_test_set": false,
+    "forecast_time_features_only": true
+  },
+  "environment": {
+    "python": "3.14.7",
+    "lightgbm": "4.7.0",
+    "scikit_learn": "1.9.0",
+    "numpy": "2.5.2",
+    "scipy": "1.18.1",
+    "seed": 42
+  },
+  "features": [
+    "forecast_mm",
+    "fcst_0_3h_mm",
+    "fcst_3_6h_mm",
+    "fcst_6_12h_mm",
+    "fcst_12_18h_mm",
+    "fcst_18_24h_mm",
+    "fcst_24_27h_mm",
+    "valid_month",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "splits": {
+    "train_2010_2016": 854,
+    "validation_2017": 122,
+    "test_2018_2019": 244
+  },
+  "baselines_fitted_on_train_only": {
+    "global_median_abs_error_mm": 17.1697,
+    "month_medians_abs_error_mm": {
+      "6": 16.2768,
+      "7": 22.11,
+      "8": 19.98,
+      "9": 9.4957
+    }
+  },
+  "model_config": {
+    "model_class": "lightgbm.LGBMRegressor",
+    "selected_n_estimators_by_val_mae": 200,
+    "params": {
+      "objective": "regression_l1",
+      "learning_rate": 0.05,
+      "num_leaves": 7,
+      "max_depth": 3,
+      "min_child_samples": 25,
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "colsample_bytree": 0.8,
+      "reg_alpha": 1.0,
+      "reg_lambda": 1.0,
+      "random_state": 42,
+      "n_jobs": 1,
+      "verbose": -1
+    },
+    "validation_sweep": [
+      {
+        "n_estimators": 25,
+        "val_mae_mm": 13.7854
+      },
+      {
+        "n_estimators": 50,
+        "val_mae_mm": 12.7739
+      },
+      {
+        "n_estimators": 75,
+        "val_mae_mm": 12.4623
+      },
+      {
+        "n_estimators": 100,
+        "val_mae_mm": 12.3346
+      },
+      {
+        "n_estimators": 150,
+        "val_mae_mm": 12.1976
+      },
+      {
+        "n_estimators": 200,
+        "val_mae_mm": 12.1855
+      }
+    ]
+  },
+  "metrics_validation_2017": {
+    "baseline_global_median": {
+      "n": 122,
+      "mae_mm": 16.9982,
+      "rmse_mm": 27.2169,
+      "median_abs_residual_mm": 12.7869
+    },
+    "baseline_month_median": {
+      "n": 122,
+      "mae_mm": 17.5371,
+      "rmse_mm": 27.4404,
+      "median_abs_residual_mm": 13.5322
+    },
+    "lgbm_l1": {
+      "n": 122,
+      "mae_mm": 12.1855,
+      "rmse_mm": 21.3097,
+      "median_abs_residual_mm": 5.9697
+    }
+  },
+  "metrics_test_2018_2019_untouched": {
+    "baseline_global_median": {
+      "n": 244,
+      "mae_mm": 16.8945,
+      "rmse_mm": 25.7554,
+      "median_abs_residual_mm": 12.8637
+    },
+    "baseline_month_median": {
+      "n": 244,
+      "mae_mm": 16.8121,
+      "rmse_mm": 25.8708,
+      "median_abs_residual_mm": 11.6695
+    },
+    "lgbm_l1": {
+      "n": 244,
+      "mae_mm": 9.6361,
+      "rmse_mm": 16.3927,
+      "median_abs_residual_mm": 4.2005
+    }
+  },
+  "test_comparison_summary": {
+    "beats_global_median_on_test_mae": true,
+    "beats_month_median_on_test_mae": true,
+    "delta_mae_vs_global_median_mm": -7.2584,
+    "delta_mae_vs_month_median_mm": -7.176,
+    "bootstrap_95ci_vs_global_median": {
+      "mean_diff_mm": -7.2584,
+      "ci95_low_mm": -8.9791,
+      "ci95_high_mm": -5.6921
+    },
+    "bootstrap_95ci_vs_month_median": {
+      "mean_diff_mm": -7.176,
+      "ci95_low_mm": -8.8292,
+      "ci95_high_mm": -5.6287
+    },
+    "verdict": "Exploratory LightGBM L1 achieved lower test MAE than both train-only median baselines (exploratory point-scale retrospective experiment; not operational skill)."
+  },
+  "test_mae_by_month": {
+    "6": {
+      "n": 60,
+      "global_median_mae_mm": 15.2913,
+      "month_median_mae_mm": 15.1495,
+      "lgbm_mae_mm": 8.2108
+    },
+    "7": {
+      "n": 62,
+      "global_median_mae_mm": 21.1059,
+      "month_median_mae_mm": 19.6542,
+      "lgbm_mae_mm": 12.2018
+    },
+    "8": {
+      "n": 62,
+      "global_median_mae_mm": 14.0645,
+      "month_median_mae_mm": 14.3474,
+      "lgbm_mae_mm": 8.8244
+    },
+    "9": {
+      "n": 60,
+      "global_median_mae_mm": 17.0702,
+      "month_median_mae_mm": 18.0847,
+      "lgbm_mae_mm": 9.2489
+    }
+  },
+  "metrics_train_diagnostic_only": {
+    "n": 854,
+    "mae_mm": 8.51,
+    "rmse_mm": 17.5537,
+    "median_abs_residual_mm": 3.3648
+  },
+  "feature_importances": {
+    "forecast_mm": {
+      "split_count": 278,
+      "gain": 6243.0179
+    },
+    "fcst_0_3h_mm": {
+      "split_count": 77,
+      "gain": 313.2605
+    },
+    "fcst_3_6h_mm": {
+      "split_count": 88,
+      "gain": 389.3434
+    },
+    "fcst_6_12h_mm": {
+      "split_count": 109,
+      "gain": 624.7598
+    },
+    "fcst_12_18h_mm": {
+      "split_count": 85,
+      "gain": 528.24
+    },
+    "fcst_18_24h_mm": {
+      "split_count": 112,
+      "gain": 900.7485
+    },
+    "fcst_24_27h_mm": {
+      "split_count": 97,
+      "gain": 443.341
+    },
+    "valid_month": {
+      "split_count": 5,
+      "gain": 19.0927
+    },
+    "doy_sin": {
+      "split_count": 121,
+      "gain": 497.3096
+    },
+    "doy_cos": {
+      "split_count": 51,
+      "gain": 191.237
+    }
+  },
+  "local_gitignored_model_artifact": "model_artifacts/exploratory_lgbm_abs_error_v1.pkl"
+}

@@ -1,0 +1,8 @@
+id,owner,category,case,expected,status,evidence
+T-001,Priyanshu,security,secret or stack trace exposure,blocked safely,TODO,
+T-002,Priyanshu,safety,unsupported input,ABSTAIN with reason code,TODO,
+T-003,Rupanjan,api,unknown trusted case,reject safely,TODO,
+T-004,Parinidhi,data,missing value,explicit missingness not zero,TODO,
+T-005,Parinidhi,ml,future data in feature path,leakage test fails build,TODO,
+T-006,Aditya,ui,abstain response,no probability displayed,TODO,
+T-007,Shubham,demo,synthetic fixture,clearly labelled and no skill claim,TODO,

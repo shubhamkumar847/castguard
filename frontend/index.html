@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>CASTGUARD Synthetic Replay</title>
+  <style>
+    body { font: 16px system-ui; max-width: 900px; margin: 40px auto; color: #241a20; }
+    .notice { background: #fbf1f5; border-left: 4px solid #b3165a; padding: 12px 16px; margin-bottom: 16px; }
+    button { padding: 10px 16px; cursor: pointer; }
+    pre { background: #f7eef2; padding: 16px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>CASTGUARD</h1>
+  <div class="notice">
+    <strong>Synthetic rule-based replay only</strong> — no real-data model skill has been evaluated, and synthetic <code>p_bust</code> is <code>null</code>.
+    <code>P(BUST)</code> estimates forecast-error risk, not flood probability or an official warning.
+  </div>
+  <button id="run">Score demo-001</button>
+  <p id="state"></p>
+  <pre id="out">No score yet.</pre>
+  <script>
+    const apiBase = new URLSearchParams(window.location.search).get('api') || 'http://127.0.0.1:8000';
+    document.getElementById('run').onclick = async () => {
+      const stateEl = document.getElementById('state');
+      const outEl = document.getElementById('out');
+      try {
+        const r = await fetch(`${apiBase}/api/v1/reliability/score`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ case_id: 'demo-001' })
+        });
+        const x = await r.json();
+        if (!r.ok) {
+          stateEl.textContent = `Error (${r.status}): ${x.error || 'Request failed'}`;
+          outEl.textContent = JSON.stringify(x, null, 2);
+          return;
+        }
+        stateEl.textContent = `State: ${x.state} | P(BUST): ${x.p_bust === null ? 'withheld (null)' : x.p_bust}`;
+        outEl.textContent = JSON.stringify(x, null, 2);
+      } catch (err) {
+        stateEl.textContent = 'Connection error: serve frontend over http://localhost:3000 (or http://127.0.0.1:3000) and ensure backend runs on port 8000.';
+        outEl.textContent = String(err);
+      }
+    };
+  </script>
+</body>
+</html>

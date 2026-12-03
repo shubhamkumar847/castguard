@@ -39,3 +39,6 @@ START_BACKEND/logs/*.log
 START_BACKEND/logs/*.pid
 reports/api_tests/*.xml
 reports/api_tests/live_probe.txt
+env_eccodes/
+node_modules/
+model_artifacts/
