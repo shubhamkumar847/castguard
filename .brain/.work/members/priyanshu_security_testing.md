@@ -14,22 +14,22 @@
 
 - Inputs received: `backend/castguard/`, `backend/app/`, `.brain/.work/contracts/v1/*.json`, `Brain/08_VALIDATION_AND_HANDOFF/PHASE_8_SECURITY_AUDIT.md`, and `origin/main` (`e1c9edf`).
 - Dependencies: `AUTH-CTRL` auth/RBAC before any public `backend/app/` deployment (`SEC-QA-003A`); release checksum regeneration on `main` (`SEC-QA-001`); `bundle_dir` POSIX path fix by data/ML + backend (`SEC-QA-004`).
-- Outputs handed off: Security/QA evidence, `.venv` FastAPI test verification, and stabilized unit tests on `feature/priyanshu-security-testing` (awaiting reviewer approval).
+- Outputs handed off: Security/QA evidence, `.venv` FastAPI test verification, and stabilized unit tests merged to `main` via **PR #6** (merge commit `46d2192` on `2026-12-03`, head `aae014b`, `0` reviews).
 
 ## Member-owned finalization checklist
 
 - [x] Artifact scope is defined
 - [x] Relevant tests/checks are run and recorded
 - [x] Evidence and limitations are linked
-- [ ] Reviewer/approval is recorded
+- [ ] Reviewer/approval is recorded (PR #6 merged with 0 reviews)
 - [x] Branch is updated from `main`
-- [ ] PR or merge commit is identified
-- [ ] Handoff to `main` is documented
+- [x] PR or merge commit is identified (`PR #6`, merge commit `46d2192`)
+- [x] Handoff to `main` is documented (`2026-12-03`, merge commit `46d2192`)
 
 ## Current blocker
 
-`OPEN` — Awaiting reviewer approval; `backend/app/` `AUTH-CTRL` (`HIGH`) blocks public deployment; `.brain/SHA256SUMS.txt` is stale (`SEC-QA-001`); `bundle_dir` Windows-backslash portability defect on Linux (`SEC-QA-004`).
+`OPEN` — Post-merge reviewer approval pending (`PR #6` had `0` reviews); `backend/app/` `AUTH-CTRL` (`HIGH`) blocks public deployment; `.brain/SHA256SUMS.txt` is stale (`SEC-QA-001`); `bundle_dir` Windows-backslash portability defect on Linux (`SEC-QA-004`).
 
 ## Next action
 
-Obtain reviewer approval for `feature/priyanshu-security-testing` and open PR to `main`.
+Obtain reviewer approval after the fact and close `SEC-QA-001` at release.
