@@ -6,6 +6,10 @@ import datetime as dt
 import sys
 from pathlib import Path
 
+import pytest
+
+pytest.importorskip("eccodes")
+
 import eccodes
 import netCDF4
 import numpy as np
