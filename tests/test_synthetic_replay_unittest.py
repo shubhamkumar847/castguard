@@ -534,6 +534,21 @@ class HttpApiTests(unittest.TestCase):
         self.assertNotIn("SENSITIVE_INTERNAL_TRACE_SECRET", serialized)
 
     def test_no_secret_or_payload_leakage_in_http_logs(self):
+        def _matching_records(records: list[logging.LogRecord]) -> list[dict]:
+            matches: list[dict] = []
+            for rec in records:
+                try:
+                    entry = json.loads(rec.getMessage())
+                except json.JSONDecodeError:
+                    continue
+                if (
+                    entry.get("method") == "POST"
+                    and entry.get("path") == "/api/v1/reliability/score"
+                    and entry.get("status_code") == 200
+                ):
+                    matches.append(entry)
+            return matches
+
         with self.assertLogs("castguard.http", level=logging.INFO) as captured:
             status, _, _ = _http_request(
                 f"{self.base_url}/api/v1/reliability/score",
@@ -542,11 +557,13 @@ class HttpApiTests(unittest.TestCase):
                 headers={"Authorization": "Bearer super-secret-token-12345"},
             )
             deadline = time.monotonic() + 2.0
-            while not captured.records and time.monotonic() < deadline:
+            matching = _matching_records(captured.records)
+            while not matching and time.monotonic() < deadline:
                 time.sleep(0.01)
+                matching = _matching_records(captured.records)
         self.assertEqual(status, 200)
-        self.assertEqual(len(captured.records), 1)
-        log_entry = json.loads(captured.records[0].getMessage())
+        self.assertEqual(len(matching), 1)
+        log_entry = matching[0]
         self.assertEqual(set(log_entry.keys()), {"method", "path", "status_code", "duration_ms"})
         self.assertEqual(log_entry["method"], "POST")
         self.assertEqual(log_entry["path"], "/api/v1/reliability/score")

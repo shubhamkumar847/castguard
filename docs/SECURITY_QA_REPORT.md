@@ -110,3 +110,24 @@
 
 5. **Governance Records Updated:**
    - Updated `.brain/.report/security_review.md`, `.brain/.report/phase_p3_gate.md`, `.brain/.work/phase_register.csv` (`P3` row only, `human_approval=PENDING`), and `.brain/.work/members/priyanshu_security_testing.md`.
+
+---
+
+## Revision 3 (Follow-up to `be94c84`)
+
+### 1. Flaky-Test Root Cause & 100-Run Proof
+- **Correction to Revision 2 (`20/20` claim):** A 20-run sample was insufficient and masked an intermittent race (`5` failures in `80` full-suite runs on Linux; `40/40` when run alone).
+- **Real root cause:** `backend/castguard/server.py` logs after writing the HTTP response (`self.wfile.write`), so a stale log record from an earlier test (e.g. a `400` from `test_non_object_json_and_unknown_endpoint_error_shape`) can arrive inside `test_no_secret_or_payload_leakage_in_http_logs`'s `assertLogs` window. The previous polling loop stopped as soon as *any* record appeared.
+- **Fix (test-only in `tests/test_synthetic_replay_unittest.py`):** Polled `captured.records` up to `2.0s` until a record matching `method == "POST"`, `path == "/api/v1/reliability/score"`, `status_code == 200` appears; replaced the total record count check with `len(matching) == 1`; preserved key checks (`method`, `path`, `status_code`, `duration_ms`) and asserted no captured record (stale or matching) leaks the bearer token, `"Authorization"`, or payload field names (`ensemble_spread`).
+- **100-run stability proof:**
+  `1..100 | ForEach-Object { $out = (python -m unittest tests.test_synthetic_replay_unittest 2>&1); if ($LASTEXITCODE -eq 0) { "PASS" } else { "FAIL" } } | Group-Object | Select-Object Name,Count` → **`100/100 PASS` (`0` failures)**.
+
+### 2. FastAPI Test Suites in `.venv` (`requirements.txt`)
+- Created `.venv` (`python -m venv .venv`) and installed full `requirements.txt` (`.\.venv\Scripts\python.exe -m pip install -r requirements.txt`, exit `0`). Verified `.venv` is excluded by `.gitignore` (`.gitignore:34:.venv/`) and not tracked by git.
+- `.\.venv\Scripts\python.exe -m pytest tests/api -m isolated -q` → Exit `0` (**`13 passed, 30 deselected, 1 warning in 0.88s`**).
+- `.\.venv\Scripts\python.exe -m pytest backend/tests --ignore=backend/tests/phase8/test_phase8_readers_and_alignment.py -q` → Exit `0` (**`106 passed, 1 warning in 11.01s`**).
+- `.\.venv\Scripts\python.exe -m pytest tests/api -m live -q` (against `.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000`) → Exit `0` (**`29 passed, 1 skipped, 13 deselected, 1 warning in 0.69s`**).
+
+### 3. Updated & New Findings
+- **`SEC-QA-002` (Updated — Low, Open):** All FastAPI `pytest` suites (`isolated`, `backend/tests`, and `live`) now run and pass in `.venv` (`requirements.txt`). When running `unittest discover` in the base Python `3.14.10` environment outside `.venv`, `tests/test_point_dataset_v1_unittest.py` still errors on import (`ModuleNotFoundError: No module named 'urllib3'`).
+- **`SEC-QA-004` (New — Low, Open; Owner: data/ML + backend workstreams):** Cross-platform path portability defect: `data/reports/phase5_synthetic_validation/registry.json` (line 11) stores `bundle_dir` with Windows backslashes (`data\\reports\\phase5_synthetic_validation\\bundle_v0_1_0_synth`), and `backend/model_training/versioning.py` (line 166) builds `Path(rec.bundle_dir)`. `backend/tests/runtime/test_compatibility.py::test_compatibility_passes_for_verified_synthetic_bundle_in_test_mode` passed on Windows (`106 passed`), whereas cross-platform evidence on Linux shows `MISSING_BUNDLE_MANIFEST`.
