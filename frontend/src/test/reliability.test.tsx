@@ -376,4 +376,69 @@ describe('CASTGUARD Backend-Frontend Integration & §1–§6 Safety', () => {
     window.history.replaceState({}, '', '/?api=http://127.0.0.1:8000/');
     expect(resolveApiBase()).toBe('http://127.0.0.1:8000');
   });
+
+  it('offers Custom Rain Check, Past Rain, and all 25 sub-basins inside Kishan Mode', async () => {
+    mockFastApi();
+    render(<App />);
+
+    await waitFor(() => {
+      expect(screen.getByTestId('reliability-badge')).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByTestId('kishan-mode-toggle'));
+    const kishanSelect = await screen.findByLabelText(/Choose a check/i);
+
+    await waitFor(() => {
+      expect(kishanSelect.querySelectorAll('option').length).toBeGreaterThanOrEqual(28);
+    });
+
+    // Switch to Custom Rain Check inside Kishan Mode
+    fireEvent.change(kishanSelect, { target: { value: CUSTOM_GEFS_OPTION_ID } });
+    expect(await screen.findByLabelText(/c00 mm/i)).toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.getByText(/42\.4 mm/i)).toBeInTheDocument();
+    });
+
+    // Switch to a HydroBASINS sub-basin option inside Kishan Mode when model OK is returned
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+      if (url.endsWith('/api/v1/ml/area-error-v21')) {
+        const parsedBody = JSON.parse(String(init?.body ?? '{}')) as {
+          records_by_area?: Record<string, unknown>;
+        };
+        const preds = Object.fromEntries(
+          Object.keys(parsedBody.records_by_area ?? {}).map((aid) => [
+            aid,
+            {
+              area_id: aid,
+              status: 'OK',
+              reason_codes: [],
+              estimated_abs_error_mm: 13.54,
+              conformal_80_interval_mm: [2.8, 32.0],
+              conformal_90_interval_mm: [1.9, 34.3],
+              p_bust: null,
+            },
+          ]),
+        );
+        return new Response(
+          JSON.stringify({
+            metadata: { research_only: true, model_artifact_present: true },
+            snapshot_status: 'OK',
+            snapshot_reason_codes: [],
+            predictions: preds,
+            p_bust: null,
+          }),
+          { status: 200 },
+        );
+      }
+      return new Response(JSON.stringify(makeResponse()), { status: 200 });
+    });
+
+    fireEvent.change(kishanSelect, { target: { value: 'area-basin:hybas_l7_4070912240' } });
+    await waitFor(() => {
+      expect(screen.getByTestId('kishan-reliability-badge')).toHaveTextContent(/±13\.5 mm/i);
+      expect(screen.getByText(/±13\.54 mm/i)).toBeInTheDocument();
+      expect(screen.getByText(/80%: 2\.8–32\.0 mm/i)).toBeInTheDocument();
+    });
+  });
 });

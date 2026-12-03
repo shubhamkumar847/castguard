@@ -352,9 +352,13 @@ export function App() {
           <ScreenKishan
             health={health}
             readiness={readiness}
+            dataMlStatus={dataMlStatus}
+            areaV21Result={areaV21Result}
             cases={cases}
             selectedRecordId={selectedRecordId}
             onSelectRecord={handleSelectRecord}
+            inlineInput={inlineInput}
+            onInlineInputChange={setInlineInput}
             onRefresh={handleRefresh}
             loading={loading}
             error={error}
