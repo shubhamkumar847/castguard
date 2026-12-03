@@ -1,0 +1,130 @@
+{
+  "audit_timestamp_utc": "2026-12-02T09:57:00+00:00",
+  "workspace_path": "D:\\Jalpaiguri Hackathon",
+  "audit_mode": "READ_ONLY",
+  "overall_verdict": "VERIFIED_WITH_LIMITATIONS_AND_CORRECTIONS_REQUIRED",
+  "subphase_audit_statuses": {
+    "0.1": "VERIFIED_WITH_LIMITATIONS",
+    "0.2": "NEEDS_CORRECTION",
+    "0.3": "VERIFIED_WITH_LIMITATIONS",
+    "0.4": "VERIFIED_WITH_LIMITATIONS",
+    "0.5": "VERIFIED_WITH_LIMITATIONS",
+    "0.6": "VERIFIED_WITH_LIMITATIONS",
+    "0.7": "NEEDS_CORRECTION"
+  },
+  "official_backend_brain_statuses_untouched": {
+    "0.1": "DONE",
+    "0.2": "DONE",
+    "0.3": "DONE",
+    "0.4": "DONE",
+    "0.5": "DONE",
+    "0.6": "DONE",
+    "0.7": "BLOCKED",
+    "phase_0_overall": "BLOCKED"
+  },
+  "issue_counts_by_severity": {
+    "CRITICAL": 0,
+    "HIGH": 3,
+    "MEDIUM": 6,
+    "LOW": 2,
+    "INFORMATIONAL": 1,
+    "total": 12
+  },
+  "issue_ids": [
+    "AUD-001",
+    "AUD-002",
+    "AUD-003",
+    "AUD-004",
+    "AUD-005",
+    "AUD-006",
+    "AUD-007",
+    "AUD-008",
+    "AUD-009",
+    "AUD-010",
+    "AUD-011",
+    "AUD-012"
+  ],
+  "test_results": {
+    "pytest_default_c_temp": {
+      "exit_code": 1,
+      "collected": 10,
+      "passed": 9,
+      "failed": 1,
+      "skipped": 0,
+      "failure_reason": "OSError: [Errno 28] No space left on device on C:\\ (0.02 GB free) during test_matched_samples_are_deterministic_and_trace_to_raw_sources",
+      "duration_seconds": 9.69
+    },
+    "pytest_isolated_d_basetemp": {
+      "exit_code": 0,
+      "collected": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 0,
+      "duration_seconds": 36.53
+    },
+    "pipeline_scripts_isolated_temp_runs": {
+      "inspect_phase0_samples.py": { "exit_code": 0 },
+      "check_time_alignment.py": { "exit_code": 0 },
+      "check_spatial_alignment.py": { "exit_code": 0 },
+      "generate_matched_samples.py": { "exit_code": 0 }
+    },
+    "determinism_sha256_match": {
+      "matched_cases_csv": "fa86f7920a3015328d99710d18ec5cf774f8a52d126045bc74a53754906deaa1",
+      "matched_events_summary_csv": "62f9775961adba3aec4aa5c5da9f68d49f1140c0b5b40ed67ffbd25eb26676a8",
+      "excluded_cases_csv": "ea6da9a960e529e2c69bf7ad7fbca005691d117cd34e75c9682fcaa40b4a7c7b",
+      "all_match_repo_artifacts": true
+    }
+  },
+  "data_inventory_audit": {
+    "manifest_entries": 47,
+    "manifest_unique_files": 46,
+    "manifest_duplicate_file": "data\\raw\\phase0_samples\\gefsv12_reforecast\\Days_1-10__apcp_sfc_2019070900_c00.grib2.idx",
+    "manifest_unique_bytes": 252168389,
+    "disk_raw_file_count": 47,
+    "untracked_raw_file": "data\\raw\\phase0_samples\\gefsv12_reforecast\\Days_1-10__apcp_sfc_2019070900_c00.grib2.5b7b6.idx",
+    "matched_cases_rows": 59568,
+    "unique_issue_cycles": 3,
+    "unique_lead_days": 4,
+    "unique_events": 12,
+    "unique_imd_dates": 6,
+    "valid_grid_cells_per_event": 4964,
+    "worst_6h_minus_3h_diff_all_23_grib2_mm": -0.1
+  },
+  "evidence_references": [
+    "audit/phase_00_independent_verification/PHASE_0_INDEPENDENT_AUDIT_REPORT.md",
+    "audit/phase_00_independent_verification/SUBPHASE_VERIFICATION_MATRIX.md",
+    "audit/phase_00_independent_verification/ISSUE_REGISTER.md",
+    "audit/phase_00_independent_verification/SCIENTIFIC_VALIDATION_REPORT.md",
+    "audit/phase_00_independent_verification/TEST_AND_REPRODUCIBILITY_REPORT.md",
+    "audit/phase_00_independent_verification/RECOMMENDED_MODIFICATION_PLAN.md",
+    "data/reports/phase0/access_manifest.json",
+    "data/reports/phase0/structure_inspection_summary.json",
+    "data/reports/phase0/time_alignment_report.json",
+    "data/reports/phase0/spatial_alignment_report.json",
+    "data/reports/phase0/matched_samples_dq_summary.json"
+  ],
+  "unresolved_decisions": [
+    "C1: Forecast archive & ensemble member scope (GEFSv12 Reforecast 2000-2019 5/11 members vs Operational GEFSv12 2020-present 31 members)",
+    "C2: Formal Lead Days 1-9 (003-219h) horizon cap for IMD verification",
+    "C3: Spatial unit (India 0.25deg grid cells vs Indian basin polygon vs transboundary basin + GPM IMERG with Earthdata credentials)",
+    "C4: Approved P(BUST) error threshold (tau) and target definition",
+    "C5: IMD data governance, non-redistribution compliance, and derived summary clearance"
+  ],
+  "phase_0_approval_readiness": {
+    "technically_verified": true,
+    "scientifically_feasible": true,
+    "ready_for_project_owner_approval": false,
+    "blocking_issues": [
+      "AUD-001",
+      "AUD-002",
+      "AUD-003",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ]
+  },
+  "phase_1_authorization": "NOT AUTHORIZED"
+}

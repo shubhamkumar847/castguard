@@ -1,0 +1,184 @@
+{
+  "audit_metadata": {
+    "audit_date": "2026-12-02",
+    "audit_timestamp_local": "2026-12-02T16:07:00+05:30",
+    "workspace_root": "D:\\Jalpaiguri Hackathon",
+    "audit_mode": "STRICT_READ_ONLY",
+    "overall_verdict": "BLOCKED",
+    "phase_0_audit_verdict": "NEEDS_CORRECTION"
+  },
+  "authorization_status": {
+    "phase_0_human_approval": "PENDING_BLOCKED",
+    "phase_1_authorization": "NOT_AUTHORIZED",
+    "phase_2_authorization": "NOT_AUTHORIZED"
+  },
+  "workspace_inventory": {
+    "pre_audit_non_venv_directories": 19,
+    "pre_audit_non_venv_files": 83,
+    "raw_sample_files_on_disk": 47,
+    "raw_sample_bytes_on_disk": 252177001,
+    "manifest_entries": 47,
+    "manifest_unique_files": 46,
+    "manifest_unique_bytes": 252168389,
+    "untracked_raw_files": [
+      "data/raw/phase0_samples/gefsv12_reforecast/Days_1-10__apcp_sfc_2019070900_c00.grib2.5b7b6.idx"
+    ],
+    "git_initialized": false,
+    "dependency_manifest_present": false,
+    "approved_master_plan_present": false,
+    "approved_backend_roadmap_present": false,
+    "phase_1_source_files": 0,
+    "phase_2_ml_files": 0,
+    "frontend_files": 0
+  },
+  "phase_completion": {
+    "formula": "(Verified Complete Tasks / Total Approved Tasks) * 100",
+    "phase_0": {
+      "total_tasks": 7,
+      "verified_complete": 0,
+      "partially_complete": 6,
+      "implemented_not_verified": 0,
+      "failed": 0,
+      "blocked": 1,
+      "not_started": 0,
+      "verified_completion_percent": 0.0,
+      "subphases": {
+        "0.1": "PARTIALLY_COMPLETE",
+        "0.2": "PARTIALLY_COMPLETE",
+        "0.3": "PARTIALLY_COMPLETE",
+        "0.4": "PARTIALLY_COMPLETE",
+        "0.5": "PARTIALLY_COMPLETE",
+        "0.6": "PARTIALLY_COMPLETE",
+        "0.7": "BLOCKED"
+      }
+    },
+    "phase_1": {
+      "total_approved_tasks": null,
+      "prompt_referenced_subphases": 10,
+      "verified_complete": 0,
+      "partially_complete": 0,
+      "implemented_not_verified": 0,
+      "failed": 0,
+      "blocked": 10,
+      "not_started": 10,
+      "verified_completion_percent": "NOT_CALCULABLE"
+    },
+    "phase_2_and_later": {
+      "status": "NOT_STARTED",
+      "verified_completion_percent": "NOT_CALCULABLE"
+    },
+    "overall_project_verified_completion_percent": "NOT_CALCULABLE"
+  },
+  "issue_summary": {
+    "total_issues": 16,
+    "prior_issues_reverified": 12,
+    "prior_issues_resolved": 0,
+    "prior_issues_unresolved": 12,
+    "new_issues_discovered": 4,
+    "counts_by_severity": {
+      "CRITICAL": 0,
+      "HIGH": 4,
+      "MEDIUM": 7,
+      "LOW": 4,
+      "INFORMATIONAL": 1
+    },
+    "high_blocking_issues": [
+      "AUD-001",
+      "AUD-002",
+      "AUD-003",
+      "AUD-013"
+    ],
+    "new_issue_ids": [
+      "AUD-013",
+      "AUD-014",
+      "AUD-015",
+      "AUD-016"
+    ],
+    "all_issue_ids": [
+      "AUD-001",
+      "AUD-002",
+      "AUD-003",
+      "AUD-004",
+      "AUD-005",
+      "AUD-006",
+      "AUD-007",
+      "AUD-008",
+      "AUD-009",
+      "AUD-010",
+      "AUD-011",
+      "AUD-012",
+      "AUD-013",
+      "AUD-014",
+      "AUD-015",
+      "AUD-016"
+    ],
+    "pending_project_owner_decisions": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ]
+  },
+  "verification_and_test_results": {
+    "pip_check_exit_code": 0,
+    "git_status_exit_code": 128,
+    "ast_parse_files_checked": 8,
+    "ast_parse_failures": 0,
+    "pytest_isolated_scratch_basetemp": {
+      "exit_code": 0,
+      "collected": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 33.92
+    },
+    "pytest_default_temp_host_c_9p54gb_free": {
+      "exit_code": 0,
+      "collected": 10,
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 67.43,
+      "aud_001_code_fixed": false
+    },
+    "reproducibility_isolated_scripts": {
+      "inspect_phase0_samples.py": { "exit_code": 0, "json_semantic_match": true },
+      "check_time_alignment.py": { "exit_code": 0, "json_semantic_match": true },
+      "check_spatial_alignment.py": { "exit_code": 0, "json_semantic_match": true },
+      "generate_matched_samples.py": {
+        "exit_code": 0,
+        "json_semantic_match": true,
+        "csv_sha256_exact_match": {
+          "matched_cases.csv": "fa86f7920a3015328d99710d18ec5cf774f8a52d126045bc74a53754906deaa1",
+          "matched_events_summary.csv": "62f9775961adba3aec4aa5c5da9f68d49f1140c0b5b40ed67ffbd25eb26676a8",
+          "excluded_cases.csv": "ea6da9a960e529e2c69bf7ad7fbca005691d117cd34e75c9682fcaa40b4a7c7b"
+        }
+      }
+    },
+    "independent_raw_traceability_audit": {
+      "manifest_sha256_mismatches": 0,
+      "grib2_files_readable": 23,
+      "grib2_corrupt_or_missing_values": 0,
+      "matched_rows": 59568,
+      "member_cell_forecast_values_checked": 297840,
+      "max_forecast_diff_vs_raw_grib2_mm": 0.0,
+      "max_obs_diff_vs_raw_netcdf_mm": 0.00005,
+      "worst_neg_6h_minus_3h_all_23_gribs_mm": -0.1,
+      "india_valid_quantization_clamp_events": 9561,
+      "india_valid_worst_preclamp_diff_mm": -0.09
+    }
+  },
+  "required_deliverables": [
+    "audit/comprehensive_project_verification/COMPREHENSIVE_PROJECT_AUDIT_REPORT.md",
+    "audit/comprehensive_project_verification/PROJECT_INVENTORY_AND_CHANGE_REPORT.md",
+    "audit/comprehensive_project_verification/PHASE_WISE_COMPLETION_MATRIX.md",
+    "audit/comprehensive_project_verification/TECHNICAL_DEFECT_AND_BUG_REGISTER.md",
+    "audit/comprehensive_project_verification/SCIENTIFIC_AND_DATA_VALIDATION_REPORT.md",
+    "audit/comprehensive_project_verification/TEST_AND_REPRODUCIBILITY_REPORT.md",
+    "audit/comprehensive_project_verification/ARCHITECTURE_AND_INTEGRATION_AUDIT.md",
+    "audit/comprehensive_project_verification/DOCUMENTATION_AND_GOVERNANCE_AUDIT.md",
+    "audit/comprehensive_project_verification/PRIORITIZED_REMEDIATION_ROADMAP.md",
+    "audit/comprehensive_project_verification/PROJECT_VERIFICATION_SUMMARY.json"
+  ]
+}

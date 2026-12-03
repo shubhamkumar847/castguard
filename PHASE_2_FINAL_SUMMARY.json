@@ -1,0 +1,115 @@
+{
+  "project": "CASTGUARD",
+  "phase": "Phase 2 — MVP Scientific Contract & System Decisions",
+  "subphases": {
+    "2.1": "BLOCKED",
+    "2.2": "DONE",
+    "2.3": "DONE",
+    "2.4": "BLOCKED",
+    "2.5": "BLOCKED",
+    "2.6": "BLOCKED",
+    "2.7": "BLOCKED",
+    "2.8": "DONE",
+    "2.9": "BLOCKED",
+    "2.10": "DONE",
+    "2.11": "BLOCKED"
+  },
+  "date": "2026-12-02",
+  "verdict": "PHASE_2_COMPLETE_WITH_OPEN_DECISIONS",
+  "phase_3_ready": false,
+  "phase_3_authorized": true,
+  "phase_3_execution_mode": "CONTROLLED_PARALLEL_WORKABILITY_GATED",
+  "phase_3_readiness_verdict": "PARTIAL_SAFE_FOUNDATIONS_ACTIVE_DEPENDENT_SUBPHASES_BLOCKED",
+  "approved_project_owner_decisions": [
+    {
+      "id": "C1",
+      "decision": "Forecast Archive & Ensemble Members",
+      "selected_option": "A",
+      "status": "APPROVED_BY_PROJECT_OWNER",
+      "selected_baseline": "GEFSv12 Reforecast, 2000-2019, 00 UTC, 5 members (c00, p01..p04)",
+      "ensemble_integrity_constraints": [
+        "5-member Reforecast must not be silently mixed with 31-member Operational GEFS",
+        "Any future Operational GEFS integration must be separately identified and stratified",
+        "Ensemble size and forecast product identity must be retained in provenance and dataset metadata",
+        "Probability calibration must be evaluated separately if a different ensemble product is introduced"
+      ]
+    },
+    {
+      "id": "C2",
+      "decision": "Lead Horizon Cap",
+      "selected_option": "A",
+      "status": "APPROVED_BY_PROJECT_OWNER",
+      "approved_contract": {
+        "lead_days": "1-9 (003-219h)",
+        "temporal_matching": "Exact 03:00-03:00 UTC",
+        "matching_policy": "Lossless",
+        "beyond_day_9_and_10_16_hybrid": "OUT_OF_SCOPE_NOT_SELECTED"
+      }
+    },
+    {
+      "id": "C3",
+      "decision": "Spatial Domain & Basins",
+      "selected_option": "A",
+      "status": "APPROVED_BY_PROJECT_OWNER",
+      "approved_contract": {
+        "geographic_domain": "Indian mainland",
+        "grid_cells": 4964,
+        "resolution_deg": 0.25,
+        "mvp_scope": "Indian mainland grid-cell evaluation",
+        "basin_polygon_required": false,
+        "transboundary_and_gpm_imerg_earthdata": "OUT_OF_SCOPE_NOT_SELECTED",
+        "preserved_imd_masking_limitation": "32.1%-49.9% masked in northern/NE boxes; multi-year 2000-2019 mask invariance and per-cell validity flagged for Phase 3 QA"
+      }
+    }
+  ],
+  "open_project_owner_decisions": [
+    {
+      "id": "C4",
+      "topic": "Bust target definition and approved threshold tau",
+      "status": "OPEN",
+      "recommended_option": "Option A or Option C frozen with domain review prior to viewing Phase 3 test residuals"
+    },
+    {
+      "id": "C5",
+      "topic": "IMD data governance and derived summary clearance",
+      "status": "OPEN",
+      "recommended_option": "Option A (strict internal research lock in .gitignore until formal clearance or dsp.imdpune.gov.in licensing)"
+    }
+  ],
+  "missing_external_planning_docs_aud013": [
+    "CASTGUARD_Revised_Master_Plan_v2.md",
+    "CASTGUARD_Final_Backend_Phase_Subphase_Roadmap_v1.md"
+  ],
+  "scientific_invariants_verified": {
+    "p_bust_is_not_flood_probability": true,
+    "no_weather_forecast_generation": true,
+    "no_flood_warnings_or_evacuation_or_safety_claims": true,
+    "approved_trust_wording": "NO ELEVATED BUST SIGNAL",
+    "issue_time_causality_enforced": true,
+    "phase0_sample_correlated_warning_preserved": "59568 rows = 12 events / 3 cycles / 6 overlapping IMD dates / 1 July 2019 spell"
+  },
+  "preserved_baseline_checks": {
+    "combined_pytest_total": 57,
+    "phase0_passed": 23,
+    "phase1_passed": 20,
+    "phase3_safe_foundation_passed": 14,
+    "pip_check_rc": 0
+  },
+  "deliverables": {
+    "subphase_docs_dir": "backend/docs/phase_02_scientific_contract",
+    "subphase_doc_count": 11,
+    "architecture_diagrams_dir": "docs/architecture",
+    "architecture_diagram_count": 3,
+    "root_reports": [
+      "PHASE_2_MASTER_ROADMAP.md",
+      "PHASE_2_IMPLEMENTATION_REPORT.md",
+      "PHASE_2_SCIENTIFIC_CONTRACT.md",
+      "PHASE_2_ARCHITECTURE_REPORT.md",
+      "PHASE_2_PROJECT_OWNER_DECISION_REGISTER.md",
+      "PHASE_2_DEPENDENCY_MATRIX.md",
+      "PHASE_2_PHASE3_READINESS_REPORT.md",
+      "PHASE_2_FINAL_VERIFICATION_MATRIX.md",
+      "PHASE_2_FINAL_SUMMARY.json"
+    ]
+  }
+}

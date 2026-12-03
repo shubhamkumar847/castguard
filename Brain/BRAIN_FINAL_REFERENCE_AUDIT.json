@@ -1,0 +1,274 @@
+{
+  "audit_version": "brain_final_reference_audit_v1",
+  "audit_timestamp_utc": "2026-12-03T01:25:08+05:30",
+  "master_index_verified": {
+    "canonical_path": "Brain/00_MASTER_INDEX/backend_brain.md",
+    "single_canonical_index": true,
+    "broken_links": 0,
+    "contains_phase0_to_4_c1_to_c5_aud013_handoffs": true
+  },
+  "single_unresolved_markdown_link": {
+    "source_file": "Brain/01_PROJECT_FOUNDATION/PHASE_1/inventory/PHASE_1_PRE_EXECUTION_INVENTORY.md",
+    "line": 18,
+    "original_uri": "file:///D:/Jalpaiguri%20Hackathon/backend/docs",
+    "target_exists": false,
+    "target_kind": "Historical parent directory (pre-Phase 1 snapshot from 2026-12-02 15:55 IST)",
+    "disposition": "RETAINED_AS_HISTORICAL_UNRESOLVED_SPLIT_DIRECTORY",
+    "reason": "Original backend/docs later held phase_00_data_feasibility, phase_01_backend_foundation, and phase_02_scientific_contract, which were cleanly split across Brain/01_PROJECT_FOUNDATION/PHASE_0/subphases, Brain/01_PROJECT_FOUNDATION/PHASE_1/subphases, and Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/scientific_contract. Mapping a single directory URI would invent an incomplete destination."
+  },
+  "historical_json_references_count": 27,
+  "historical_json_references": [
+    {
+      "json_file": "PHASE_1_FINAL_SUMMARY.json",
+      "field_path": "deliverables.root_reports[0]",
+      "original_value": "PHASE_1_IMPLEMENTATION_REPORT.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/01_PROJECT_FOUNDATION/PHASE_1/implementation/PHASE_1_IMPLEMENTATION_REPORT.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "PHASE_1_FINAL_SUMMARY.json",
+      "field_path": "deliverables.root_reports[1]",
+      "original_value": "PHASE_1_TEST_REPORT.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/01_PROJECT_FOUNDATION/PHASE_1/reports/PHASE_1_TEST_REPORT.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "PHASE_1_FINAL_SUMMARY.json",
+      "field_path": "deliverables.root_reports[2]",
+      "original_value": "PHASE_1_CHANGELOG.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/01_PROJECT_FOUNDATION/PHASE_1/changelogs/PHASE_1_CHANGELOG.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "PHASE_1_FINAL_SUMMARY.json",
+      "field_path": "deliverables.root_reports[3]",
+      "original_value": "PHASE_1_VERIFICATION_MATRIX.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/01_PROJECT_FOUNDATION/PHASE_1/verification/PHASE_1_VERIFICATION_MATRIX.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "PHASE_2_FINAL_SUMMARY.json",
+      "field_path": "deliverables.root_reports[0]",
+      "original_value": "PHASE_2_MASTER_ROADMAP.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/reports/PHASE_2_MASTER_ROADMAP.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "PHASE_2_FINAL_SUMMARY.json",
+      "field_path": "deliverables.root_reports[1]",
+      "original_value": "PHASE_2_IMPLEMENTATION_REPORT.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/reports/PHASE_2_IMPLEMENTATION_REPORT.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "PHASE_2_FINAL_SUMMARY.json",
+      "field_path": "deliverables.root_reports[2]",
+      "original_value": "PHASE_2_SCIENTIFIC_CONTRACT.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/scientific_contract/PHASE_2_SCIENTIFIC_CONTRACT.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "PHASE_2_FINAL_SUMMARY.json",
+      "field_path": "deliverables.root_reports[3]",
+      "original_value": "PHASE_2_ARCHITECTURE_REPORT.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/architecture/PHASE_2_ARCHITECTURE_REPORT.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "PHASE_2_FINAL_SUMMARY.json",
+      "field_path": "deliverables.root_reports[4]",
+      "original_value": "PHASE_2_PROJECT_OWNER_DECISION_REGISTER.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/decisions/PHASE_2_PROJECT_OWNER_DECISION_REGISTER.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "PHASE_2_FINAL_SUMMARY.json",
+      "field_path": "deliverables.root_reports[5]",
+      "original_value": "PHASE_2_DEPENDENCY_MATRIX.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/dependency_matrices/PHASE_2_DEPENDENCY_MATRIX.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "PHASE_2_FINAL_SUMMARY.json",
+      "field_path": "deliverables.root_reports[6]",
+      "original_value": "PHASE_2_PHASE3_READINESS_REPORT.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/approvals/PHASE_2_PHASE3_READINESS_REPORT.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "PHASE_2_FINAL_SUMMARY.json",
+      "field_path": "deliverables.root_reports[7]",
+      "original_value": "PHASE_2_FINAL_VERIFICATION_MATRIX.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/reports/PHASE_2_FINAL_VERIFICATION_MATRIX.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "audit/phase_00_independent_verification/PHASE_0_AUDIT_SUMMARY.json",
+      "field_path": "evidence_references[0]",
+      "original_value": "audit/phase_00_independent_verification/PHASE_0_INDEPENDENT_AUDIT_REPORT.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/06_ARCHIVE/historical_reports/phase_00_independent_verification/PHASE_0_INDEPENDENT_AUDIT_REPORT.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "audit/phase_00_independent_verification/PHASE_0_AUDIT_SUMMARY.json",
+      "field_path": "evidence_references[1]",
+      "original_value": "audit/phase_00_independent_verification/SUBPHASE_VERIFICATION_MATRIX.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/06_ARCHIVE/historical_reports/phase_00_independent_verification/SUBPHASE_VERIFICATION_MATRIX.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "audit/phase_00_independent_verification/PHASE_0_AUDIT_SUMMARY.json",
+      "field_path": "evidence_references[2]",
+      "original_value": "audit/phase_00_independent_verification/ISSUE_REGISTER.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/06_ARCHIVE/historical_reports/phase_00_independent_verification/ISSUE_REGISTER.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "audit/phase_00_independent_verification/PHASE_0_AUDIT_SUMMARY.json",
+      "field_path": "evidence_references[3]",
+      "original_value": "audit/phase_00_independent_verification/SCIENTIFIC_VALIDATION_REPORT.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/06_ARCHIVE/historical_reports/phase_00_independent_verification/SCIENTIFIC_VALIDATION_REPORT.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "audit/phase_00_independent_verification/PHASE_0_AUDIT_SUMMARY.json",
+      "field_path": "evidence_references[4]",
+      "original_value": "audit/phase_00_independent_verification/TEST_AND_REPRODUCIBILITY_REPORT.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/06_ARCHIVE/historical_reports/phase_00_independent_verification/TEST_AND_REPRODUCIBILITY_REPORT.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "audit/phase_00_independent_verification/PHASE_0_AUDIT_SUMMARY.json",
+      "field_path": "evidence_references[5]",
+      "original_value": "audit/phase_00_independent_verification/RECOMMENDED_MODIFICATION_PLAN.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/06_ARCHIVE/historical_reports/phase_00_independent_verification/RECOMMENDED_MODIFICATION_PLAN.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "audit/comprehensive_project_verification/PROJECT_VERIFICATION_SUMMARY.json",
+      "field_path": "required_deliverables[0]",
+      "original_value": "audit/comprehensive_project_verification/COMPREHENSIVE_PROJECT_AUDIT_REPORT.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/05_CROSS_PHASE_DOCUMENTATION/project_wide_reports/COMPREHENSIVE_PROJECT_AUDIT_REPORT.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "audit/comprehensive_project_verification/PROJECT_VERIFICATION_SUMMARY.json",
+      "field_path": "required_deliverables[1]",
+      "original_value": "audit/comprehensive_project_verification/PROJECT_INVENTORY_AND_CHANGE_REPORT.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/05_CROSS_PHASE_DOCUMENTATION/project_wide_reports/PROJECT_INVENTORY_AND_CHANGE_REPORT.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "audit/comprehensive_project_verification/PROJECT_VERIFICATION_SUMMARY.json",
+      "field_path": "required_deliverables[2]",
+      "original_value": "audit/comprehensive_project_verification/PHASE_WISE_COMPLETION_MATRIX.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/05_CROSS_PHASE_DOCUMENTATION/verification_matrices/PHASE_WISE_COMPLETION_MATRIX.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "audit/comprehensive_project_verification/PROJECT_VERIFICATION_SUMMARY.json",
+      "field_path": "required_deliverables[3]",
+      "original_value": "audit/comprehensive_project_verification/TECHNICAL_DEFECT_AND_BUG_REGISTER.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/05_CROSS_PHASE_DOCUMENTATION/issue_registers/TECHNICAL_DEFECT_AND_BUG_REGISTER.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "audit/comprehensive_project_verification/PROJECT_VERIFICATION_SUMMARY.json",
+      "field_path": "required_deliverables[4]",
+      "original_value": "audit/comprehensive_project_verification/SCIENTIFIC_AND_DATA_VALIDATION_REPORT.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/05_CROSS_PHASE_DOCUMENTATION/project_wide_reports/SCIENTIFIC_AND_DATA_VALIDATION_REPORT.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "audit/comprehensive_project_verification/PROJECT_VERIFICATION_SUMMARY.json",
+      "field_path": "required_deliverables[5]",
+      "original_value": "audit/comprehensive_project_verification/TEST_AND_REPRODUCIBILITY_REPORT.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/05_CROSS_PHASE_DOCUMENTATION/project_wide_reports/TEST_AND_REPRODUCIBILITY_REPORT.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "audit/comprehensive_project_verification/PROJECT_VERIFICATION_SUMMARY.json",
+      "field_path": "required_deliverables[6]",
+      "original_value": "audit/comprehensive_project_verification/ARCHITECTURE_AND_INTEGRATION_AUDIT.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/05_CROSS_PHASE_DOCUMENTATION/project_wide_reports/ARCHITECTURE_AND_INTEGRATION_AUDIT.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "audit/comprehensive_project_verification/PROJECT_VERIFICATION_SUMMARY.json",
+      "field_path": "required_deliverables[7]",
+      "original_value": "audit/comprehensive_project_verification/DOCUMENTATION_AND_GOVERNANCE_AUDIT.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/05_CROSS_PHASE_DOCUMENTATION/governance/DOCUMENTATION_AND_GOVERNANCE_AUDIT.md",
+      "target_exists_in_brain": true
+    },
+    {
+      "json_file": "audit/comprehensive_project_verification/PROJECT_VERIFICATION_SUMMARY.json",
+      "field_path": "required_deliverables[8]",
+      "original_value": "audit/comprehensive_project_verification/PRIORITIZED_REMEDIATION_ROADMAP.md",
+      "classification": "Historical provenance",
+      "active_runtime_dependency": false,
+      "resolved_brain_target": "Brain/05_CROSS_PHASE_DOCUMENTATION/project_wide_reports/PRIORITIZED_REMEDIATION_ROADMAP.md",
+      "target_exists_in_brain": true
+    }
+  ],
+  "integrity_summary": {
+    "relocated_md_files": 114,
+    "missing_relocated_md_files": 0,
+    "repaired_links_total_verified": 1196,
+    "final_broken_markdown_links": 1,
+    "python_files_moved": 0,
+    "datasets_or_manifests_moved": 0,
+    "dotenv_present": false
+  }
+}

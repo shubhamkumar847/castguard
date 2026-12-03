@@ -1,0 +1,106 @@
+{
+  "handoff_version": "4.6_part1_handoff_v1",
+  "generated_utc": "2026-12-02T19:23:37.715668+00:00",
+  "handoff_status": "READY_FOR_OWNER_REVIEW_C4_C5_GATED",
+  "part2_authorized_to_start": false,
+  "authorization_rule": "Part 2 (4.7-4.15) blocked pending Project Owner review & formal C4 approval for production labels.",
+  "target_contract": {
+    "target_version": "4.1_target_spec_v1",
+    "formula_id": "T1",
+    "equation": "Y_T1 = I(|F - O| > tau), symmetric magnitude exceedance in mm/day",
+    "c4_approved_by_owner": false,
+    "is_synthetic_non_production": false,
+    "units": "mm/day",
+    "spatial_aggregation": "cell_025deg_india_mainland",
+    "temporal_matching": "03:00-03:00_UTC_lossless",
+    "incomplete_obs_policy": "exclude_with_reason_code",
+    "config_digest": "b3b302566510743b4f94c2282e2286b9c4b7f7cffeadd7c3b0961fb1ec1970e1"
+  },
+  "error_contract": {
+    "error_engine_version": "4.2_error_engine_v1",
+    "formula": "signed_error_mm = fcst_ens_mean_mm - obs_imd_mm; abs_error_mm = |F - O|; underprediction_excess_mm = O - F",
+    "sign_convention": "signed_error_mm = F_ens_mean - O_imd; positive=overprediction, negative=underprediction",
+    "units": "mm/day",
+    "spatial_temporal_matching": "0.25-deg Indian mainland cells (129x135) on exact 03:00-03:00 UTC lossless Leads 1-9"
+  },
+  "threshold_contract": {
+    "threshold_version": "4.3_threshold_config_v1",
+    "c4_approved_by_owner": false,
+    "status": "BLOCKED_C4_OPEN",
+    "tau_mm": null,
+    "units": "mm/day",
+    "boundary_rule": "strict_greater_than",
+    "category_labels": {
+      "0": "NON_BUST",
+      "1": "BUST"
+    }
+  },
+  "label_schema": {
+    "schema_version": "4.4_label_schema_v1",
+    "primary_keys": [
+      "event_id",
+      "cell_index"
+    ],
+    "fields": {
+      "event_id": "string",
+      "cell_index": "integer (0..17414)",
+      "issue_time_utc": "ISO-8601 UTC datetime (00Z only)",
+      "lead_day": "integer (1..9)",
+      "formula_id": "enum(T1, T2, T3b)",
+      "tau_mm": "float > 0.0 mm/day",
+      "y_bust": "integer enum(0, 1)",
+      "y_bust_under": "nullable integer enum(0, 1) (T3b only)",
+      "config_digest": "sha256 hex"
+    }
+  },
+  "version_manifest": {
+    "manifest_schema_version": "4.6_version_manifest_v1",
+    "generated_utc": "2026-12-03T00:00:00Z",
+    "target_version": "4.1_target_spec_v1",
+    "error_engine_version": "4.2_error_engine_v1",
+    "threshold_config_version": "4.3_threshold_config_v1",
+    "label_engine_version": "4.4_label_pipeline_v1",
+    "label_schema_version": "4.4_label_schema_v1",
+    "input_dataset_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "output_labels_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "processing_config_digest": "fc931bfeef877067c0f83e8911ed4e9691383ecb66bcb6ef44eb73510787f7f2",
+    "c4_approved_by_owner": false,
+    "is_synthetic_non_production": false,
+    "compatible_part2_contract_versions": [
+      "4.7_feature_schema_v1"
+    ],
+    "change_notes": [
+      "C4_OPEN: Template baseline awaiting Project Owner approval"
+    ],
+    "manifest_sha256": "f12861baa21252c1be29ec6dec30cd026ff2fc66ca0863f3743dcf31e472f9c0"
+  },
+  "dataset_provenance": {
+    "phase0_sample_manifest": "data/reports/phase0/access_manifest.json",
+    "production_multiyear_2000_2019_status": "BLOCKED_C5_OPEN",
+    "synthetic_verification_run": null
+  },
+  "validation_evidence": {
+    "synthetic_pipeline_validation": null,
+    "hand_calculated_error_cases": []
+  },
+  "compatibility_contract": {
+    "shared_join_keys": [
+      "event_id",
+      "cell_index",
+      "issue_time_utc",
+      "lead_day"
+    ],
+    "forbidden_feature_fields": [
+      "y_bust",
+      "y_bust_under",
+      "obs_imd_mm",
+      "abs_error_mm",
+      "signed_error_mm"
+    ]
+  },
+  "known_limitations": [
+    "C4 remains OPEN: No production BUST target formula or numeric tau threshold is frozen.",
+    "C5 remains OPEN: Restricted multi-year 2000-2019 IMD bulk ingestion & derived data persistence remain blocked.",
+    "AUD-013 remains UNRESOLVED."
+  ]
+}

@@ -1,0 +1,1161 @@
+{
+  "mapping_version": "brain_reorg_v1",
+  "total_files_moved": 114,
+  "total_links_repaired": 488,
+  "files_with_repaired_links": 59,
+  "unresolved_markdown_links": [
+    [
+      "Brain/01_PROJECT_FOUNDATION/PHASE_1/inventory/PHASE_1_PRE_EXECUTION_INVENTORY.md",
+      "D:/Jalpaiguri%20Hackathon/backend/docs"
+    ]
+  ],
+  "files_kept_in_original_locations": [
+    "BRAIN_REORGANIZATION_PRE_EXECUTION_AUDIT.md",
+    "All *.json manifests & summaries (PHASE_0/1/2/4 & audit/*.json)",
+    "All Python modules & tests under backend/",
+    "All data artifacts under data/",
+    "CASTGUARD_HexArk_v2  final 2026.pdf, .env.example, .gitignore, requirements.txt"
+  ],
+  "relocations": [
+    {
+      "source_rel": "audit/comprehensive_project_verification/ARCHITECTURE_AND_INTEGRATION_AUDIT.md",
+      "filename": "ARCHITECTURE_AND_INTEGRATION_AUDIT.md",
+      "phase": "Cross-Phase",
+      "category": "Project-Wide Audit Report",
+      "dest_rel": "Brain/05_CROSS_PHASE_DOCUMENTATION/project_wide_reports/ARCHITECTURE_AND_INTEGRATION_AUDIT.md",
+      "sha256": "bdccb977c6e51bb66688da7f574123152df98507f466d6524ed1b882b97b1182",
+      "post_move_sha256": "bdccb977c6e51bb66688da7f574123152df98507f466d6524ed1b882b97b1182",
+      "links_repaired_in_file": 1
+    },
+    {
+      "source_rel": "audit/comprehensive_project_verification/COMPREHENSIVE_PROJECT_AUDIT_REPORT.md",
+      "filename": "COMPREHENSIVE_PROJECT_AUDIT_REPORT.md",
+      "phase": "Cross-Phase",
+      "category": "Project-Wide Audit Report",
+      "dest_rel": "Brain/05_CROSS_PHASE_DOCUMENTATION/project_wide_reports/COMPREHENSIVE_PROJECT_AUDIT_REPORT.md",
+      "sha256": "caa68da70b80e757a913db46d3bee20ef8ea2fbeddd674b97fdc0050a43293df",
+      "post_move_sha256": "caa68da70b80e757a913db46d3bee20ef8ea2fbeddd674b97fdc0050a43293df",
+      "links_repaired_in_file": 8
+    },
+    {
+      "source_rel": "audit/comprehensive_project_verification/DOCUMENTATION_AND_GOVERNANCE_AUDIT.md",
+      "filename": "DOCUMENTATION_AND_GOVERNANCE_AUDIT.md",
+      "phase": "Cross-Phase",
+      "category": "Governance Audit",
+      "dest_rel": "Brain/05_CROSS_PHASE_DOCUMENTATION/governance/DOCUMENTATION_AND_GOVERNANCE_AUDIT.md",
+      "sha256": "8018d59c9d5e79efca29a27f944287fc5563b17411503aabde1caf25c97e29ce",
+      "post_move_sha256": "8018d59c9d5e79efca29a27f944287fc5563b17411503aabde1caf25c97e29ce",
+      "links_repaired_in_file": 10
+    },
+    {
+      "source_rel": "audit/comprehensive_project_verification/PHASE_WISE_COMPLETION_MATRIX.md",
+      "filename": "PHASE_WISE_COMPLETION_MATRIX.md",
+      "phase": "Cross-Phase",
+      "category": "Verification Matrix",
+      "dest_rel": "Brain/05_CROSS_PHASE_DOCUMENTATION/verification_matrices/PHASE_WISE_COMPLETION_MATRIX.md",
+      "sha256": "bc0f3f8dfebe7d5f645e2835cbb5105e315e1727f69ec4be89c7d1a53342cadd",
+      "post_move_sha256": "bc0f3f8dfebe7d5f645e2835cbb5105e315e1727f69ec4be89c7d1a53342cadd",
+      "links_repaired_in_file": 6
+    },
+    {
+      "source_rel": "audit/comprehensive_project_verification/PRIORITIZED_REMEDIATION_ROADMAP.md",
+      "filename": "PRIORITIZED_REMEDIATION_ROADMAP.md",
+      "phase": "Cross-Phase",
+      "category": "Project-Wide Audit Report",
+      "dest_rel": "Brain/05_CROSS_PHASE_DOCUMENTATION/project_wide_reports/PRIORITIZED_REMEDIATION_ROADMAP.md",
+      "sha256": "fda3003f2d2696476c25780d1a40a84ff1eee48ce99997a0605779eaa6eaf396",
+      "post_move_sha256": "fda3003f2d2696476c25780d1a40a84ff1eee48ce99997a0605779eaa6eaf396",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "audit/comprehensive_project_verification/PROJECT_INVENTORY_AND_CHANGE_REPORT.md",
+      "filename": "PROJECT_INVENTORY_AND_CHANGE_REPORT.md",
+      "phase": "Cross-Phase",
+      "category": "Project-Wide Audit Report",
+      "dest_rel": "Brain/05_CROSS_PHASE_DOCUMENTATION/project_wide_reports/PROJECT_INVENTORY_AND_CHANGE_REPORT.md",
+      "sha256": "ccde19365fabc68a408b53d2d426fb2795d59ed545802f8560bc30f94c2855d5",
+      "post_move_sha256": "ccde19365fabc68a408b53d2d426fb2795d59ed545802f8560bc30f94c2855d5",
+      "links_repaired_in_file": 6
+    },
+    {
+      "source_rel": "audit/comprehensive_project_verification/SCIENTIFIC_AND_DATA_VALIDATION_REPORT.md",
+      "filename": "SCIENTIFIC_AND_DATA_VALIDATION_REPORT.md",
+      "phase": "Cross-Phase",
+      "category": "Project-Wide Audit Report",
+      "dest_rel": "Brain/05_CROSS_PHASE_DOCUMENTATION/project_wide_reports/SCIENTIFIC_AND_DATA_VALIDATION_REPORT.md",
+      "sha256": "d38866d3323f092c354e8d701073fc09393626e945b468f3c597409057d3f980",
+      "post_move_sha256": "d38866d3323f092c354e8d701073fc09393626e945b468f3c597409057d3f980",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "audit/comprehensive_project_verification/TECHNICAL_DEFECT_AND_BUG_REGISTER.md",
+      "filename": "TECHNICAL_DEFECT_AND_BUG_REGISTER.md",
+      "phase": "Cross-Phase",
+      "category": "Issue Register",
+      "dest_rel": "Brain/05_CROSS_PHASE_DOCUMENTATION/issue_registers/TECHNICAL_DEFECT_AND_BUG_REGISTER.md",
+      "sha256": "621c5a7f488c8b9cf8b2a1c1e0e664c42add0b866865efff324a113a75113032",
+      "post_move_sha256": "621c5a7f488c8b9cf8b2a1c1e0e664c42add0b866865efff324a113a75113032",
+      "links_repaired_in_file": 6
+    },
+    {
+      "source_rel": "audit/comprehensive_project_verification/TEST_AND_REPRODUCIBILITY_REPORT.md",
+      "filename": "TEST_AND_REPRODUCIBILITY_REPORT.md",
+      "phase": "Cross-Phase",
+      "category": "Project-Wide Audit Report",
+      "dest_rel": "Brain/05_CROSS_PHASE_DOCUMENTATION/project_wide_reports/TEST_AND_REPRODUCIBILITY_REPORT.md",
+      "sha256": "4db6953cf44144aa388997ed78055e3493b6510e87419952bcf84ad0130a66c1",
+      "post_move_sha256": "4db6953cf44144aa388997ed78055e3493b6510e87419952bcf84ad0130a66c1",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "audit/phase_00_independent_verification/ISSUE_REGISTER.md",
+      "filename": "ISSUE_REGISTER.md",
+      "phase": "Phase 0 (Archive Audit)",
+      "category": "Historical Independent Audit",
+      "dest_rel": "Brain/06_ARCHIVE/historical_reports/phase_00_independent_verification/ISSUE_REGISTER.md",
+      "sha256": "8aeab34a50f3a075c398edcf696357fa6b57155e06f9a1aed2001130a930eac9",
+      "post_move_sha256": "8aeab34a50f3a075c398edcf696357fa6b57155e06f9a1aed2001130a930eac9",
+      "links_repaired_in_file": 15
+    },
+    {
+      "source_rel": "audit/phase_00_independent_verification/PHASE_0_INDEPENDENT_AUDIT_REPORT.md",
+      "filename": "PHASE_0_INDEPENDENT_AUDIT_REPORT.md",
+      "phase": "Phase 0 (Archive Audit)",
+      "category": "Historical Independent Audit",
+      "dest_rel": "Brain/06_ARCHIVE/historical_reports/phase_00_independent_verification/PHASE_0_INDEPENDENT_AUDIT_REPORT.md",
+      "sha256": "44f180153e5084645a33a66e52cb1060dd1405804ca2e840cb3a636ada262c39",
+      "post_move_sha256": "44f180153e5084645a33a66e52cb1060dd1405804ca2e840cb3a636ada262c39",
+      "links_repaired_in_file": 2
+    },
+    {
+      "source_rel": "audit/phase_00_independent_verification/RECOMMENDED_MODIFICATION_PLAN.md",
+      "filename": "RECOMMENDED_MODIFICATION_PLAN.md",
+      "phase": "Phase 0 (Archive Audit)",
+      "category": "Historical Independent Audit",
+      "dest_rel": "Brain/06_ARCHIVE/historical_reports/phase_00_independent_verification/RECOMMENDED_MODIFICATION_PLAN.md",
+      "sha256": "503dde7055a7b8242817e8defd7f90e0393ba3af6675f968a17badfa02e69c97",
+      "post_move_sha256": "503dde7055a7b8242817e8defd7f90e0393ba3af6675f968a17badfa02e69c97",
+      "links_repaired_in_file": 11
+    },
+    {
+      "source_rel": "audit/phase_00_independent_verification/SCIENTIFIC_VALIDATION_REPORT.md",
+      "filename": "SCIENTIFIC_VALIDATION_REPORT.md",
+      "phase": "Phase 0 (Archive Audit)",
+      "category": "Historical Independent Audit",
+      "dest_rel": "Brain/06_ARCHIVE/historical_reports/phase_00_independent_verification/SCIENTIFIC_VALIDATION_REPORT.md",
+      "sha256": "0617029d9518e8d099291734b45176928487f6e4e2ce8d198c3f3ffb0dc7dea7",
+      "post_move_sha256": "0617029d9518e8d099291734b45176928487f6e4e2ce8d198c3f3ffb0dc7dea7",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "audit/phase_00_independent_verification/SUBPHASE_VERIFICATION_MATRIX.md",
+      "filename": "SUBPHASE_VERIFICATION_MATRIX.md",
+      "phase": "Phase 0 (Archive Audit)",
+      "category": "Historical Independent Audit",
+      "dest_rel": "Brain/06_ARCHIVE/historical_reports/phase_00_independent_verification/SUBPHASE_VERIFICATION_MATRIX.md",
+      "sha256": "6434eb7b1a0473766edd9ee70657890856f0878715c1b5af3f4c4eede3deb03d",
+      "post_move_sha256": "6434eb7b1a0473766edd9ee70657890856f0878715c1b5af3f4c4eede3deb03d",
+      "links_repaired_in_file": 9
+    },
+    {
+      "source_rel": "audit/phase_00_independent_verification/TEST_AND_REPRODUCIBILITY_REPORT.md",
+      "filename": "TEST_AND_REPRODUCIBILITY_REPORT.md",
+      "phase": "Phase 0 (Archive Audit)",
+      "category": "Historical Independent Audit",
+      "dest_rel": "Brain/06_ARCHIVE/historical_reports/phase_00_independent_verification/TEST_AND_REPRODUCIBILITY_REPORT.md",
+      "sha256": "e4df4b27aea169dc2eac82968cb730eda91efa9b2852cc52dc66ba1a0c2be5f4",
+      "post_move_sha256": "e4df4b27aea169dc2eac82968cb730eda91efa9b2852cc52dc66ba1a0c2be5f4",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "backend/backend_brain.md",
+      "filename": "backend_brain.md",
+      "phase": "Master Index",
+      "category": "Master Index",
+      "dest_rel": "Brain/00_MASTER_INDEX/backend_brain.md",
+      "sha256": "5fff512e07f3c47f6cadb1f87733f68d505c9423ff14cd37688f06928e93c5a0",
+      "post_move_sha256": "5fff512e07f3c47f6cadb1f87733f68d505c9423ff14cd37688f06928e93c5a0",
+      "links_repaired_in_file": 124
+    },
+    {
+      "source_rel": "backend/docs/phase_00_data_feasibility/0.1_data_source_research.md",
+      "filename": "0.1_data_source_research.md",
+      "phase": "Phase 0",
+      "category": "Subphase Specification",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_0/subphases/0.1_data_source_research.md",
+      "sha256": "eba54ce26566a41e49861db63ec4255dbabb17849af930f9202a2d89a9fd26a7",
+      "post_move_sha256": "eba54ce26566a41e49861db63ec4255dbabb17849af930f9202a2d89a9fd26a7",
+      "links_repaired_in_file": 8
+    },
+    {
+      "source_rel": "backend/docs/phase_00_data_feasibility/0.2_data_access_verification.md",
+      "filename": "0.2_data_access_verification.md",
+      "phase": "Phase 0",
+      "category": "Subphase Specification",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_0/subphases/0.2_data_access_verification.md",
+      "sha256": "32bf8015a3652385ccbd0d5fa70f25c62e1c7d54fdad69202e089fc487ad1e99",
+      "post_move_sha256": "32bf8015a3652385ccbd0d5fa70f25c62e1c7d54fdad69202e089fc487ad1e99",
+      "links_repaired_in_file": 3
+    },
+    {
+      "source_rel": "backend/docs/phase_00_data_feasibility/0.3_data_structure_inspection.md",
+      "filename": "0.3_data_structure_inspection.md",
+      "phase": "Phase 0",
+      "category": "Subphase Specification",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_0/subphases/0.3_data_structure_inspection.md",
+      "sha256": "424689d8e69605b2d45c80526162551450b9896f8f22858590c9bc999c72ed82",
+      "post_move_sha256": "424689d8e69605b2d45c80526162551450b9896f8f22858590c9bc999c72ed82",
+      "links_repaired_in_file": 2
+    },
+    {
+      "source_rel": "backend/docs/phase_00_data_feasibility/0.4_time_alignment_check.md",
+      "filename": "0.4_time_alignment_check.md",
+      "phase": "Phase 0",
+      "category": "Subphase Specification",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_0/subphases/0.4_time_alignment_check.md",
+      "sha256": "9fa60d95a314d7e56f84c16c54828fde5ca14ac6ed184cff031843c6247105b1",
+      "post_move_sha256": "9fa60d95a314d7e56f84c16c54828fde5ca14ac6ed184cff031843c6247105b1",
+      "links_repaired_in_file": 3
+    },
+    {
+      "source_rel": "backend/docs/phase_00_data_feasibility/0.5_spatial_alignment_check.md",
+      "filename": "0.5_spatial_alignment_check.md",
+      "phase": "Phase 0",
+      "category": "Subphase Specification",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_0/subphases/0.5_spatial_alignment_check.md",
+      "sha256": "66fbfe3c74517f6b467b30841576665dbe1a72701241327db6790f40409eab70",
+      "post_move_sha256": "66fbfe3c74517f6b467b30841576665dbe1a72701241327db6790f40409eab70",
+      "links_repaired_in_file": 3
+    },
+    {
+      "source_rel": "backend/docs/phase_00_data_feasibility/0.6_matched_sample_generation.md",
+      "filename": "0.6_matched_sample_generation.md",
+      "phase": "Phase 0",
+      "category": "Subphase Specification",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_0/subphases/0.6_matched_sample_generation.md",
+      "sha256": "972b1ab7dd353f4dd02b86182b2e70edb89e92cb3520d7d58693b9ebdec7424b",
+      "post_move_sha256": "972b1ab7dd353f4dd02b86182b2e70edb89e92cb3520d7d58693b9ebdec7424b",
+      "links_repaired_in_file": 5
+    },
+    {
+      "source_rel": "backend/docs/phase_00_data_feasibility/0.7_feasibility_report.md",
+      "filename": "0.7_feasibility_report.md",
+      "phase": "Phase 0",
+      "category": "Subphase Specification",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_0/subphases/0.7_feasibility_report.md",
+      "sha256": "40cac366b3a95e43c0a1a59e88dd6008b22460522e19e7dc5cb5acf8d68fd1d4",
+      "post_move_sha256": "40cac366b3a95e43c0a1a59e88dd6008b22460522e19e7dc5cb5acf8d68fd1d4",
+      "links_repaired_in_file": 21
+    },
+    {
+      "source_rel": "backend/docs/phase_01_backend_foundation/1.10_documentation_setup.md",
+      "filename": "1.10_documentation_setup.md",
+      "phase": "Phase 1",
+      "category": "Subphase Specification",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_1/subphases/1.10_documentation_setup.md",
+      "sha256": "97d8718c8247399b9cd7bd9e5f01cee54db9bb3aaea01a1c48af6130d8544cff",
+      "post_move_sha256": "97d8718c8247399b9cd7bd9e5f01cee54db9bb3aaea01a1c48af6130d8544cff",
+      "links_repaired_in_file": 13
+    },
+    {
+      "source_rel": "backend/docs/phase_01_backend_foundation/1.1_repository_setup.md",
+      "filename": "1.1_repository_setup.md",
+      "phase": "Phase 1",
+      "category": "Subphase Specification",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_1/subphases/1.1_repository_setup.md",
+      "sha256": "8899f92ab43e0c5ec24a7c636162eac9eecd1650800fe3f28efe162a8ff4b86a",
+      "post_move_sha256": "8899f92ab43e0c5ec24a7c636162eac9eecd1650800fe3f28efe162a8ff4b86a",
+      "links_repaired_in_file": 1
+    },
+    {
+      "source_rel": "backend/docs/phase_01_backend_foundation/1.2_environment_and_dependencies.md",
+      "filename": "1.2_environment_and_dependencies.md",
+      "phase": "Phase 1",
+      "category": "Subphase Specification",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_1/subphases/1.2_environment_and_dependencies.md",
+      "sha256": "3aafa00cc9f557e0e7c0077113049cc234c7f1a758c0bcd8861c62cad951b4df",
+      "post_move_sha256": "3aafa00cc9f557e0e7c0077113049cc234c7f1a758c0bcd8861c62cad951b4df",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "backend/docs/phase_01_backend_foundation/1.3_configuration_management.md",
+      "filename": "1.3_configuration_management.md",
+      "phase": "Phase 1",
+      "category": "Subphase Specification",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_1/subphases/1.3_configuration_management.md",
+      "sha256": "a4699c2c9f7ca911abe32e817aab59c8db2c01e9b607ae65cf391992d0ef52be",
+      "post_move_sha256": "a4699c2c9f7ca911abe32e817aab59c8db2c01e9b607ae65cf391992d0ef52be",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "backend/docs/phase_01_backend_foundation/1.4_env_template.md",
+      "filename": "1.4_env_template.md",
+      "phase": "Phase 1",
+      "category": "Subphase Specification",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_1/subphases/1.4_env_template.md",
+      "sha256": "dce14d2710ba27fd90e4ab56869e3c43b78551960cd95e22c1088da38a2f2dc7",
+      "post_move_sha256": "dce14d2710ba27fd90e4ab56869e3c43b78551960cd95e22c1088da38a2f2dc7",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "backend/docs/phase_01_backend_foundation/1.5_security_and_gitignore.md",
+      "filename": "1.5_security_and_gitignore.md",
+      "phase": "Phase 1",
+      "category": "Subphase Specification",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_1/subphases/1.5_security_and_gitignore.md",
+      "sha256": "9e035cd9b2f4bf2827939949a475819f787996d24365114f856aeec81df3d36b",
+      "post_move_sha256": "9e035cd9b2f4bf2827939949a475819f787996d24365114f856aeec81df3d36b",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "backend/docs/phase_01_backend_foundation/1.6_structured_logging.md",
+      "filename": "1.6_structured_logging.md",
+      "phase": "Phase 1",
+      "category": "Subphase Specification",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_1/subphases/1.6_structured_logging.md",
+      "sha256": "bed489cd8b1cb3337beac4f7ac1b567187289a074df3218c9daa749f9aa49869",
+      "post_move_sha256": "bed489cd8b1cb3337beac4f7ac1b567187289a074df3218c9daa749f9aa49869",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "backend/docs/phase_01_backend_foundation/1.7_foundational_schemas.md",
+      "filename": "1.7_foundational_schemas.md",
+      "phase": "Phase 1",
+      "category": "Subphase Specification",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_1/subphases/1.7_foundational_schemas.md",
+      "sha256": "4674f28e698131b726a8f428cb4dda7f2ff5e355029b507edfc0a4ec4e41cec8",
+      "post_move_sha256": "4674f28e698131b726a8f428cb4dda7f2ff5e355029b507edfc0a4ec4e41cec8",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "backend/docs/phase_01_backend_foundation/1.8_fastapi_app_and_health.md",
+      "filename": "1.8_fastapi_app_and_health.md",
+      "phase": "Phase 1",
+      "category": "Subphase Specification",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_1/subphases/1.8_fastapi_app_and_health.md",
+      "sha256": "05a0102f012e23c74e05e433aa7ffcbc7ef8d75110e6357cbceec34c4161c9be",
+      "post_move_sha256": "05a0102f012e23c74e05e433aa7ffcbc7ef8d75110e6357cbceec34c4161c9be",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "backend/docs/phase_01_backend_foundation/1.9_automated_tests.md",
+      "filename": "1.9_automated_tests.md",
+      "phase": "Phase 1",
+      "category": "Subphase Specification",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_1/subphases/1.9_automated_tests.md",
+      "sha256": "dd96842a904680f86f61f3f1e6b4f0b5d6a8528d124118a6a2f69422cb0ad936",
+      "post_move_sha256": "dd96842a904680f86f61f3f1e6b4f0b5d6a8528d124118a6a2f69422cb0ad936",
+      "links_repaired_in_file": 1
+    },
+    {
+      "source_rel": "backend/docs/phase_02_scientific_contract/2.10_system_architecture_and_api_contract.md",
+      "filename": "2.10_system_architecture_and_api_contract.md",
+      "phase": "Phase 2",
+      "category": "Scientific Contract Subphase",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/scientific_contract/2.10_system_architecture_and_api_contract.md",
+      "sha256": "04946e9885b98dc2d69eeadf7b756e9663dd625de7d2fd68a2f9528d0949d4fd",
+      "post_move_sha256": "04946e9885b98dc2d69eeadf7b756e9663dd625de7d2fd68a2f9528d0949d4fd",
+      "links_repaired_in_file": 3
+    },
+    {
+      "source_rel": "backend/docs/phase_02_scientific_contract/2.11_mvp_acceptance_and_phase3_readiness.md",
+      "filename": "2.11_mvp_acceptance_and_phase3_readiness.md",
+      "phase": "Phase 2",
+      "category": "Scientific Contract Subphase",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/scientific_contract/2.11_mvp_acceptance_and_phase3_readiness.md",
+      "sha256": "e2d1c391c834477faa2156b7bcd14811eb2f629a4ec7826e97498ddd83b974d8",
+      "post_move_sha256": "e2d1c391c834477faa2156b7bcd14811eb2f629a4ec7826e97498ddd83b974d8",
+      "links_repaired_in_file": 1
+    },
+    {
+      "source_rel": "backend/docs/phase_02_scientific_contract/2.1_mvp_scope_and_requirements.md",
+      "filename": "2.1_mvp_scope_and_requirements.md",
+      "phase": "Phase 2",
+      "category": "Scientific Contract Subphase",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/scientific_contract/2.1_mvp_scope_and_requirements.md",
+      "sha256": "0ca651f2b5aad8416b2140348193d9f12afbd8c8ad52937d23fff2e347987751",
+      "post_move_sha256": "0ca651f2b5aad8416b2140348193d9f12afbd8c8ad52937d23fff2e347987751",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "backend/docs/phase_02_scientific_contract/2.2_forecast_product_contract.md",
+      "filename": "2.2_forecast_product_contract.md",
+      "phase": "Phase 2",
+      "category": "Scientific Contract Subphase",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/scientific_contract/2.2_forecast_product_contract.md",
+      "sha256": "0bcf9171869b7d0844ba696df32fcb1e79a2e232a83e96477f352596bc4c9056",
+      "post_move_sha256": "0bcf9171869b7d0844ba696df32fcb1e79a2e232a83e96477f352596bc4c9056",
+      "links_repaired_in_file": 1
+    },
+    {
+      "source_rel": "backend/docs/phase_02_scientific_contract/2.3_issue_time_causality_contract.md",
+      "filename": "2.3_issue_time_causality_contract.md",
+      "phase": "Phase 2",
+      "category": "Scientific Contract Subphase",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/scientific_contract/2.3_issue_time_causality_contract.md",
+      "sha256": "74aa95eea0d1c8dfa49e0c7cd592db680f476efe038f10ba568f808f8a87c95c",
+      "post_move_sha256": "74aa95eea0d1c8dfa49e0c7cd592db680f476efe038f10ba568f808f8a87c95c",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "backend/docs/phase_02_scientific_contract/2.4_bust_target_definition.md",
+      "filename": "2.4_bust_target_definition.md",
+      "phase": "Phase 2",
+      "category": "Scientific Contract Subphase",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/scientific_contract/2.4_bust_target_definition.md",
+      "sha256": "76723a8030e95d4b039e0b6bbf4d32f8d30c0eb12fefb8168e01abdaef663847",
+      "post_move_sha256": "76723a8030e95d4b039e0b6bbf4d32f8d30c0eb12fefb8168e01abdaef663847",
+      "links_repaired_in_file": 1
+    },
+    {
+      "source_rel": "backend/docs/phase_02_scientific_contract/2.5_error_threshold_contract.md",
+      "filename": "2.5_error_threshold_contract.md",
+      "phase": "Phase 2",
+      "category": "Scientific Contract Subphase",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/scientific_contract/2.5_error_threshold_contract.md",
+      "sha256": "ae74dacc3016318ae54acbc70cc5cecf65ba55abc1ebd9495c5f20259f9cdbe4",
+      "post_move_sha256": "ae74dacc3016318ae54acbc70cc5cecf65ba55abc1ebd9495c5f20259f9cdbe4",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "backend/docs/phase_02_scientific_contract/2.6_probability_semantics.md",
+      "filename": "2.6_probability_semantics.md",
+      "phase": "Phase 2",
+      "category": "Scientific Contract Subphase",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/scientific_contract/2.6_probability_semantics.md",
+      "sha256": "f272d2d450b543d61835fdc51fda313593c6e3e9c0b3ab7d561861292df4eb9d",
+      "post_move_sha256": "f272d2d450b543d61835fdc51fda313593c6e3e9c0b3ab7d561861292df4eb9d",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "backend/docs/phase_02_scientific_contract/2.7_reliability_state_contract.md",
+      "filename": "2.7_reliability_state_contract.md",
+      "phase": "Phase 2",
+      "category": "Scientific Contract Subphase",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/scientific_contract/2.7_reliability_state_contract.md",
+      "sha256": "870d1f0daac08f72a719f14f88a3d61c32d17e730eeffe316f666c5851dfa714",
+      "post_move_sha256": "870d1f0daac08f72a719f14f88a3d61c32d17e730eeffe316f666c5851dfa714",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "backend/docs/phase_02_scientific_contract/2.8_spatial_temporal_scope.md",
+      "filename": "2.8_spatial_temporal_scope.md",
+      "phase": "Phase 2",
+      "category": "Scientific Contract Subphase",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/scientific_contract/2.8_spatial_temporal_scope.md",
+      "sha256": "c7e327824d44baea619e4c99ef369aa9fc44095be7635f82e3480414e0a6e114",
+      "post_move_sha256": "c7e327824d44baea619e4c99ef369aa9fc44095be7635f82e3480414e0a6e114",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "backend/docs/phase_02_scientific_contract/2.9_data_governance_and_provenance.md",
+      "filename": "2.9_data_governance_and_provenance.md",
+      "phase": "Phase 2",
+      "category": "Scientific Contract Subphase",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/scientific_contract/2.9_data_governance_and_provenance.md",
+      "sha256": "f6b4901596fb26a2d54586959e8eb3f82f11c7814811f81f11ba8d5496e11d18",
+      "post_move_sha256": "f6b4901596fb26a2d54586959e8eb3f82f11c7814811f81f11ba8d5496e11d18",
+      "links_repaired_in_file": 1
+    },
+    {
+      "source_rel": "docs/architecture/CASTGUARD_DATA_FLOW.md",
+      "filename": "CASTGUARD_DATA_FLOW.md",
+      "phase": "Phase 2",
+      "category": "Architecture Diagram",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/architecture/CASTGUARD_DATA_FLOW.md",
+      "sha256": "39892ab223f9411d90b1e32e48fbee8d80bf9bfee82a2b23eba0186c61dc0d8d",
+      "post_move_sha256": "39892ab223f9411d90b1e32e48fbee8d80bf9bfee82a2b23eba0186c61dc0d8d",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "docs/architecture/CASTGUARD_ISSUE_TIME_CAUSALITY.md",
+      "filename": "CASTGUARD_ISSUE_TIME_CAUSALITY.md",
+      "phase": "Phase 2",
+      "category": "Architecture Diagram",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/architecture/CASTGUARD_ISSUE_TIME_CAUSALITY.md",
+      "sha256": "6589b0eee0fa2c305b16335be21e578dfcbee17941e49b6118774ae061c1df6e",
+      "post_move_sha256": "6589b0eee0fa2c305b16335be21e578dfcbee17941e49b6118774ae061c1df6e",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "docs/architecture/CASTGUARD_MVP_SYSTEM_ARCHITECTURE.md",
+      "filename": "CASTGUARD_MVP_SYSTEM_ARCHITECTURE.md",
+      "phase": "Phase 2",
+      "category": "Architecture Diagram",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/architecture/CASTGUARD_MVP_SYSTEM_ARCHITECTURE.md",
+      "sha256": "e9c11d4cebd2051ea6617c0fe8e6cc4cc6aabcb1d4db6ecaa593a881c02d9b1d",
+      "post_move_sha256": "e9c11d4cebd2051ea6617c0fe8e6cc4cc6aabcb1d4db6ecaa593a881c02d9b1d",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "docs/architecture/CASTGUARD_PHASE3_END_TO_END_PIPELINE.md",
+      "filename": "CASTGUARD_PHASE3_END_TO_END_PIPELINE.md",
+      "phase": "Phase 3",
+      "category": "Pipeline Architecture Diagram",
+      "dest_rel": "Brain/03_DATA_AND_MODEL_PIPELINE/PHASE_3/execution/CASTGUARD_PHASE3_END_TO_END_PIPELINE.md",
+      "sha256": "4b8bf4eb1dd3433731960e5d52fd31f02774fcfbc5e7c22105cc7527a42d80ba",
+      "post_move_sha256": "4b8bf4eb1dd3433731960e5d52fd31f02774fcfbc5e7c22105cc7527a42d80ba",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_0_FINAL_CLOSURE_REPORT.md",
+      "filename": "PHASE_0_FINAL_CLOSURE_REPORT.md",
+      "phase": "Phase 0",
+      "category": "Closure Report",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_0/reports/PHASE_0_FINAL_CLOSURE_REPORT.md",
+      "sha256": "4ba08965044570ba12b1477d1121151d41db5c65bde5f735f2860ff444fd405c",
+      "post_move_sha256": "4ba08965044570ba12b1477d1121151d41db5c65bde5f735f2860ff444fd405c",
+      "links_repaired_in_file": 3
+    },
+    {
+      "source_rel": "PHASE_0_FINAL_ISSUE_REGISTER.md",
+      "filename": "PHASE_0_FINAL_ISSUE_REGISTER.md",
+      "phase": "Phase 0",
+      "category": "Issue Register",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_0/registers/PHASE_0_FINAL_ISSUE_REGISTER.md",
+      "sha256": "30d2e73f8afddc386c6477f451dc6c7e0e278da74d5f75cb65d9aa7a30202447",
+      "post_move_sha256": "30d2e73f8afddc386c6477f451dc6c7e0e278da74d5f75cb65d9aa7a30202447",
+      "links_repaired_in_file": 4
+    },
+    {
+      "source_rel": "PHASE_0_FINAL_REPORT.md",
+      "filename": "PHASE_0_FINAL_REPORT.md",
+      "phase": "Phase 0",
+      "category": "Final Report",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_0/reports/PHASE_0_FINAL_REPORT.md",
+      "sha256": "b53664d33c3c0bb9b556e73cb4148e4d31bc33874a4cbcf2810433ef7e419c29",
+      "post_move_sha256": "b53664d33c3c0bb9b556e73cb4148e4d31bc33874a4cbcf2810433ef7e419c29",
+      "links_repaired_in_file": 13
+    },
+    {
+      "source_rel": "PHASE_0_FINAL_SCIENTIFIC_VALIDATION.md",
+      "filename": "PHASE_0_FINAL_SCIENTIFIC_VALIDATION.md",
+      "phase": "Phase 0",
+      "category": "Scientific Validation",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_0/validation/PHASE_0_FINAL_SCIENTIFIC_VALIDATION.md",
+      "sha256": "860bf8515b856559febc3312b9cf0c4c5502281a612c854ba429419f101ff51e",
+      "post_move_sha256": "860bf8515b856559febc3312b9cf0c4c5502281a612c854ba429419f101ff51e",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_0_FINAL_TEST_REPORT.md",
+      "filename": "PHASE_0_FINAL_TEST_REPORT.md",
+      "phase": "Phase 0",
+      "category": "Test Report",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_0/reports/PHASE_0_FINAL_TEST_REPORT.md",
+      "sha256": "6dd80b2379fa646a95fd2bd638af09d1d5bb0511f8686d0dd813f9ce08cf075e",
+      "post_move_sha256": "6dd80b2379fa646a95fd2bd638af09d1d5bb0511f8686d0dd813f9ce08cf075e",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_0_FINAL_VERIFICATION_MATRIX.md",
+      "filename": "PHASE_0_FINAL_VERIFICATION_MATRIX.md",
+      "phase": "Phase 0",
+      "category": "Verification Matrix",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_0/summaries/PHASE_0_FINAL_VERIFICATION_MATRIX.md",
+      "sha256": "21279936e117889d7d673358e31d88b00da659c93ba9bc836380f7b08cd3bd01",
+      "post_move_sha256": "21279936e117889d7d673358e31d88b00da659c93ba9bc836380f7b08cd3bd01",
+      "links_repaired_in_file": 4
+    },
+    {
+      "source_rel": "PHASE_0_PROJECT_OWNER_DECISION_REGISTER.md",
+      "filename": "PHASE_0_PROJECT_OWNER_DECISION_REGISTER.md",
+      "phase": "Phase 0",
+      "category": "Decision Register",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_0/registers/PHASE_0_PROJECT_OWNER_DECISION_REGISTER.md",
+      "sha256": "2a36f59c3706229bfc985be4121474064f46880c4ecb96ab15bda6cbddb9c2f3",
+      "post_move_sha256": "2a36f59c3706229bfc985be4121474064f46880c4ecb96ab15bda6cbddb9c2f3",
+      "links_repaired_in_file": 4
+    },
+    {
+      "source_rel": "PHASE_0_REMEDIATION_CHANGELOG.md",
+      "filename": "PHASE_0_REMEDIATION_CHANGELOG.md",
+      "phase": "Phase 0",
+      "category": "Changelog",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_0/summaries/PHASE_0_REMEDIATION_CHANGELOG.md",
+      "sha256": "6ed2298c6849c28129d7f7b7536a71f70e308ba0652d7987c7ca81deb798ec78",
+      "post_move_sha256": "6ed2298c6849c28129d7f7b7536a71f70e308ba0652d7987c7ca81deb798ec78",
+      "links_repaired_in_file": 2
+    },
+    {
+      "source_rel": "PHASE_1_CHANGELOG.md",
+      "filename": "PHASE_1_CHANGELOG.md",
+      "phase": "Phase 1",
+      "category": "Changelog",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_1/changelogs/PHASE_1_CHANGELOG.md",
+      "sha256": "f71a8973c4ce7d775425d74d8c53d545b7024291dae325a20fc6922d82a71fd3",
+      "post_move_sha256": "f71a8973c4ce7d775425d74d8c53d545b7024291dae325a20fc6922d82a71fd3",
+      "links_repaired_in_file": 5
+    },
+    {
+      "source_rel": "PHASE_1_IMPLEMENTATION_REPORT.md",
+      "filename": "PHASE_1_IMPLEMENTATION_REPORT.md",
+      "phase": "Phase 1",
+      "category": "Implementation Report",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_1/implementation/PHASE_1_IMPLEMENTATION_REPORT.md",
+      "sha256": "92e8add4a9ae1a1b8e5e2ba6a7ecfd5a4c0ab3cba8823b3b412eeb132c24717b",
+      "post_move_sha256": "92e8add4a9ae1a1b8e5e2ba6a7ecfd5a4c0ab3cba8823b3b412eeb132c24717b",
+      "links_repaired_in_file": 1
+    },
+    {
+      "source_rel": "PHASE_1_PRE_EXECUTION_INVENTORY.md",
+      "filename": "PHASE_1_PRE_EXECUTION_INVENTORY.md",
+      "phase": "Phase 1",
+      "category": "Pre-Execution Inventory",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_1/inventory/PHASE_1_PRE_EXECUTION_INVENTORY.md",
+      "sha256": "d01c9f6336b3b5edd8fe05c3feb0350a34aae0ecc7bfc158f20199b503f07196",
+      "post_move_sha256": "d01c9f6336b3b5edd8fe05c3feb0350a34aae0ecc7bfc158f20199b503f07196",
+      "links_repaired_in_file": 25
+    },
+    {
+      "source_rel": "PHASE_1_READINESS_AND_BLOCKER_REPORT.md",
+      "filename": "PHASE_1_READINESS_AND_BLOCKER_REPORT.md",
+      "phase": "Phase 1",
+      "category": "Readiness & Blocker Report",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_1/inventory/PHASE_1_READINESS_AND_BLOCKER_REPORT.md",
+      "sha256": "6a3bf81ae4c25effe4780561116d3b557b481677ca4c9218c7e7ef46498274b4",
+      "post_move_sha256": "6a3bf81ae4c25effe4780561116d3b557b481677ca4c9218c7e7ef46498274b4",
+      "links_repaired_in_file": 8
+    },
+    {
+      "source_rel": "PHASE_1_TEST_REPORT.md",
+      "filename": "PHASE_1_TEST_REPORT.md",
+      "phase": "Phase 1",
+      "category": "Test Report",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_1/reports/PHASE_1_TEST_REPORT.md",
+      "sha256": "21c69707f1aa038cd439c01db07954ec9472f58f91f552fa8c77b180b07bc27f",
+      "post_move_sha256": "21c69707f1aa038cd439c01db07954ec9472f58f91f552fa8c77b180b07bc27f",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_1_VERIFICATION_MATRIX.md",
+      "filename": "PHASE_1_VERIFICATION_MATRIX.md",
+      "phase": "Phase 1",
+      "category": "Verification Matrix",
+      "dest_rel": "Brain/01_PROJECT_FOUNDATION/PHASE_1/verification/PHASE_1_VERIFICATION_MATRIX.md",
+      "sha256": "675978cfb25e4044d58409ac611e1a82ca47966fa664cdabf9fd5c2fa84c9b2e",
+      "post_move_sha256": "675978cfb25e4044d58409ac611e1a82ca47966fa664cdabf9fd5c2fa84c9b2e",
+      "links_repaired_in_file": 10
+    },
+    {
+      "source_rel": "PHASE_2_ARCHITECTURE_REPORT.md",
+      "filename": "PHASE_2_ARCHITECTURE_REPORT.md",
+      "phase": "Phase 2",
+      "category": "Architecture Report",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/architecture/PHASE_2_ARCHITECTURE_REPORT.md",
+      "sha256": "29ec073533e819ea615dc52c1f420efc48d36f89244d9c06de242dc50ab8c309",
+      "post_move_sha256": "29ec073533e819ea615dc52c1f420efc48d36f89244d9c06de242dc50ab8c309",
+      "links_repaired_in_file": 4
+    },
+    {
+      "source_rel": "PHASE_2_AUD013_DISPOSITION_REPORT.md",
+      "filename": "PHASE_2_AUD013_DISPOSITION_REPORT.md",
+      "phase": "Phase 2",
+      "category": "Governance Disposition",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/governance/PHASE_2_AUD013_DISPOSITION_REPORT.md",
+      "sha256": "05082b53026abc9582b81c624322a125ba02f9e43dd7a26b4db51efc940d045a",
+      "post_move_sha256": "05082b53026abc9582b81c624322a125ba02f9e43dd7a26b4db51efc940d045a",
+      "links_repaired_in_file": 5
+    },
+    {
+      "source_rel": "PHASE_2_C1_DECISION_IMPLEMENTATION_REPORT.md",
+      "filename": "PHASE_2_C1_DECISION_IMPLEMENTATION_REPORT.md",
+      "phase": "Phase 2",
+      "category": "Owner Decision Record",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/decisions/PHASE_2_C1_DECISION_IMPLEMENTATION_REPORT.md",
+      "sha256": "ebc9026cb58b88e6219a75b2dab306798e22343474e5c4d47fa9a63a7ecad6e5",
+      "post_move_sha256": "ebc9026cb58b88e6219a75b2dab306798e22343474e5c4d47fa9a63a7ecad6e5",
+      "links_repaired_in_file": 11
+    },
+    {
+      "source_rel": "PHASE_2_C2_DECISION_IMPLEMENTATION_REPORT.md",
+      "filename": "PHASE_2_C2_DECISION_IMPLEMENTATION_REPORT.md",
+      "phase": "Phase 2",
+      "category": "Owner Decision Record",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/decisions/PHASE_2_C2_DECISION_IMPLEMENTATION_REPORT.md",
+      "sha256": "7352af11ce1fb271038266a654b17d6aebb0c0f26450be87d8612128592f56a3",
+      "post_move_sha256": "7352af11ce1fb271038266a654b17d6aebb0c0f26450be87d8612128592f56a3",
+      "links_repaired_in_file": 11
+    },
+    {
+      "source_rel": "PHASE_2_C3_DECISION_IMPLEMENTATION_REPORT.md",
+      "filename": "PHASE_2_C3_DECISION_IMPLEMENTATION_REPORT.md",
+      "phase": "Phase 2",
+      "category": "Owner Decision Record",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/decisions/PHASE_2_C3_DECISION_IMPLEMENTATION_REPORT.md",
+      "sha256": "49f550f1e14e6e276390f6a0e577a23457f2029ec4b1a92d6cfbdebb1cf6ef8a",
+      "post_move_sha256": "49f550f1e14e6e276390f6a0e577a23457f2029ec4b1a92d6cfbdebb1cf6ef8a",
+      "links_repaired_in_file": 11
+    },
+    {
+      "source_rel": "PHASE_2_C4_C5_AUD013_MASTER_EXECUTION_REPORT.md",
+      "filename": "PHASE_2_C4_C5_AUD013_MASTER_EXECUTION_REPORT.md",
+      "phase": "Phase 2",
+      "category": "Parallel Execution Report",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/reports/PHASE_2_C4_C5_AUD013_MASTER_EXECUTION_REPORT.md",
+      "sha256": "93ac06c89bdf2fcd04c779869d1a3cfe7792d2d0a3cef0985607e8ed9f4a1a70",
+      "post_move_sha256": "93ac06c89bdf2fcd04c779869d1a3cfe7792d2d0a3cef0985607e8ed9f4a1a70",
+      "links_repaired_in_file": 6
+    },
+    {
+      "source_rel": "PHASE_2_C4_SCIENTIFIC_RECOMMENDATION.md",
+      "filename": "PHASE_2_C4_SCIENTIFIC_RECOMMENDATION.md",
+      "phase": "Phase 2",
+      "category": "Governance Recommendation",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/governance/PHASE_2_C4_SCIENTIFIC_RECOMMENDATION.md",
+      "sha256": "a70fecc9076bd1610adb6bdc65e0649c5d40799e8dfddbe6896fee19bcbb69cc",
+      "post_move_sha256": "a70fecc9076bd1610adb6bdc65e0649c5d40799e8dfddbe6896fee19bcbb69cc",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_2_C5_DATA_GOVERNANCE_RECOMMENDATION.md",
+      "filename": "PHASE_2_C5_DATA_GOVERNANCE_RECOMMENDATION.md",
+      "phase": "Phase 2",
+      "category": "Governance Recommendation",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/governance/PHASE_2_C5_DATA_GOVERNANCE_RECOMMENDATION.md",
+      "sha256": "e5c507f702c8d7dc8ea187b575a8d5492cd5d9878761c2bb633168cb0cee52d9",
+      "post_move_sha256": "e5c507f702c8d7dc8ea187b575a8d5492cd5d9878761c2bb633168cb0cee52d9",
+      "links_repaired_in_file": 1
+    },
+    {
+      "source_rel": "PHASE_2_DEPENDENCY_MATRIX.md",
+      "filename": "PHASE_2_DEPENDENCY_MATRIX.md",
+      "phase": "Phase 2",
+      "category": "Dependency Matrix",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/dependency_matrices/PHASE_2_DEPENDENCY_MATRIX.md",
+      "sha256": "ea755f343b3d416bef1544b5132370915d977e590739e162bbefea63dbeb6a18",
+      "post_move_sha256": "ea755f343b3d416bef1544b5132370915d977e590739e162bbefea63dbeb6a18",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_2_FINAL_VERIFICATION_MATRIX.md",
+      "filename": "PHASE_2_FINAL_VERIFICATION_MATRIX.md",
+      "phase": "Phase 2",
+      "category": "Verification Matrix",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/reports/PHASE_2_FINAL_VERIFICATION_MATRIX.md",
+      "sha256": "e735a9ec29d7eb8f2c5658d59a4ca1db9ada5a2cb29eefc191ad7152736274dc",
+      "post_move_sha256": "e735a9ec29d7eb8f2c5658d59a4ca1db9ada5a2cb29eefc191ad7152736274dc",
+      "links_repaired_in_file": 11
+    },
+    {
+      "source_rel": "PHASE_2_IMPLEMENTATION_REPORT.md",
+      "filename": "PHASE_2_IMPLEMENTATION_REPORT.md",
+      "phase": "Phase 2",
+      "category": "Implementation Report",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/reports/PHASE_2_IMPLEMENTATION_REPORT.md",
+      "sha256": "924367c39c0055fe460b5e5cf720e8cfa63f30b9755da4589574cfd9c636899a",
+      "post_move_sha256": "924367c39c0055fe460b5e5cf720e8cfa63f30b9755da4589574cfd9c636899a",
+      "links_repaired_in_file": 3
+    },
+    {
+      "source_rel": "PHASE_2_MASTER_ROADMAP.md",
+      "filename": "PHASE_2_MASTER_ROADMAP.md",
+      "phase": "Phase 2",
+      "category": "Roadmap",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/reports/PHASE_2_MASTER_ROADMAP.md",
+      "sha256": "e7e60e280ae90f6cf363a80154b9b57831040a27b8a273862db887cdeff03490",
+      "post_move_sha256": "e7e60e280ae90f6cf363a80154b9b57831040a27b8a273862db887cdeff03490",
+      "links_repaired_in_file": 3
+    },
+    {
+      "source_rel": "PHASE_2_PHASE3_READINESS_REPORT.md",
+      "filename": "PHASE_2_PHASE3_READINESS_REPORT.md",
+      "phase": "Phase 2",
+      "category": "Readiness Report",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/approvals/PHASE_2_PHASE3_READINESS_REPORT.md",
+      "sha256": "b1676292eb443a328c9fc9a62a534f60e58d9527d3991df854a98d23856cc91f",
+      "post_move_sha256": "b1676292eb443a328c9fc9a62a534f60e58d9527d3991df854a98d23856cc91f",
+      "links_repaired_in_file": 4
+    },
+    {
+      "source_rel": "PHASE_2_PROJECT_OWNER_DECISION_REGISTER.md",
+      "filename": "PHASE_2_PROJECT_OWNER_DECISION_REGISTER.md",
+      "phase": "Phase 2",
+      "category": "Decision Register",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/decisions/PHASE_2_PROJECT_OWNER_DECISION_REGISTER.md",
+      "sha256": "2eb8d6e0e9b737d184de1cc6344527659c2b59c66a9259d86defa995c333c84d",
+      "post_move_sha256": "2eb8d6e0e9b737d184de1cc6344527659c2b59c66a9259d86defa995c333c84d",
+      "links_repaired_in_file": 6
+    },
+    {
+      "source_rel": "PHASE_2_SCIENTIFIC_CONTRACT.md",
+      "filename": "PHASE_2_SCIENTIFIC_CONTRACT.md",
+      "phase": "Phase 2",
+      "category": "Scientific Contract",
+      "dest_rel": "Brain/02_ARCHITECTURE_AND_DECISIONS/PHASE_2/scientific_contract/PHASE_2_SCIENTIFIC_CONTRACT.md",
+      "sha256": "65dcfa13cc79963e69851d7395c298a5539cfa42a55ec4f7a93e4f7ae48a8dc5",
+      "post_move_sha256": "65dcfa13cc79963e69851d7395c298a5539cfa42a55ec4f7a93e4f7ae48a8dc5",
+      "links_repaired_in_file": 9
+    },
+    {
+      "source_rel": "PHASE_3_10_RUNTIME_SCORING_REPORT.md",
+      "filename": "PHASE_3_10_RUNTIME_SCORING_REPORT.md",
+      "phase": "Phase 3",
+      "category": "Subphase 3.10 Report",
+      "dest_rel": "Brain/03_DATA_AND_MODEL_PIPELINE/PHASE_3/runtime/PHASE_3_10_RUNTIME_SCORING_REPORT.md",
+      "sha256": "ad1a6a048601da11bff833a07d85737b4ccb1caca44529af54aece508f2c2f89",
+      "post_move_sha256": "ad1a6a048601da11bff833a07d85737b4ccb1caca44529af54aece508f2c2f89",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_3_11_OPERATIONAL_QA_REPORT.md",
+      "filename": "PHASE_3_11_OPERATIONAL_QA_REPORT.md",
+      "phase": "Phase 3",
+      "category": "Subphase 3.11 Report",
+      "dest_rel": "Brain/03_DATA_AND_MODEL_PIPELINE/PHASE_3/operational_qa/PHASE_3_11_OPERATIONAL_QA_REPORT.md",
+      "sha256": "8dee951c3d6ec7203d545961b0c9f810d1ea80be8a6d8893f8d6b0ec16f17372",
+      "post_move_sha256": "8dee951c3d6ec7203d545961b0c9f810d1ea80be8a6d8893f8d6b0ec16f17372",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_3_7_BUST_LABEL_REPORT.md",
+      "filename": "PHASE_3_7_BUST_LABEL_REPORT.md",
+      "phase": "Phase 3",
+      "category": "Subphase 3.7 Report",
+      "dest_rel": "Brain/03_DATA_AND_MODEL_PIPELINE/PHASE_3/labeling/PHASE_3_7_BUST_LABEL_REPORT.md",
+      "sha256": "1b6e0fe720d15476d6054c83d3f1118fab5d15a32fcc2a5e984fd3a3739a3aa7",
+      "post_move_sha256": "1b6e0fe720d15476d6054c83d3f1118fab5d15a32fcc2a5e984fd3a3739a3aa7",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_3_8_ML_TRAINING_EVALUATION_REPORT.md",
+      "filename": "PHASE_3_8_ML_TRAINING_EVALUATION_REPORT.md",
+      "phase": "Phase 3",
+      "category": "Subphase 3.8 Report",
+      "dest_rel": "Brain/03_DATA_AND_MODEL_PIPELINE/PHASE_3/training/PHASE_3_8_ML_TRAINING_EVALUATION_REPORT.md",
+      "sha256": "b27160b763d3ede91a9ff73b911b9a975ab08e330c9c544387404272bccc421d",
+      "post_move_sha256": "b27160b763d3ede91a9ff73b911b9a975ab08e330c9c544387404272bccc421d",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_3_9_CALIBRATION_UNCERTAINTY_REPORT.md",
+      "filename": "PHASE_3_9_CALIBRATION_UNCERTAINTY_REPORT.md",
+      "phase": "Phase 3",
+      "category": "Subphase 3.9 Report",
+      "dest_rel": "Brain/03_DATA_AND_MODEL_PIPELINE/PHASE_3/calibration/PHASE_3_9_CALIBRATION_UNCERTAINTY_REPORT.md",
+      "sha256": "ea11b6f3a22b70e5fde799469b4168003cd2d0e96659e6da4b49029b1bfc59ee",
+      "post_move_sha256": "ea11b6f3a22b70e5fde799469b4168003cd2d0e96659e6da4b49029b1bfc59ee",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_3_DEPENDENCY_MATRIX.md",
+      "filename": "PHASE_3_DEPENDENCY_MATRIX.md",
+      "phase": "Phase 3",
+      "category": "Dependency Matrix",
+      "dest_rel": "Brain/03_DATA_AND_MODEL_PIPELINE/PHASE_3/execution/PHASE_3_DEPENDENCY_MATRIX.md",
+      "sha256": "ed144ca3507bfcae52792696bb53c326c629bad2198c4eaff2146b565ec82b36",
+      "post_move_sha256": "ed144ca3507bfcae52792696bb53c326c629bad2198c4eaff2146b565ec82b36",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_3_EXECUTION_REPORT.md",
+      "filename": "PHASE_3_EXECUTION_REPORT.md",
+      "phase": "Phase 3",
+      "category": "Execution Report",
+      "dest_rel": "Brain/03_DATA_AND_MODEL_PIPELINE/PHASE_3/execution/PHASE_3_EXECUTION_REPORT.md",
+      "sha256": "f3c6bb9153a0d992a5f065679a2ef7b33d659151d1c7f56bf53e2a0002d2788b",
+      "post_move_sha256": "f3c6bb9153a0d992a5f065679a2ef7b33d659151d1c7f56bf53e2a0002d2788b",
+      "links_repaired_in_file": 3
+    },
+    {
+      "source_rel": "PHASE_3_FINAL_COMPLETION_REPORT.md",
+      "filename": "PHASE_3_FINAL_COMPLETION_REPORT.md",
+      "phase": "Phase 3",
+      "category": "Completion Report",
+      "dest_rel": "Brain/03_DATA_AND_MODEL_PIPELINE/PHASE_3/reports/PHASE_3_FINAL_COMPLETION_REPORT.md",
+      "sha256": "7e169a2b647262fd1408f5705d0a1106403a56ea030873861691a13423ac16d6",
+      "post_move_sha256": "7e169a2b647262fd1408f5705d0a1106403a56ea030873861691a13423ac16d6",
+      "links_repaired_in_file": 6
+    },
+    {
+      "source_rel": "PHASE_3_FINAL_VERIFICATION_MATRIX.md",
+      "filename": "PHASE_3_FINAL_VERIFICATION_MATRIX.md",
+      "phase": "Phase 3",
+      "category": "Verification Matrix",
+      "dest_rel": "Brain/03_DATA_AND_MODEL_PIPELINE/PHASE_3/verification/PHASE_3_FINAL_VERIFICATION_MATRIX.md",
+      "sha256": "96f7c9ba1dbdec64411a81528fd99d19b4d09aa7481939f918f7f8fa19c08167",
+      "post_move_sha256": "96f7c9ba1dbdec64411a81528fd99d19b4d09aa7481939f918f7f8fa19c08167",
+      "links_repaired_in_file": 5
+    },
+    {
+      "source_rel": "PHASE_3_IMPLEMENTATION_CHANGELOG.md",
+      "filename": "PHASE_3_IMPLEMENTATION_CHANGELOG.md",
+      "phase": "Phase 3",
+      "category": "Changelog",
+      "dest_rel": "Brain/03_DATA_AND_MODEL_PIPELINE/PHASE_3/reports/PHASE_3_IMPLEMENTATION_CHANGELOG.md",
+      "sha256": "386dcbdf85edb1ec4371c83aacfcec2e20408b4cb6ee63b472f0a05afe23d7dd",
+      "post_move_sha256": "386dcbdf85edb1ec4371c83aacfcec2e20408b4cb6ee63b472f0a05afe23d7dd",
+      "links_repaired_in_file": 21
+    },
+    {
+      "source_rel": "PHASE_3_MASTER_ROADMAP.md",
+      "filename": "PHASE_3_MASTER_ROADMAP.md",
+      "phase": "Phase 3",
+      "category": "Roadmap",
+      "dest_rel": "Brain/03_DATA_AND_MODEL_PIPELINE/PHASE_3/execution/PHASE_3_MASTER_ROADMAP.md",
+      "sha256": "dec2ce454582271b4f705467c2138e3f471f5464e9f7bec5313c51ad82133c6c",
+      "post_move_sha256": "dec2ce454582271b4f705467c2138e3f471f5464e9f7bec5313c51ad82133c6c",
+      "links_repaired_in_file": 2
+    },
+    {
+      "source_rel": "PHASE_3_STAGE_CONTRACTS_AND_ARCHITECTURE.md",
+      "filename": "PHASE_3_STAGE_CONTRACTS_AND_ARCHITECTURE.md",
+      "phase": "Phase 3",
+      "category": "Stage Contracts",
+      "dest_rel": "Brain/03_DATA_AND_MODEL_PIPELINE/PHASE_3/execution/PHASE_3_STAGE_CONTRACTS_AND_ARCHITECTURE.md",
+      "sha256": "ce33b41111404e2a6f80068110cc6f484531402db4b6f616cba6bb45b1f70a73",
+      "post_move_sha256": "ce33b41111404e2a6f80068110cc6f484531402db4b6f616cba6bb45b1f70a73",
+      "links_repaired_in_file": 1
+    },
+    {
+      "source_rel": "PHASE_3_WORKABILITY_AND_DEPENDENCY_ASSESSMENT.md",
+      "filename": "PHASE_3_WORKABILITY_AND_DEPENDENCY_ASSESSMENT.md",
+      "phase": "Phase 3",
+      "category": "Workability Assessment",
+      "dest_rel": "Brain/03_DATA_AND_MODEL_PIPELINE/PHASE_3/execution/PHASE_3_WORKABILITY_AND_DEPENDENCY_ASSESSMENT.md",
+      "sha256": "5bdd7dc60d503ac1a4b2edf1475b57a5aef24fb79e19e2b209f3c05fd1e6f3fe",
+      "post_move_sha256": "5bdd7dc60d503ac1a4b2edf1475b57a5aef24fb79e19e2b209f3c05fd1e6f3fe",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_APPROVAL_AND_BLOCKER_REGISTER.md",
+      "filename": "PHASE_4_APPROVAL_AND_BLOCKER_REGISTER.md",
+      "phase": "Phase 4",
+      "category": "Approval & Blocker Register",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/approvals_and_blockers/PHASE_4_APPROVAL_AND_BLOCKER_REGISTER.md",
+      "sha256": "04816e4128ad029724600c58152ae4179fdb94e877d5b0dea9c5638d9bf8fe12",
+      "post_move_sha256": "04816e4128ad029724600c58152ae4179fdb94e877d5b0dea9c5638d9bf8fe12",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_DEPENDENCY_MATRIX.md",
+      "filename": "PHASE_4_DEPENDENCY_MATRIX.md",
+      "phase": "Phase 4",
+      "category": "Dependency Matrix",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/master_planning/PHASE_4_DEPENDENCY_MATRIX.md",
+      "sha256": "480f88ba9995b50d022b1f89dad7a74a2291f181ab47ca76e6fd6839053fef6d",
+      "post_move_sha256": "480f88ba9995b50d022b1f89dad7a74a2291f181ab47ca76e6fd6839053fef6d",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_MASTER_IMPLEMENTATION_PLAN.md",
+      "filename": "PHASE_4_MASTER_IMPLEMENTATION_PLAN.md",
+      "phase": "Phase 4",
+      "category": "Master Plan",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/master_planning/PHASE_4_MASTER_IMPLEMENTATION_PLAN.md",
+      "sha256": "f3679482154d6726e907f9bd8e520ad3d84a21f2fe335574398350f9fec1f38a",
+      "post_move_sha256": "f3679482154d6726e907f9bd8e520ad3d84a21f2fe335574398350f9fec1f38a",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_PARALLEL_EXECUTION_PLAN.md",
+      "filename": "PHASE_4_PARALLEL_EXECUTION_PLAN.md",
+      "phase": "Phase 4",
+      "category": "Parallel Execution Plan",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/master_planning/PHASE_4_PARALLEL_EXECUTION_PLAN.md",
+      "sha256": "86756b6065fe99d53530a2b62919d24520516f4a084eee0f5b5f4905262d3318",
+      "post_move_sha256": "86756b6065fe99d53530a2b62919d24520516f4a084eee0f5b5f4905262d3318",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_PART_1_ERROR_CALCULATION_REPORT.md",
+      "filename": "PHASE_4_PART_1_ERROR_CALCULATION_REPORT.md",
+      "phase": "Phase 4 Part 1",
+      "category": "Error Calculation Report",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/PART_1_TARGET_AND_LABELS/error_calculation/PHASE_4_PART_1_ERROR_CALCULATION_REPORT.md",
+      "sha256": "af9ceecdbde8338b4cfe7a7495809d1b5cfe68f45043d4174a8a4ad4ac20a1a6",
+      "post_move_sha256": "af9ceecdbde8338b4cfe7a7495809d1b5cfe68f45043d4174a8a4ad4ac20a1a6",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_PART_1_FINAL_REPORT.md",
+      "filename": "PHASE_4_PART_1_FINAL_REPORT.md",
+      "phase": "Phase 4 Part 1",
+      "category": "Final Report",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/PART_1_TARGET_AND_LABELS/reports/PHASE_4_PART_1_FINAL_REPORT.md",
+      "sha256": "60f254ab93de132c33139aed6e7d0aab2c289e109a611e83d187bb21e088e078",
+      "post_move_sha256": "60f254ab93de132c33139aed6e7d0aab2c289e109a611e83d187bb21e088e078",
+      "links_repaired_in_file": 6
+    },
+    {
+      "source_rel": "PHASE_4_PART_1_LABEL_GENERATION_REPORT.md",
+      "filename": "PHASE_4_PART_1_LABEL_GENERATION_REPORT.md",
+      "phase": "Phase 4 Part 1",
+      "category": "Label Generation Report",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/PART_1_TARGET_AND_LABELS/label_generation/PHASE_4_PART_1_LABEL_GENERATION_REPORT.md",
+      "sha256": "67328c5075eb05dce9a0887ad340f97f070aea33ce51d9de156f894f608fd567",
+      "post_move_sha256": "67328c5075eb05dce9a0887ad340f97f070aea33ce51d9de156f894f608fd567",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_PART_1_LABEL_VALIDATION_REPORT.md",
+      "filename": "PHASE_4_PART_1_LABEL_VALIDATION_REPORT.md",
+      "phase": "Phase 4 Part 1",
+      "category": "Label Validation Report",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/PART_1_TARGET_AND_LABELS/validation/PHASE_4_PART_1_LABEL_VALIDATION_REPORT.md",
+      "sha256": "0168103097227280c7ab4e569ad8c73208c991816e8bb7cba262cbbe90f11ab8",
+      "post_move_sha256": "0168103097227280c7ab4e569ad8c73208c991816e8bb7cba262cbbe90f11ab8",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_PART_1_TARGET_CONTRACT.md",
+      "filename": "PHASE_4_PART_1_TARGET_CONTRACT.md",
+      "phase": "Phase 4 Part 1",
+      "category": "Target Contract",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/PART_1_TARGET_AND_LABELS/contracts/PHASE_4_PART_1_TARGET_CONTRACT.md",
+      "sha256": "d1181b7e677209b6da9ba0b3534d11ea0d3940fb7e5706b380bc6c8b823d6386",
+      "post_move_sha256": "d1181b7e677209b6da9ba0b3534d11ea0d3940fb7e5706b380bc6c8b823d6386",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_PART_1_TEST_REPORT.md",
+      "filename": "PHASE_4_PART_1_TEST_REPORT.md",
+      "phase": "Phase 4 Part 1",
+      "category": "Test Report",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/PART_1_TARGET_AND_LABELS/tests/PHASE_4_PART_1_TEST_REPORT.md",
+      "sha256": "910a79cf55dd2f35e8b8602a19500575bd27d4b109fcd839e639803af93d4d15",
+      "post_move_sha256": "910a79cf55dd2f35e8b8602a19500575bd27d4b109fcd839e639803af93d4d15",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_PART_1_VERSIONING_REPORT.md",
+      "filename": "PHASE_4_PART_1_VERSIONING_REPORT.md",
+      "phase": "Phase 4 Part 1",
+      "category": "Versioning Report",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/PART_1_TARGET_AND_LABELS/versioning/PHASE_4_PART_1_VERSIONING_REPORT.md",
+      "sha256": "a1c1184c6aea2c576afd4f27f94b3c4e31b28d26c54beae3262301a8518334c6",
+      "post_move_sha256": "a1c1184c6aea2c576afd4f27f94b3c4e31b28d26c54beae3262301a8518334c6",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_PART_2_AGREEMENT_REPORT.md",
+      "filename": "PHASE_4_PART_2_AGREEMENT_REPORT.md",
+      "phase": "Phase 4 Part 2",
+      "category": "Agreement Report",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/PART_2_FEATURE_ENGINEERING/agreement/PHASE_4_PART_2_AGREEMENT_REPORT.md",
+      "sha256": "c795763cc23a071765f307d8eaa1e3e65fca72e2f35c27746f379bcb8181d1e2",
+      "post_move_sha256": "c795763cc23a071765f307d8eaa1e3e65fca72e2f35c27746f379bcb8181d1e2",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_PART_2_CYCLE_STABILITY_REPORT.md",
+      "filename": "PHASE_4_PART_2_CYCLE_STABILITY_REPORT.md",
+      "phase": "Phase 4 Part 2",
+      "category": "Cycle Stability Report",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/PART_2_FEATURE_ENGINEERING/cycle_stability/PHASE_4_PART_2_CYCLE_STABILITY_REPORT.md",
+      "sha256": "e838301e2f920bfa83d9c02c8a04a35cea4270958c0b46e577ada9f11e395737",
+      "post_move_sha256": "e838301e2f920bfa83d9c02c8a04a35cea4270958c0b46e577ada9f11e395737",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_PART_2_DATA_QUALITY_REPORT.md",
+      "filename": "PHASE_4_PART_2_DATA_QUALITY_REPORT.md",
+      "phase": "Phase 4 Part 2",
+      "category": "Data Quality Report",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/PART_2_FEATURE_ENGINEERING/data_quality/PHASE_4_PART_2_DATA_QUALITY_REPORT.md",
+      "sha256": "292254f8589604346c65f691165e02b7e50196b52b0980c7758626da4dd78d60",
+      "post_move_sha256": "292254f8589604346c65f691165e02b7e50196b52b0980c7758626da4dd78d60",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_PART_2_ENSEMBLE_STATISTICS_REPORT.md",
+      "filename": "PHASE_4_PART_2_ENSEMBLE_STATISTICS_REPORT.md",
+      "phase": "Phase 4 Part 2",
+      "category": "Ensemble Stats Report",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/PART_2_FEATURE_ENGINEERING/ensemble_statistics/PHASE_4_PART_2_ENSEMBLE_STATISTICS_REPORT.md",
+      "sha256": "a8d7cfa60b8b0f8ba2c39b201481201cc5b34cc82abab7c277539257517fc296",
+      "post_move_sha256": "a8d7cfa60b8b0f8ba2c39b201481201cc5b34cc82abab7c277539257517fc296",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_PART_2_FEATURE_SCHEMA_REPORT.md",
+      "filename": "PHASE_4_PART_2_FEATURE_SCHEMA_REPORT.md",
+      "phase": "Phase 4 Part 2",
+      "category": "Feature Schema Report",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/PART_2_FEATURE_ENGINEERING/feature_schema/PHASE_4_PART_2_FEATURE_SCHEMA_REPORT.md",
+      "sha256": "2dd8af512f16790e77efa4dd056b56335054bb156f30267b23ef2ce78db4738d",
+      "post_move_sha256": "2dd8af512f16790e77efa4dd056b56335054bb156f30267b23ef2ce78db4738d",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_PART_2_FINAL_REPORT.md",
+      "filename": "PHASE_4_PART_2_FINAL_REPORT.md",
+      "phase": "Phase 4 Part 2",
+      "category": "Final Report",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/PART_2_FEATURE_ENGINEERING/reports/PHASE_4_PART_2_FINAL_REPORT.md",
+      "sha256": "542fd6b040152e76e10667d7b584a5d2835da595e221ad3e61b1bb558bc5c6b4",
+      "post_move_sha256": "542fd6b040152e76e10667d7b584a5d2835da595e221ad3e61b1bb558bc5c6b4",
+      "links_repaired_in_file": 10
+    },
+    {
+      "source_rel": "PHASE_4_PART_2_HANDOFF_CONTRACT.md",
+      "filename": "PHASE_4_PART_2_HANDOFF_CONTRACT.md",
+      "phase": "Phase 4 Part 2",
+      "category": "Handoff Contract",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/handoff/PHASE_4_PART_2_HANDOFF_CONTRACT.md",
+      "sha256": "81174c84907ad6a2a8dc35b95252377c61dbda3c7837dbe2ed34f99fd98eb005",
+      "post_move_sha256": "81174c84907ad6a2a8dc35b95252377c61dbda3c7837dbe2ed34f99fd98eb005",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_PART_2_LEAD_TIME_REPORT.md",
+      "filename": "PHASE_4_PART_2_LEAD_TIME_REPORT.md",
+      "phase": "Phase 4 Part 2",
+      "category": "Lead-Time Report",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/PART_2_FEATURE_ENGINEERING/lead_time/PHASE_4_PART_2_LEAD_TIME_REPORT.md",
+      "sha256": "d63804b84381d9445e79b1e1acdc31a6a30682d3eaa8fb7247f2bd1e3e184f6c",
+      "post_move_sha256": "d63804b84381d9445e79b1e1acdc31a6a30682d3eaa8fb7247f2bd1e3e184f6c",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_PART_2_LEAKAGE_PREVENTION_REPORT.md",
+      "filename": "PHASE_4_PART_2_LEAKAGE_PREVENTION_REPORT.md",
+      "phase": "Phase 4 Part 2",
+      "category": "Leakage Prevention Report",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/PART_2_FEATURE_ENGINEERING/leakage_prevention/PHASE_4_PART_2_LEAKAGE_PREVENTION_REPORT.md",
+      "sha256": "5d8145bb5d887d53ba06f731701063222e426e0af07762d4269bc754d069498b",
+      "post_move_sha256": "5d8145bb5d887d53ba06f731701063222e426e0af07762d4269bc754d069498b",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_PART_2_PRE_EXECUTION_AUDIT.md",
+      "filename": "PHASE_4_PART_2_PRE_EXECUTION_AUDIT.md",
+      "phase": "Phase 4 Part 2",
+      "category": "Pre-Execution Audit",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/PART_2_FEATURE_ENGINEERING/reports/PHASE_4_PART_2_PRE_EXECUTION_AUDIT.md",
+      "sha256": "ff2f3c92d747de307184aa1fa0bb91c4b3e95ce115474f241b525560260622b3",
+      "post_move_sha256": "ff2f3c92d747de307184aa1fa0bb91c4b3e95ce115474f241b525560260622b3",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_PART_2_TEST_REPORT.md",
+      "filename": "PHASE_4_PART_2_TEST_REPORT.md",
+      "phase": "Phase 4 Part 2",
+      "category": "Test Report",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/PART_2_FEATURE_ENGINEERING/tests/PHASE_4_PART_2_TEST_REPORT.md",
+      "sha256": "f8f31444bdb3e5ba53dc7fb809b126a5eb5ca777aea00712150244efd684a87b",
+      "post_move_sha256": "f8f31444bdb3e5ba53dc7fb809b126a5eb5ca777aea00712150244efd684a87b",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_PART_2_VALIDATION_REPORT.md",
+      "filename": "PHASE_4_PART_2_VALIDATION_REPORT.md",
+      "phase": "Phase 4 Part 2",
+      "category": "Validation Report",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/PART_2_FEATURE_ENGINEERING/validation/PHASE_4_PART_2_VALIDATION_REPORT.md",
+      "sha256": "7782c582cfee27bb66922077d05d962fc692a1de24df0c78527356626b870325",
+      "post_move_sha256": "7782c582cfee27bb66922077d05d962fc692a1de24df0c78527356626b870325",
+      "links_repaired_in_file": 0
+    },
+    {
+      "source_rel": "PHASE_4_SCIENTIFIC_ASSUMPTIONS_REGISTER.md",
+      "filename": "PHASE_4_SCIENTIFIC_ASSUMPTIONS_REGISTER.md",
+      "phase": "Phase 4",
+      "category": "Assumptions Register",
+      "dest_rel": "Brain/04_TARGET_AND_FEATURE_ENGINEERING/PHASE_4/scientific_assumptions/PHASE_4_SCIENTIFIC_ASSUMPTIONS_REGISTER.md",
+      "sha256": "1aa1dd0f244fc57d5e08eee4a66bd4650d74dc3e4b2b5be690c7b58f286f1d09",
+      "post_move_sha256": "1aa1dd0f244fc57d5e08eee4a66bd4650d74dc3e4b2b5be690c7b58f286f1d09",
+      "links_repaired_in_file": 5
+    }
+  ]
+}

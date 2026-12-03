@@ -1,0 +1,85 @@
+{
+  "closure_timestamp_local": "2026-12-02T16:31:00+05:30",
+  "workspace_root": "D:\\Jalpaiguri Hackathon",
+  "final_verdict": "PHASE_0_BLOCKED",
+  "technical_remediation_verdict": "PHASE_0_TECHNICALLY_VERIFIED_WITH_SCIENTIFIC_LIMITATIONS",
+  "authorization_status": {
+    "phase_0_human_approval": "PENDING_BLOCKED",
+    "phase_1_authorization": "NOT_AUTHORIZED",
+    "phase_2_authorization": "NOT_AUTHORIZED"
+  },
+  "subphase_statuses": {
+    "0.1": "DONE",
+    "0.2": "DONE",
+    "0.3": "DONE",
+    "0.4": "DONE",
+    "0.5": "DONE",
+    "0.6": "DONE",
+    "0.7": "BLOCKED",
+    "phase_0_overall": "BLOCKED",
+    "phase_1_plus": "BLOCKED"
+  },
+  "issue_resolution_summary": {
+    "total_issues": 16,
+    "resolved": 10,
+    "partially_resolved": 4,
+    "unresolved_or_deferred": 2,
+    "resolved_ids": ["AUD-001", "AUD-002", "AUD-003", "AUD-004", "AUD-005", "AUD-006", "AUD-007", "AUD-011", "AUD-015", "AUD-016"],
+    "partially_resolved_ids": ["AUD-008", "AUD-009", "AUD-010", "AUD-014"],
+    "unresolved_or_deferred_ids": ["AUD-012", "AUD-013"],
+    "phase_1_roadmap_blocker_ids": ["AUD-013"],
+    "pending_project_owner_decisions": ["C1", "C2", "C3", "C4", "C5"]
+  },
+  "verification_results": {
+    "pip_check_exit_code": 0,
+    "git_status_exit_code": 0,
+    "git_protected_leaks": 0,
+    "scripts_run_post_edit": {
+      "inspect_phase0_samples.py": { "exit_code": 0, "elapsed_seconds": 11.022 },
+      "check_time_alignment.py": { "exit_code": 0, "elapsed_seconds": 1.668 },
+      "check_spatial_alignment.py": { "exit_code": 0, "elapsed_seconds": 2.019 },
+      "generate_matched_samples.py": { "exit_code": 0, "elapsed_seconds": 16.975 }
+    },
+    "pytest_default_temp": {
+      "exit_code": 0,
+      "collected": 23,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 35.83
+    },
+    "pytest_isolated_basetemp": {
+      "exit_code": 0,
+      "collected": 23,
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 33.46
+    },
+    "manifest_integrity": {
+      "unique_files": 46,
+      "grib2_count": 23,
+      "idx_count": 22,
+      "netcdf_count": 1,
+      "total_bytes": 252168389,
+      "sha256_mismatches": 0
+    },
+    "csv_reproducibility": {
+      "matched_cases_csv_sha256": "fa86f7920a3015328d99710d18ec5cf774f8a52d126045bc74a53754906deaa1",
+      "matched_events_summary_csv_sha256": "62f9775961adba3aec4aa5c5da9f68d49f1140c0b5b40ed67ffbd25eb26676a8",
+      "excluded_cases_csv_sha256": "ea6da9a960e529e2c69bf7ad7fbca005691d117cd34e75c9682fcaa40b4a7c7b",
+      "exact_match_across_isolated_run": true
+    },
+    "quantization_audit": {
+      "india_valid_clamp_events": 9561,
+      "india_valid_min_preclamp_diff_mm": -0.09,
+      "global_clamp_events": 3210427,
+      "global_min_preclamp_diff_mm": -0.1
+    },
+    "idx_ensemble_coverage_audit": {
+      "days1_to_10_idx_checked": 21,
+      "all_cover_leads_1_to_9": true
+    }
+  },
+  "backup_reference": "backups/phase0_pre_remediation_20261202T161500/"
+}

@@ -1,0 +1,17 @@
+{
+  "boundary_rule": "strict_greater_than",
+  "c4_approved_by_owner": false,
+  "category_labels": {
+    "0": "NON_BUST",
+    "1": "BUST"
+  },
+  "formula_id": null,
+  "is_synthetic_non_production": false,
+  "lead_invariant": true,
+  "min_obs_floor_mm": null,
+  "status": "BLOCKED_C4_OPEN",
+  "tau_mm": null,
+  "tau_under_mm": null,
+  "threshold_version": "4.3_threshold_config_v1",
+  "units": "mm/day"
+}
