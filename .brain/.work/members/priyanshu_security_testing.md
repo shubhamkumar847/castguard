@@ -12,7 +12,7 @@
 
 ## Dependencies and handoffs
 
-- Inputs received: `backend/castguard/`, `backend/app/`, `.brain/.work/contracts/v1/*.json`, `Brain/08_VALIDATION_AND_HANDOFF/PHASE_8_SECURITY_AUDIT.md`, and `main` (`79dc4f4`).
+- Inputs received: `backend/castguard/`, `backend/app/`, `.brain/.work/contracts/v1/*.json`, `Brain/08_VALIDATION_AND_HANDOFF/PHASE_8_SECURITY_AUDIT.md`, and `origin/main` (`e1c9edf`).
 - Dependencies: `AUTH-CTRL` auth/RBAC before any public `backend/app/` deployment (`SEC-QA-003A`); release checksum regeneration on `main` (`SEC-QA-001`); `bundle_dir` POSIX path fix by data/ML + backend (`SEC-QA-004`).
 - Outputs handed off: Security/QA evidence, `.venv` FastAPI test verification, and stabilized unit tests on `feature/priyanshu-security-testing` (awaiting reviewer approval).
 
