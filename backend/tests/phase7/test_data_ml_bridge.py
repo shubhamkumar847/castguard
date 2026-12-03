@@ -162,34 +162,58 @@ def test_data_ml_status_reports_all_25_subbasins_and_verified_synthetic_bundle()
         assert_no_sensitive_or_path_leak(body)
 
 
-def test_area_v21_endpoint_all_25_subbasins_abstain_when_pickle_absent_and_blocks_leakage() -> None:
+def test_area_v21_endpoint_all_25_subbasins_handles_present_and_absent_pickle(monkeypatch, tmp_path: Path) -> None:
+    from backend.app.services import data_ml_service
+
     subbasins = _list_area_v2_subbasins()
     assert len(subbasins) == 25
     all_25_records = {
-        sb["area_id"]: _sample_area_record(sb["area_id"], forecast_mm=15.0 + i)
-        for i, sb in enumerate(subbasins)
+        sb["area_id"]: _sample_area_record(sb["area_id"], forecast_mm=42.39)
+        for sb in subbasins
     }
 
     with TestClient(
         create_app(Settings(environment="test", api_key_hashes=TEST_API_KEY_HASHES)),
         headers=TEST_SCORER_HEADERS,
     ) as client:
-        resp = client.post(
+        # 1. Verify fail-closed ABSTAIN path when local .pkl is absent
+        monkeypatch.setattr(data_ml_service, "AREA_V21_MODEL_REL", "model_artifacts/does_not_exist_test.pkl")
+        resp_missing = client.post(
             "/api/v1/ml/area-error-v21",
             json={"records_by_area": all_25_records},
         )
-        assert resp.status_code == 200
-        body = resp.json()
-        assert body["snapshot_status"] == "ABSTAIN"
-        assert "LOCAL_MODEL_ARTIFACT_NOT_PRESENT" in body["snapshot_reason_codes"]
-        assert body["p_bust"] is None
-        assert len(body["predictions"]) == 25
+        assert resp_missing.status_code == 200
+        b_missing = resp_missing.json()
+        assert b_missing["snapshot_status"] == "ABSTAIN"
+        assert "LOCAL_MODEL_ARTIFACT_NOT_PRESENT" in b_missing["snapshot_reason_codes"]
+        assert b_missing["p_bust"] is None
+        assert len(b_missing["predictions"]) == 25
         for sb in subbasins:
-            pred = body["predictions"][sb["area_id"]]
-            assert pred["status"] == "ABSTAIN"
-            assert pred["p_bust"] is None
-        assert_no_sensitive_or_path_leak(body)
+            assert b_missing["predictions"][sb["area_id"]]["status"] == "ABSTAIN"
+            assert b_missing["predictions"][sb["area_id"]]["p_bust"] is None
+        assert_no_sensitive_or_path_leak(b_missing)
 
+        # 2. If real local v2.1 pickle exists on disk, verify live 25/25 OK scoring through HTTP
+        monkeypatch.undo()
+        real_pkl = data_ml_service.REPO_ROOT / data_ml_service.AREA_V21_MODEL_REL
+        if real_pkl.is_file():
+            resp_live = client.post(
+                "/api/v1/ml/area-error-v21",
+                json={"records_by_area": all_25_records},
+            )
+            assert resp_live.status_code == 200
+            b_live = resp_live.json()
+            assert b_live["snapshot_status"] == "OK"
+            assert b_live["p_bust"] is None
+            assert b_live["metadata"]["model_artifact_present"] is True
+            assert len(b_live["predictions"]) == 25
+            for sb in subbasins:
+                pred = b_live["predictions"][sb["area_id"]]
+                assert pred["status"] == "OK"
+                assert pred["estimated_abs_error_mm"] >= 0.0
+                assert pred["p_bust"] is None
+
+        # 3. Leakage guard rejects forbidden observation keys with HTTP 422
         bad_25 = dict(all_25_records)
         bad_rec = dict(bad_25["hybas_l7_4070912240"])
         bad_rec["observed_mm"] = 45.0

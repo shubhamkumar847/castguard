@@ -24,6 +24,15 @@ export interface KishanStrings {
   whyLabel: string;
   whySynthetic: string;
   whyPastExample: string;
+  whyCustom: string;
+  whyAreaOk: string;
+  whyAreaAbstain: string;
+  backendGroupLabel: string;
+  areaGroupLabel: string;
+  customCheckLabel: string;
+  areaBadgeOk: string;
+  areaSummaryOk: string;
+  areaAdviceOk: string;
   whereLabel: string;
   whereValue: string;
   whenLabel: string;
@@ -251,6 +260,15 @@ export const TRANSLATIONS: Record<LanguageCode, LanguageStrings> = {
       whyLabel: 'Simple reason:',
       whySynthetic: 'Live local village trust scoring is not active yet — this screen is showing a practice sample.',
       whyPastExample: 'This is a real past rain comparison for checking records, not today’s live village check.',
+      whyCustom: 'You entered custom forecast numbers; calibrated trust scoring is not active yet so use official IMD advisories.',
+      whyAreaOk: 'Sub-basin research model v2.1 estimated likely rainfall difference (± mm), without calibrated flood/trust P(BUST).',
+      whyAreaAbstain: 'Sub-basin model weights are not loaded locally, so CASTGUARD stays safe and abstains.',
+      backendGroupLabel: 'Sample, Custom & Past Checks',
+      areaGroupLabel: '25 River Sub-Basin Locations (Rain Guide)',
+      customCheckLabel: 'Custom Rain Forecast Check (enter 5 values)',
+      areaBadgeOk: 'Sub-basin rain difference guide ready',
+      areaSummaryOk: 'Research estimate only — actual basin rainfall can vary within the uncertainty band shown below.',
+      areaAdviceOk: 'Check your local IMD / Block agriculture or Panchayat notice before spraying, irrigation, or harvesting.',
       whereLabel: 'Place',
       whereValue: 'One small spot near Jalpaiguri (26.5°N, 88.75°E — not the whole river basin)',
       whenLabel: 'Time period (Local Time)',
@@ -416,6 +434,15 @@ export const TRANSLATIONS: Record<LanguageCode, LanguageStrings> = {
       whyLabel: 'সহজ কারণ:',
       whySynthetic: 'লাইভ গ্রামের আস্থা যাচাই এখনও চালু হয়নি — এটি অনুশীলন নমুনা দেখাচ্ছে।',
       whyPastExample: 'এটি অতীতের একটি আসল বৃষ্টির তুলনা, আজকের লাইভ পূর্বাভাস নয়।',
+      whyCustom: 'আপনি নিজের পূর্বাভাস মান দিয়েছেন; পূর্ণ যাচাই মডেল এখনও চালু নয় তাই সরকারি IMD বার্তা দেখুন।',
+      whyAreaOk: 'উপ-অববাহিকা গবেষণা মডেল v2.1 সম্ভাব্য বৃষ্টির পার্থক্য (± মিমি) দেখিয়েছে; এটি সরকারি সতর্কবার্তা নয়।',
+      whyAreaAbstain: 'এই উপ-অববাহিকার মডেল ফাইল লোড না থাকায় CASTGUARD নিরাপদভাবে বিরত আছে।',
+      backendGroupLabel: 'নমুনা, নিজস্ব ও আগের যাচাই',
+      areaGroupLabel: '২৫টি নদী উপ-অববাহিকা এলাকা (বৃষ্টি নির্দেশিকা)',
+      customCheckLabel: 'নিজস্ব বৃষ্টির পূর্বাভাস যাচাই (৫টি মান দিন)',
+      areaBadgeOk: 'উপ-অববাহিকার বৃষ্টির পার্থক্য নির্দেশিকা প্রস্তুত',
+      areaSummaryOk: 'এটি গবেষণা অনুমান মাত্র — আসল বৃষ্টি নিচের সম্ভাব্য সীমার মধ্যে বদলাতে পারে।',
+      areaAdviceOk: 'স্প্রে, সেচ বা ফসল কাটার আগে আপনার ব্লক/পঞ্চায়েত ও সরকারি IMD আবহাওয়া বার্তা অবশ্যই দেখুন।',
       whereLabel: 'স্থান',
       whereValue: 'জলপাইগুড়ির কাছের একটি ছোট বিন্দু (সমগ্র তিস্তা অববাহিকা নয়)',
       whenLabel: 'সময়সীমা (স্থানীয় সময়)',
@@ -575,6 +602,15 @@ export const TRANSLATIONS: Record<LanguageCode, LanguageStrings> = {
       whyLabel: 'सरल कारण:',
       whySynthetic: 'लाइव गांव-स्तर की जांच अभी चालू नहीं है — यह केवल एक नमूना दिखा रहा है।',
       whyPastExample: 'यह पुराने रिकॉर्ड की असली तुलना है, आज का लाइव पूर्वानुमान नहीं।',
+      whyCustom: 'आपने कस्टम बारिश मान दर्ज किए हैं; पूर्ण भरोसा मॉडल अभी सक्रिय नहीं है इसलिए IMD सूचना देखें।',
+      whyAreaOk: 'उप-बेसिन शोध मॉडल v2.1 ने संभावित बारिश अंतर (± मिमी) दिखाया है; यह बाढ़ चेतावनी नहीं है।',
+      whyAreaAbstain: 'उप-बेसिन मॉडल फ़ाइल लोड नहीं है, इसलिए CASTGUARD सुरक्षित रूप से निर्णय नहीं देता।',
+      backendGroupLabel: 'नमूना, कस्टम और पिछली जांच',
+      areaGroupLabel: '25 नदी उप-बेसिन स्थान (बारिश गाइड)',
+      customCheckLabel: 'कस्टम बारिश पूर्वानुमान जांच (5 मान दर्ज करें)',
+      areaBadgeOk: 'उप-बेसिन बारिश अंतर गाइड तैयार है',
+      areaSummaryOk: 'केवल शोध अनुमान — वास्तविक बारिश नीचे दिखाए गए संभावित दायरे में बदल सकती है।',
+      areaAdviceOk: 'सिंचाई, छिड़काव या कटाई से पहले अपने ब्लॉक/पंचायत और सरकारी IMD सूचना जरूर देखें।',
       whereLabel: 'स्थान',
       whereValue: 'जलपाईगुड़ी के पास एक छोटा बिंदु (पूरा बेसिन नहीं)',
       whenLabel: 'समय अवधि (स्थानीय समय)',
@@ -731,6 +767,15 @@ export const TRANSLATIONS: Record<LanguageCode, LanguageStrings> = {
       whyLabel: 'सरल कारण:',
       whySynthetic: 'प्रत्यक्ष गाउँ-स्तर जाँच अझै सक्रिय छैन — अभ्यास नमुना देखाइँदैछ।',
       whyPastExample: 'यो विगतको वास्तविक वर्षाको तुलना हो, आजको प्रत्यक्ष पूर्वानुमान होइन।',
+      whyCustom: 'तपाईंले आफ्नै वर्षा मान राख्नुभएको छ; पूर्ण विश्वास मोडेल सक्रिय नभएकाले IMD सूचना हेर्नुहोस्।',
+      whyAreaOk: 'उप-बेसिन अनुसन्धान मोडेल v2.1 ले सम्भावित वर्षा अन्तर (± मिमी) देखाएको छ; यो बाढी चेतावनी होइन।',
+      whyAreaAbstain: 'उप-बेसिन मोडेल फाइल लोड नभएकोले CASTGUARD सुरक्षित रूपमा मौन छ।',
+      backendGroupLabel: 'नमुना, कस्टम र विगत जाँच',
+      areaGroupLabel: '२५ नदी उप-बेसिन स्थानहरू (वर्षा गाइड)',
+      customCheckLabel: 'कस्टम वर्षा पूर्वानुमान जाँच (५ मान राख्नुहोस्)',
+      areaBadgeOk: 'उप-बेसिन वर्षा अन्तर गाइड तयार छ',
+      areaSummaryOk: 'अनुसन्धान अनुमान मात्र — वास्तविक वर्षा तल देखाइएको सम्भावित दायरामा फरक पर्न सक्छ।',
+      areaAdviceOk: 'सिँचाइ, छर्कने वा बाली भित्र्याउनुअघि स्थानीय IMD र कृषि/पञ्चायत सूचना हेर्नुहोस्।',
       whereLabel: 'स्थान',
       whereValue: 'जलपाइगुडी नजिकको एउटा सानो बिन्दु (पूरा बेसिन होइन)',
       whenLabel: 'समय अवधि (स्थानीय समय)',
