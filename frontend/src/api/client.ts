@@ -1,6 +1,8 @@
 import type {
+  AreaErrorV21Response,
   CasesResponse,
   ContractMetadataResponse,
+  DataMlStatusResponse,
   HealthResponse,
   InlineForecastInput,
   ReadinessResponse,
@@ -149,6 +151,34 @@ export function scoreInlineForecast(payload: InlineForecastInput): Promise<Relia
     body: JSON.stringify({
       ...payload,
       extra_metadata_keys: payload.extra_metadata_keys ?? [],
+    }),
+  });
+}
+
+export function fetchDataMlStatus(): Promise<DataMlStatusResponse> {
+  return requestJson<DataMlStatusResponse>('/api/v1/metadata/data-ml-status');
+}
+
+export function scoreSyntheticPreview(payload: InlineForecastInput): Promise<ReliabilityResponse> {
+  return requestJson<ReliabilityResponse>('/api/v1/ml/synthetic-preview', {
+    method: 'POST',
+    body: JSON.stringify({
+      ...payload,
+      extra_metadata_keys: payload.extra_metadata_keys ?? [],
+    }),
+  });
+}
+
+export function scoreAreaErrorV21(
+  recordsByArea: Record<string, Record<string, unknown>>,
+): Promise<AreaErrorV21Response> {
+  return requestJson<AreaErrorV21Response>('/api/v1/ml/area-error-v21', {
+    method: 'POST',
+    body: JSON.stringify({
+      records_by_area: recordsByArea,
+      forecast_source: 'GEFSv12_retrospective_c00_00Z',
+      valid_window_hours: [3, 27],
+      strict_per_area_ood: false,
     }),
   });
 }

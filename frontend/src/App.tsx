@@ -2,10 +2,13 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   fetchCases,
   fetchContractMetadata,
+  fetchDataMlStatus,
   fetchHealth,
   fetchReadiness,
+  scoreAreaErrorV21,
   scoreInlineForecast,
   scoreReliabilityCase,
+  scoreSyntheticPreview,
 } from './api/client';
 import { AppHeader } from './components/AppHeader';
 import { ScientificView } from './components/ScientificView';
@@ -25,7 +28,9 @@ import {
 } from './i18n/translations';
 import type {
   AppScreen,
+  AreaErrorV21Response,
   ContractMetadataResponse,
+  DataMlStatusResponse,
   HealthResponse,
   InlineForecastInput,
   ReadinessResponse,
@@ -86,6 +91,11 @@ export function App() {
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [readiness, setReadiness] = useState<ReadinessResponse | null>(null);
   const [contractMetadata, setContractMetadata] = useState<ContractMetadataResponse | null>(null);
+  const [dataMlStatus, setDataMlStatus] = useState<DataMlStatusResponse | null>(null);
+  const [syntheticPreview, setSyntheticPreview] = useState<ReliabilityResponse | null>(null);
+  const [areaV21Result, setAreaV21Result] = useState<AreaErrorV21Response | null>(null);
+  const [mlProbeLoading, setMlProbeLoading] = useState<boolean>(false);
+  const [mlProbeError, setMlProbeError] = useState<string | null>(null);
   const [cases, setCases] = useState<string[]>([]);
   const [selectedReplayId, setSelectedReplayId] = useState<string>('CASE-TEESTA-DEMO-001');
   const [selectedRecordId, setSelectedRecordId] = useState<string>('CASE-TEESTA-DEMO-001');
@@ -134,12 +144,14 @@ export function App() {
   const syncTelemetry = useCallback(async () => {
     const [healthData, casesData] = await Promise.all([fetchHealth(), fetchCases()]);
     setHealth(healthData);
-    const [rdRes, metaRes] = await Promise.allSettled([
+    const [rdRes, metaRes, mlStatusRes] = await Promise.allSettled([
       fetchReadiness(),
       fetchContractMetadata(),
+      fetchDataMlStatus(),
     ]);
     if (rdRes.status === 'fulfilled') setReadiness(rdRes.value);
     if (metaRes.status === 'fulfilled') setContractMetadata(metaRes.value);
+    if (mlStatusRes.status === 'fulfilled') setDataMlStatus(mlStatusRes.value);
     return { healthData, casesData };
   }, []);
 
@@ -209,6 +221,41 @@ export function App() {
   useEffect(() => {
     void runCheck();
   }, [runCheck]);
+
+  const runMlLayerChecks = useCallback(async () => {
+    setMlProbeLoading(true);
+    setMlProbeError(null);
+    try {
+      const sampleAreaPayload = {
+        hybas_teesta_probe_01: {
+          area_id: 'hybas_teesta_probe_01',
+          valid_month: 7,
+          valid_day_of_year: 191,
+          forecast_mm: 42.39,
+          fcst_0_3h_mm: 3.39,
+          fcst_3_6h_mm: 4.24,
+          fcst_6_12h_mm: 10.6,
+          fcst_12_18h_mm: 12.72,
+          fcst_18_24h_mm: 10.6,
+          fcst_24_27h_mm: 4.23,
+          fcst_cell_max_mm: 59.85,
+          fcst_cell_std_mm: 10.6,
+        },
+      };
+      const [statusData, synthRes, v21Res] = await Promise.all([
+        fetchDataMlStatus(),
+        scoreSyntheticPreview(inlineInput),
+        scoreAreaErrorV21(sampleAreaPayload),
+      ]);
+      setDataMlStatus(statusData);
+      setSyntheticPreview(synthRes);
+      setAreaV21Result(v21Res);
+    } catch (err) {
+      setMlProbeError(err instanceof Error ? err.message : 'Failed probing backend ML endpoints.');
+    } finally {
+      setMlProbeLoading(false);
+    }
+  }, [inlineInput]);
 
   const switchScreen = useCallback((screen: AppScreen) => {
     setKishanMode(false);
@@ -317,6 +364,12 @@ export function App() {
                 health={health}
                 readiness={readiness}
                 contractMetadata={contractMetadata}
+                dataMlStatus={dataMlStatus}
+                syntheticPreview={syntheticPreview}
+                areaV21Result={areaV21Result}
+                mlProbeLoading={mlProbeLoading}
+                mlProbeError={mlProbeError}
+                onRunMlLayerChecks={() => void runMlLayerChecks()}
                 cases={cases}
                 selectedCaseId={selectedReplayId}
                 onCaseChange={(id) => {

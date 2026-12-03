@@ -222,6 +222,36 @@ class ReliabilityReadinessResponse(BaseModel):
     registered_cases_count: int = 0
 
 
+class AreaErrorV21ScoreRequest(BaseModel):
+    """Offline research-only 25-area GEFSv12 c00 (+3h..+27h) t0 snapshot payload for v2.1 CQR inference."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    records_by_area: dict[str, dict[str, Any]] = Field(..., min_length=1, max_length=25)
+    forecast_source: str = Field(default="GEFSv12_retrospective_c00_00Z", min_length=3, max_length=64)
+    valid_window_hours: tuple[int, int] = (3, 27)
+    strict_per_area_ood: bool = False
+
+    @model_validator(mode="after")
+    def _reject_leakage_keys(self) -> "AreaErrorV21ScoreRequest":
+        import sys
+        from pathlib import Path
+
+        scripts_dir = str(Path(__file__).resolve().parents[3] / "scripts")
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        from area_v2_features import CausalityViolationError, assert_no_forbidden_keys
+
+        for area_id, rec in self.records_by_area.items():
+            if not isinstance(rec, dict):
+                raise ValueError(f"Area '{area_id}' record must be a JSON object.")
+            try:
+                assert_no_forbidden_keys(rec)
+            except CausalityViolationError as exc:
+                raise ValueError(str(exc)) from exc
+        return self
+
+
 class ContractMetadataResponse(BaseModel):
     """Public scientific & safety contract metadata exposed at GET /api/v1/metadata/contract."""
 

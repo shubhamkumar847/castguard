@@ -8,11 +8,17 @@ from backend.app.api.routes.health import get_active_settings
 from backend.app.core.config import Settings
 from backend.app.schemas.common import ErrorResponse
 from backend.app.schemas.reliability import (
+    AreaErrorV21ScoreRequest,
     CaseReplayScoreRequest,
     ContractMetadataResponse,
     ReliabilityReadinessResponse,
     ReliabilityScoreRequest,
     ReliabilityScoreResponse,
+)
+from backend.app.services.data_ml_service import (
+    build_data_ml_status,
+    score_area_error_v21,
+    score_phase5_synthetic_preview,
 )
 from backend.app.services.reliability_service import (
     RuntimeArtifactState,
@@ -107,3 +113,51 @@ def read_cases(
 def read_metadata_contract() -> ContractMetadataResponse:
     """Return immutable scientific & safety boundary contract metadata."""
     return build_contract_metadata()
+
+
+@router.get(
+    "/metadata/data-ml-status",
+    status_code=status.HTTP_200_OK,
+    summary="Live Data & ML Pipeline Connection Status",
+    description=(
+        "Report tracked Data V1/V2 provenance, Exploratory ML benchmarks, local v2.1 pickle status, "
+        "and Phase 5 synthetic LightGBM + Isotonic bundle verification."
+    ),
+)
+def read_data_ml_status() -> dict[str, object]:
+    """Return integrated Data and ML layer telemetry for Frontend & audit views."""
+    return build_data_ml_status()
+
+
+@router.post(
+    "/ml/area-error-v21",
+    status_code=status.HTTP_200_OK,
+    summary="Research-Only Area Error v2.1 Bridge (Fail-Closed ABSTAIN when .pkl Missing)",
+    description=(
+        "Invoke Parinidhi's causal v2.1 AreaErrorEstimatorV21 continuous abs_error_mm/CQR wrapper "
+        "when local gitignored model artifact exists; fails closed to ABSTAIN otherwise. Never emits P(BUST)."
+    ),
+)
+def post_area_error_v21(payload: AreaErrorV21ScoreRequest) -> dict[str, object]:
+    """Run causal v2.1 research-only inference or fail closed when artifact is absent."""
+    return score_area_error_v21(payload)
+
+
+@router.post(
+    "/ml/synthetic-preview",
+    response_model=ReliabilityScoreResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Synthetic-Only Phase 5 LightGBM + Isotonic Reliability Preview",
+    description=(
+        "Execute SHA-256-verified Phase 5 synthetic LightGBM + Isotonic bundle explicitly marked "
+        "is_synthetic_non_production=true while C4/C5 remain OPEN."
+    ),
+)
+def post_synthetic_preview(
+    payload: ReliabilityScoreRequest,
+    request: Request,
+    settings: Settings = Depends(get_active_settings),
+) -> ReliabilityScoreResponse:
+    """Score synthetic LightGBM + Isotonic preview without altering fail-closed /reliability/score."""
+    cid = getattr(request.state, "correlation_id", None)
+    return score_phase5_synthetic_preview(payload, settings, correlation_id=cid)

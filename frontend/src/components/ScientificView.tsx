@@ -4,7 +4,9 @@ import coverageReport from '../../../data/DATASET_V1_COVERAGE_REPORT.json';
 import exploratoryReport from '../../../data/EXPLORATORY_MODEL_V1_REPORT.json';
 import provenanceManifest from '../../../data/PROVENANCE_MANIFEST.json';
 import type {
+  AreaErrorV21Response,
   ContractMetadataResponse,
+  DataMlStatusResponse,
   HealthResponse,
   ReadinessResponse,
   ReliabilityResponse,
@@ -15,6 +17,12 @@ interface ScientificViewProps {
   health: HealthResponse | null;
   readiness?: ReadinessResponse | null;
   contractMetadata?: ContractMetadataResponse | null;
+  dataMlStatus?: DataMlStatusResponse | null;
+  syntheticPreview?: ReliabilityResponse | null;
+  areaV21Result?: AreaErrorV21Response | null;
+  mlProbeLoading?: boolean;
+  mlProbeError?: string | null;
+  onRunMlLayerChecks?: () => void;
   cases: string[];
   selectedCaseId: string;
   onCaseChange: (caseId: string) => void;
@@ -29,6 +37,12 @@ export function ScientificView({
   health,
   readiness,
   contractMetadata,
+  dataMlStatus,
+  syntheticPreview,
+  areaV21Result,
+  mlProbeLoading,
+  mlProbeError,
+  onRunMlLayerChecks,
   cases,
   selectedCaseId,
   onCaseChange,
@@ -185,6 +199,92 @@ export function ScientificView({
             ))}
           </dl>
         ) : null}
+
+        <div className="location-note" style={{ marginTop: '12px' }}>
+          <div className="sci-card-head" style={{ marginBottom: '8px' }}>
+            <div>
+              <strong>Live Data &amp; ML Bridge Telemetry (<code>/api/v1/metadata/data-ml-status</code>)</strong>
+              <p className="muted-note" style={{ margin: '2px 0 0' }}>
+                Verifies tracked Data V1/V2 artifacts, Phase 5 Synthetic LightGBM bundle, and Research V2.1 P8 bridge.
+              </p>
+            </div>
+            {onRunMlLayerChecks && (
+              <button
+                type="button"
+                className="btn btn--inline"
+                onClick={onRunMlLayerChecks}
+                disabled={mlProbeLoading}
+              >
+                <FlaskConical size={15} aria-hidden="true" />
+                {mlProbeLoading ? 'Testing ML Layers…' : 'Test ML Layers'}
+              </button>
+            )}
+          </div>
+
+          <dl className="tech-grid">
+            <div className="tech-item">
+              <dt>Data Layer (V1 + Area V2 Scripts)</dt>
+              <dd>
+                {dataMlStatus
+                  ? `${dataMlStatus.data_layer.included_clean_cases ?? 0} clean JJAS days · area_v2_scripts=${String(dataMlStatus.data_layer.area_v2_scripts_present)}`
+                  : 'Waiting for /api/v1/metadata/data-ml-status'}
+              </dd>
+            </div>
+            <div className="tech-item">
+              <dt>Phase 5 Synthetic ML (LightGBM + Isotonic)</dt>
+              <dd>
+                {dataMlStatus
+                  ? `verified=${String(dataMlStatus.phase5_synthetic_ml.bundle_verified)} · ${dataMlStatus.phase5_synthetic_ml.model_version ?? '—'}`
+                  : '—'}
+              </dd>
+            </div>
+            <div className="tech-item">
+              <dt>Research Area V2.1 Artifact (.pkl)</dt>
+              <dd>
+                {dataMlStatus
+                  ? `present=${String(dataMlStatus.exploratory_ml_v2_1.model_artifact_present)} · emits_p_bust=${String(dataMlStatus.exploratory_ml_v2_1.emits_p_bust)}`
+                  : '—'}
+              </dd>
+            </div>
+            <div className="tech-item">
+              <dt>Exploratory V1 Benchmark (Test 2018–19)</dt>
+              <dd>
+                {dataMlStatus?.exploratory_ml_v1.test_lgbm_mae_mm != null
+                  ? `LGBM MAE ${dataMlStatus.exploratory_ml_v1.test_lgbm_mae_mm} mm vs ${dataMlStatus.exploratory_ml_v1.test_global_median_mae_mm} mm`
+                  : '—'}
+              </dd>
+            </div>
+          </dl>
+
+          {mlProbeError && (
+            <div className="alert alert--error" role="alert" style={{ marginTop: '8px' }}>
+              <strong>ML Probe Error:</strong> {mlProbeError}
+            </div>
+          )}
+
+          {(syntheticPreview || areaV21Result) && (
+            <dl className="tech-grid" style={{ marginTop: '8px' }}>
+              {syntheticPreview && (
+                <div className="tech-item">
+                  <dt>Phase 5 Synthetic LightGBM (/ml/synthetic-preview)</dt>
+                  <dd>
+                    {syntheticPreview.state} · calibrated P(BUST)={formatExpertPBust(syntheticPreview)} ·{' '}
+                    is_synthetic={String(syntheticPreview.is_synthetic_non_production)}
+                  </dd>
+                </div>
+              )}
+              {areaV21Result && (
+                <div className="tech-item">
+                  <dt>Area Error V2.1 Bridge (/ml/area-error-v21)</dt>
+                  <dd>
+                    status={areaV21Result.snapshot_status} ·{' '}
+                    {areaV21Result.snapshot_reason_codes.join(', ') || 'SCORED'} · p_bust=null
+                  </dd>
+                </div>
+              )}
+            </dl>
+          )}
+        </div>
       </section>
 
       {/* 2. Point-Scale Dataset v1 & Provenance */}

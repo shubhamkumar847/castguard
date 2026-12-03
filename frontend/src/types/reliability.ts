@@ -126,6 +126,72 @@ export interface CasesResponse {
   source?: string;
 }
 
+export interface DataMlStatusResponse {
+  status: string;
+  governance: {
+    c4_status: string;
+    c5_status: string;
+    model_training_status: string;
+    production_p_bust_mode: string;
+  };
+  data_layer: {
+    dataset_v1_report_path: string;
+    provenance_manifest_path: string;
+    actual_years?: string | null;
+    included_clean_cases?: number | null;
+    excluded_cases?: number | null;
+    provisional_smoke_case_id?: string | null;
+    provisional_smoke_forecast_mm?: number | null;
+    provisional_smoke_observed_mm?: number | null;
+    area_v2_scripts_present: boolean;
+  };
+  exploratory_ml_v1: {
+    report_path: string;
+    target?: string | null;
+    model_class?: string | null;
+    test_lgbm_mae_mm?: number | null;
+    test_global_median_mae_mm?: number | null;
+    delta_mae_vs_global_median_mm?: number | null;
+    integrated_into_synthetic_api: boolean;
+    bust_threshold_defined: boolean;
+  };
+  exploratory_ml_v2_1: {
+    inference_module: string;
+    endpoint: string;
+    model_relative_path: string;
+    model_artifact_present: boolean;
+    model_sha256: string | null;
+    research_only: boolean;
+    emits_p_bust: boolean;
+  };
+  phase5_synthetic_ml: {
+    bundle_dir: string;
+    endpoint: string;
+    bundle_verified: boolean;
+    model_version: string | null;
+    calibrator_version: string | null;
+    bundle_sha256: string | null;
+    is_synthetic_non_production: boolean;
+  };
+}
+
+export interface AreaErrorV21Response {
+  metadata: {
+    model_version?: string;
+    model_artifact_present?: boolean;
+    model_relative_path?: string;
+    forecast_source_supported?: string;
+    research_only?: boolean;
+    advisory_output?: boolean;
+    operational_output?: boolean;
+    [key: string]: unknown;
+  };
+  snapshot_status: string;
+  snapshot_reason_codes: string[];
+  predictions: Record<string, unknown>;
+  p_bust: null;
+}
+
 export interface EffectiveDecision {
   effectiveState: ReliabilityState;
   rawBackendState: ReliabilityState;

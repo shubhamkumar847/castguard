@@ -107,6 +107,78 @@ function mockFastApi(scoreOverride?: ReliabilityResponse) {
     if (url.endsWith('/api/v1/cases')) {
       return new Response(JSON.stringify({ cases: ['CASE-TEESTA-DEMO-001'] }), { status: 200 });
     }
+    if (url.endsWith('/api/v1/metadata/data-ml-status')) {
+      return new Response(
+        JSON.stringify({
+          status: 'connected',
+          governance: {
+            c4_status: 'OPEN',
+            c5_status: 'OPEN',
+            model_training_status: 'NOT_AUTHORIZED',
+            production_p_bust_mode: 'FAIL_CLOSED_ABSTAIN',
+          },
+          data_layer: {
+            dataset_v1_report_path: 'data/DATASET_V1_COVERAGE_REPORT.json',
+            provenance_manifest_path: 'data/PROVENANCE_MANIFEST.json',
+            included_clean_cases: 1220,
+            area_v2_scripts_present: true,
+          },
+          exploratory_ml_v1: {
+            report_path: 'data/EXPLORATORY_MODEL_V1_REPORT.json',
+            test_lgbm_mae_mm: 9.6361,
+            test_global_median_mae_mm: 16.8945,
+            integrated_into_synthetic_api: false,
+            bust_threshold_defined: false,
+          },
+          exploratory_ml_v2_1: {
+            inference_module: 'scripts/infer_exploratory_area_v2.py',
+            endpoint: '/api/v1/ml/area-error-v21',
+            model_relative_path: 'model_artifacts/exploratory_lgbm_area_abs_error_v2_1.pkl',
+            model_artifact_present: false,
+            model_sha256: null,
+            research_only: true,
+            emits_p_bust: false,
+          },
+          phase5_synthetic_ml: {
+            bundle_dir: 'data/reports/phase5_synthetic_validation/bundle_v0_1_0_synth',
+            endpoint: '/api/v1/ml/synthetic-preview',
+            bundle_verified: true,
+            model_version: '5.4_lightgbm_trainer_v1',
+            calibrator_version: '5.5_calibrator_v1',
+            bundle_sha256: 'b'.repeat(64),
+            is_synthetic_non_production: true,
+          },
+        }),
+        { status: 200 },
+      );
+    }
+    if (url.endsWith('/api/v1/ml/synthetic-preview')) {
+      return new Response(
+        JSON.stringify(
+          makeResponse({
+            decision: 'TRUST',
+            state: 'TRUST',
+            p_bust: 0.14,
+            abstained: false,
+            calibrated: true,
+            is_synthetic_non_production: true,
+          }),
+        ),
+        { status: 200 },
+      );
+    }
+    if (url.endsWith('/api/v1/ml/area-error-v21')) {
+      return new Response(
+        JSON.stringify({
+          metadata: { research_only: true, model_artifact_present: false },
+          snapshot_status: 'ABSTAIN',
+          snapshot_reason_codes: ['LOCAL_MODEL_ARTIFACT_NOT_PRESENT'],
+          predictions: {},
+          p_bust: null,
+        }),
+        { status: 200 },
+      );
+    }
     return new Response(JSON.stringify(sample), { status: 200 });
   });
 }
@@ -214,6 +286,17 @@ describe('CASTGUARD Backend-Frontend Integration & §1–§6 Safety', () => {
     });
     expect(screen.getByText('42.39 mm')).toBeInTheDocument();
     expect(screen.getAllByText(/43\.46 mm/i).length).toBeGreaterThanOrEqual(2);
+
+    // Dataset Status (Scientific Version) & Test ML Layers live bridge
+    fireEvent.click(screen.getByRole('button', { name: 'Scientific Version' }));
+    await waitFor(() => {
+      expect(screen.getByText(/1220 clean JJAS days/i)).toBeInTheDocument();
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Test ML Layers/i }));
+    await waitFor(() => {
+      expect(screen.getByText(/LOCAL_MODEL_ARTIFACT_NOT_PRESENT/i)).toBeInTheDocument();
+      expect(screen.getByText(/calibrated P\(BUST\)=0\.14/i)).toBeInTheDocument();
+    });
 
     // Provenance shows live SHA-256 + FastAPI readiness
     fireEvent.click(screen.getByRole('button', { name: 'Provenance' }));

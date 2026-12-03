@@ -1,1 +1,3 @@
+*.json -text
+*.txt -text
 calibration_bins.csv -text
