@@ -1,10 +1,12 @@
 import copy
 import json
+import logging
 import sys
 import threading
 import unittest
 from datetime import datetime
 from pathlib import Path
+from unittest import mock
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -483,6 +485,72 @@ class HttpApiTests(unittest.TestCase):
         )
         self.assertEqual(status_null, 200)
         self.assertIsNone(headers_null.get("Access-Control-Allow-Origin"))
+
+    def test_invalid_feature_values_rejected(self):
+        for bad_features in (
+            {"source_complete": True, "ood_score": "bad"},
+            {"source_complete": True, "ood_score": True},
+            {"source_complete": True, "ood_score": float("nan")},
+            {"source_complete": True, "ood_score": 0.1, "ensemble_spread": "high"},
+        ):
+            case = _make_case(features=bad_features)
+            with self.assertRaises(CaseValidationError):
+                score_case(case)
+
+    def test_non_object_json_and_unknown_endpoint_error_shape(self):
+        status_arr, _, payload_arr = _http_request(
+            f"{self.base_url}/api/v1/reliability/score",
+            method="POST",
+            body=b"[]",
+        )
+        self.assertEqual(status_arr, 400)
+        self.assertEqual(set(payload_arr.keys()), {"error", "message"})
+        self.assertEqual(payload_arr["error"], "INVALID_REQUEST_BODY")
+
+        status_404, _, payload_404 = _http_request(f"{self.base_url}/api/v1/does-not-exist")
+        self.assertEqual(status_404, 404)
+        self.assertEqual(set(payload_404.keys()), {"error", "message"})
+        self.assertEqual(payload_404["error"], "NOT_FOUND")
+
+    def test_no_stack_trace_leakage_on_internal_error(self):
+        with mock.patch(
+            "castguard.server.score_case",
+            side_effect=RuntimeError("SENSITIVE_INTERNAL_TRACE_SECRET"),
+        ):
+            status, _, payload = _http_request(
+                f"{self.base_url}/api/v1/reliability/score",
+                method="POST",
+                body=json.dumps({"case_id": "demo-001"}).encode("utf-8"),
+            )
+        self.assertEqual(status, 500)
+        self.assertEqual(
+            payload,
+            {"error": "INTERNAL_ERROR", "message": "An internal error occurred."},
+        )
+        serialized = json.dumps(payload)
+        self.assertNotIn("Traceback", serialized)
+        self.assertNotIn("RuntimeError", serialized)
+        self.assertNotIn("SENSITIVE_INTERNAL_TRACE_SECRET", serialized)
+
+    def test_no_secret_or_payload_leakage_in_http_logs(self):
+        with self.assertLogs("castguard.http", level=logging.INFO) as captured:
+            status, _, _ = _http_request(
+                f"{self.base_url}/api/v1/reliability/score",
+                method="POST",
+                body=json.dumps({"case_id": "demo-001"}).encode("utf-8"),
+                headers={"Authorization": "Bearer super-secret-token-12345"},
+            )
+        self.assertEqual(status, 200)
+        self.assertEqual(len(captured.records), 1)
+        log_entry = json.loads(captured.records[0].getMessage())
+        self.assertEqual(set(log_entry.keys()), {"method", "path", "status_code", "duration_ms"})
+        self.assertEqual(log_entry["method"], "POST")
+        self.assertEqual(log_entry["path"], "/api/v1/reliability/score")
+        self.assertEqual(log_entry["status_code"], 200)
+        raw_logs = "\n".join(captured.output)
+        self.assertNotIn("super-secret-token-12345", raw_logs)
+        self.assertNotIn("Authorization", raw_logs)
+        self.assertNotIn("ensemble_spread", raw_logs)
 
 
 if __name__ == "__main__":

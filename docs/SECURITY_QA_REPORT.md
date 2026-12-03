@@ -1,0 +1,78 @@
+# CASTGUARD Security & QA Report
+
+- **Workstream:** Priyanshu — Security + Testing (`feature/priyanshu-security-testing`)
+- **Reviewer / Approval Status:** `TODO` (pending peer/lead review)
+- **Scope:** Security review, test strategy, QA evidence, release/security checks, and verification support for the CASTGUARD repository (synthetic replay backend, contracts, repository hygiene, and test suite).
+
+---
+
+## 1. Scope & Files Reviewed
+
+- **Governance & Contracts:** `README.md`, `.brain/PROJECT.brain.json`, `.brain/.work/members/priyanshu_security_testing.md`, `.brain/tools/validate_brain.py`, `.brain/SHA256SUMS.txt`, `.brain/.work/contracts/v1/*.json`
+- **Synthetic Replay Backend (`backend/castguard/`):** `config.py`, `errors.py`, `cases.py`, `scoring.py`, `responses.py`, `core.py`, `server.py`, `__init__.py`, `__main__.py`
+- **FastAPI Backend (`backend/app/`):** `main.py`, `core/exceptions.py` (inspected for exception/CORS parity)
+- **Frontend & Docs:** `frontend/README.md`, `frontend/index.html`, `docs/SYNTHETIC_REPLAY_RUNBOOK.md`, `backend/README.md`
+- **Tests & Hygiene:** `tests/test_synthetic_replay_unittest.py`, `.gitignore`, `.env.example`, `requirements.txt`, `scripts/check_causality.py`
+
+---
+
+## 2. Security & Safety Checks Performed
+
+### 2.1 Input Validation (`backend/castguard/server.py`, `backend/castguard/cases.py`, `backend/castguard/scoring.py`)
+- **Malformed JSON:** Rejected with HTTP `400` (`INVALID_JSON`); non-object JSON payloads (e.g., `[]`) rejected with HTTP `400` (`INVALID_REQUEST_BODY`).
+- **Missing / Empty / Unexpected Request Fields:** Missing or whitespace-only `case_id` rejected with HTTP `400` (`CASE_ID_REQUIRED`); unknown keys rejected with HTTP `400` (`UNEXPECTED_REQUEST_FIELDS`); invalid/mismatched `expected_feature_schema_version` rejected with HTTP `400`.
+- **Unknown Case IDs:** Rejected with HTTP `404` (`UNKNOWN_CASE_ID`).
+- **Case & Feature Validation:** Enforces `fixture_type == "SYNTHETIC_REPLAY_ONLY"`, required case fields, finite numeric `lat`/`lon` in `[-90, 90]` / `[-180, 180]` (rejecting `bool`/`NaN`), ISO-8601 `issue_time` and `valid_time` with `valid_time >= issue_time`, and finite numeric features (`ood_score`, `ensemble_spread`, `model_disagreement`).
+
+### 2.2 API Safety
+- **No Stack Trace Leakage:** Unhandled exceptions in `server.py` return HTTP `500` with `{"error": "INTERNAL_ERROR", "message": "An internal error occurred."}` and never include tracebacks or internal exception strings. (`backend/app/main.py` also sets `debug=False` and uses sanitized `register_exception_handlers`.)
+- **No Secrets in Logs:** `castguard.http` logs only JSON lines with `method`, `path`, `status_code`, and `duration_ms`; headers (`Authorization`) and full request/response payloads are not logged.
+- **File Paths, Deserialization & Execution:** Case loading uses `json.loads` (no `pickle`/`yaml.load`/`eval`/`exec`) from configured `CASTGUARD_CASES_PATH` (not user-supplied request paths). No external weather APIs or network calls exist in `backend/castguard/`.
+
+### 2.3 CORS
+- `CASTGUARD_ALLOWED_ORIGIN` defaults to `http://localhost:3000,http://127.0.0.1:3000` (exact-origin match only; no wildcard `*`).
+- `Origin: null` (e.g., `file://`) is rejected by default and documented in `backend/README.md` and `docs/SYNTHETIC_REPLAY_RUNBOOK.md`.
+
+### 2.4 Repository Hygiene
+- `.gitignore` excludes `.env`, `.env.*` (except `!.env.example`), `*.pem`, `*.key`, `secrets/`, `data/raw/`, `data/interim/`, `data/processed/`, `__pycache__/`, `*.py[cod]`, `.venv/`, `node_modules/`, and model binaries.
+- `git ls-files` confirmed zero tracked `.env`, `.pem`, `.key`, `secrets/`, or `__pycache__`/`*.pyc` files.
+- `.env.example` contains only non-secret placeholders (`__REPLACE_WITH_EARTHDATA_TOKEN__` commented out).
+- Research PDFs (`.brain/.research/papers/*.pdf`) and `deliverables/` are intentional tracked governance artifacts.
+
+### 2.5 Backend Scientific & Causality Safety
+- `validate_case()` rejects non-null `verification.value` at `t0`.
+- `evaluate_reliability()` accepts only `features` and never reads `verification`.
+- `build_reliability_response()` enforces `advisory_only: true`, `state in {"TRUST", "CAUTION", "ABSTAIN"}`, and `p_bust: null` for `ABSTAIN` (and for `SYNTHETIC_REPLAY_ONLY` fixtures).
+
+---
+
+## 3. Exact Validation Commands & Results
+
+| Command | Result | Details |
+| --- | --- | --- |
+| `python .brain/tools/validate_brain.py` | **PASS** (exit `0`) | `PASS: CASTGUARD brain structure, schemas, fixture, and final assets are present.` |
+| `python scripts/check_causality.py` | **PASS** (exit `0`) | `PASS: replay fixture contains no verification value at issue time` |
+| `python -m compileall -q backend scripts tests` | **PASS** (exit `0`) | All Python modules in `backend/`, `scripts/`, and `tests/` compiled cleanly. |
+| `python -m unittest tests.test_synthetic_replay_unittest -v` | **PASS** (exit `0`) | `Ran 28 tests in 0.693s — OK` (includes new tests for invalid features, non-object JSON/404 shape, no stack-trace leakage, and no secret/payload leakage in HTTP logs). |
+| `python -m unittest discover -s tests -p '*unittest.py' -v` | **PARTIAL / FAIL** (exit `1`) | `Ran 43 tests in 1.004s — FAILED (errors=1, skipped=1)`: `test_point_dataset_v1_unittest` failed to import (`ModuleNotFoundError: No module named 'urllib3'` in `scripts/build_point_dataset_v1.py`); `test_point_scale_alignment_smoke_record` skipped (opt-in `CASTGUARD_RUN_REAL_DATA_TESTS=1` with `data/raw/`). All remaining 41 tests passed. |
+| `.brain/SHA256SUMS.txt` verification script | **DRIFT DETECTED** | `entries=114 missing=1 mismatches=25` after prior team merges into `main`. |
+
+---
+
+## 4. Security & QA Findings
+
+| ID | Severity | Finding | Status |
+| --- | --- | --- | --- |
+| `SEC-QA-001` | **Medium** | `.brain/SHA256SUMS.txt` is out of sync with `main` (`1` missing path, `25` hash mismatches) following recent multi-branch merges. | Open (manifest update deferred to release/integration step so `main` files outside this branch's scope are not altered here). |
+| `SEC-QA-002` | **Low** | `tests/test_point_dataset_v1_unittest.py` fails to import in the base Python environment due to missing `urllib3` (required by `scripts/build_point_dataset_v1.py`, which belongs to the separate `environment-data.yml` environment). | Open (environment separation / test-import guard needed in data workstream). |
+| `SEC-QA-003` | **Info** | `backend/castguard/` synthetic replay endpoints have no authentication/rate-limiting because the service is restricted to `127.0.0.1` synthetic replay only. | Accepted for synthetic-only local prototype; must be revisited before any non-local deployment. |
+
+---
+
+## 5. Limitations & Unresolved Risks
+
+- **Synthetic-only scope:** `backend/castguard/` is a deterministic synthetic replay prototype (`p_bust` is `null` in synthetic mode); it does not perform live NWP ingestion, model training, or empirical calibration, and proves software-path behavior only.
+- **Unresolved risks:**
+  1. `SHA256SUMS.txt` checksum drift (`SEC-QA-001`) until regenerated on `main`.
+  2. `test_point_dataset_v1_unittest.py` import failure in environments without `urllib3` (`SEC-QA-002`).
+  3. FastAPI (`backend/app/`) pytest suites (`tests/api/`, `backend/tests/`) were not executed in this stdlib-focused security/unittest pass.
