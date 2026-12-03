@@ -13,6 +13,7 @@ import provenanceManifest from '../../../data/PROVENANCE_MANIFEST.json';
 import type { LanguageStrings } from '../i18n/translations';
 import type {
   AreaErrorV21Response,
+  AreaV2SubbasinMeta,
   DataMlStatusResponse,
   HealthResponse,
   InlineForecastInput,
@@ -36,6 +37,34 @@ import {
 export const VERIFIED_SMOKE_OPTION_ID = 'verified-smoke-2019-07-10';
 export const CUSTOM_GEFS_OPTION_ID = 'custom-gefs-inline';
 export const AREA_BASIN_OPTION_PREFIX = 'area-basin:';
+
+export const DEFAULT_25_SUBBASINS: AreaV2SubbasinMeta[] = [
+  { area_id: 'hybas_l7_4070912240', hybas_id: 4070912240, hydrobasins_level: 7, region_group: 'Teesta_L7', area_label: 'Teesta basin (Sikkim-North Bengal, HydroBASINS L7)' },
+  { area_id: 'hybas_l6_4060865930', hybas_id: 4060865930, hydrobasins_level: 6, region_group: 'Brahmaputra', area_label: 'Brahmaputra - Upper Assam / Dibrugarh-Lohit-Siang reach' },
+  { area_id: 'hybas_l6_4060884570', hybas_id: 4060884570, hydrobasins_level: 6, region_group: 'Brahmaputra', area_label: 'Brahmaputra - Central Assam / Kopili-Karbi Anglong' },
+  { area_id: 'hybas_l6_4060838850', hybas_id: 4060838850, hydrobasins_level: 6, region_group: 'Brahmaputra', area_label: 'Brahmaputra - Upper Arunachal / Siang-Dibang' },
+  { area_id: 'hybas_l6_4060900680', hybas_id: 4060900680, hydrobasins_level: 6, region_group: 'Brahmaputra', area_label: 'Brahmaputra - Lower Assam / Goalpara-Manas reach' },
+  { area_id: 'hybas_l6_4060870190', hybas_id: 4060870190, hydrobasins_level: 6, region_group: 'Brahmaputra', area_label: 'Brahmaputra - Dhansiri (Assam-Nagaland)' },
+  { area_id: 'hybas_l6_4060835610', hybas_id: 4060835610, hydrobasins_level: 6, region_group: 'Brahmaputra', area_label: 'Brahmaputra - Lohit / Eastern Arunachal' },
+  { area_id: 'hybas_l6_4060836200', hybas_id: 4060836200, hydrobasins_level: 6, region_group: 'Brahmaputra', area_label: 'Brahmaputra - Subansiri (Arunachal)' },
+  { area_id: 'hybas_l6_4060872230', hybas_id: 4060872230, hydrobasins_level: 6, region_group: 'Brahmaputra', area_label: 'Brahmaputra - Jia Bharali / Kameng (Assam-Arunachal)' },
+  { area_id: 'hybas_l6_4060949690', hybas_id: 4060949690, hydrobasins_level: 6, region_group: 'Barak_Meghna', area_label: 'Barak-Meghna - Tripura / Lower Barak-Manu' },
+  { area_id: 'hybas_l6_4060929440', hybas_id: 4060929440, hydrobasins_level: 6, region_group: 'Barak_Meghna', area_label: 'Barak-Meghna - Southern Barak / Mizoram-Cachar' },
+  { area_id: 'hybas_l6_4060947390', hybas_id: 4060947390, hydrobasins_level: 6, region_group: 'Barak_Meghna', area_label: 'Barak-Meghna - Upper Barak (Manipur-Assam)' },
+  { area_id: 'hybas_l6_4060914430', hybas_id: 4060914430, hydrobasins_level: 6, region_group: 'Lower_Ganga', area_label: 'Lower Ganga - Punpun-Phalgu / South Bihar-Jharkhand' },
+  { area_id: 'hybas_l6_4060909770', hybas_id: 4060909770, hydrobasins_level: 6, region_group: 'Lower_Ganga', area_label: 'Lower Ganga - Burhi Gandak-Bagmati (North Bihar)' },
+  { area_id: 'hybas_l6_4060914420', hybas_id: 4060914420, hydrobasins_level: 6, region_group: 'Lower_Ganga', area_label: 'Lower Ganga - Central Bihar / Patna-Ganga reach' },
+  { area_id: 'hybas_l6_4060921230', hybas_id: 4060921230, hydrobasins_level: 6, region_group: 'Lower_Ganga', area_label: 'Lower Ganga - Mahananda plains (Bihar-North Bengal)' },
+  { area_id: 'hybas_l6_4060911800', hybas_id: 4060911800, hydrobasins_level: 6, region_group: 'Lower_Ganga', area_label: 'Lower Ganga - Lower Kosi-Kamla plains (Bihar)' },
+  { area_id: 'hybas_l6_4060901850', hybas_id: 4060901850, hydrobasins_level: 6, region_group: 'Lower_Ganga', area_label: 'Lower Ganga - Lower Gandak (NW Bihar-E. UP border)' },
+  { area_id: 'hybas_l6_4060911950', hybas_id: 4060911950, hydrobasins_level: 6, region_group: 'Lower_Ganga', area_label: 'Lower Ganga - Bhagalpur-Santhal Pargana reach' },
+  { area_id: 'hybas_l6_4060026610', hybas_id: 4060026610, hydrobasins_level: 6, region_group: 'Eastern_Plateau_Coastal', area_label: 'Eastern Plateau/Bengal - Damodar-Mayurakshi-Lower WB' },
+  { area_id: 'hybas_l6_4060026820', hybas_id: 4060026820, hydrobasins_level: 6, region_group: 'Eastern_Plateau_Coastal', area_label: 'Eastern Plateau - Subarnarekha (Jharkhand-WB-Odisha)' },
+  { area_id: 'hybas_l6_4061033360', hybas_id: 4061033360, hydrobasins_level: 6, region_group: 'Eastern_Plateau_Coastal', area_label: 'Eastern Coastal - Baitarani-Lower Brahmani (Odisha)' },
+  { area_id: 'hybas_l6_4061017890', hybas_id: 4061017890, hydrobasins_level: 6, region_group: 'Eastern_Plateau_Coastal', area_label: 'Eastern Plateau - Upper Brahmani / Sankh-Koel (JH-OD)' },
+  { area_id: 'hybas_l6_4060026830', hybas_id: 4060026830, hydrobasins_level: 6, region_group: 'Eastern_Plateau_Coastal', area_label: 'Eastern Coastal - Budhabalanga-Balasore (Odisha-WB)' },
+  { area_id: 'hybas_l6_4060026260', hybas_id: 4060026260, hydrobasins_level: 6, region_group: 'Eastern_Plateau_Coastal', area_label: 'Lower Bengal Coastal - Hooghly-Sundarbans West' },
+];
 
 interface ScreenDashboardProps {
   health: HealthResponse | null;
@@ -80,7 +109,11 @@ export function ScreenDashboard({
   const selectedBasinId = isAreaBasin
     ? selectedRecordId.slice(AREA_BASIN_OPTION_PREFIX.length)
     : null;
-  const areaSubbasins = dataMlStatus?.data_layer.area_v2_subbasins ?? [];
+  const areaSubbasins =
+    dataMlStatus?.data_layer.area_v2_subbasins &&
+    dataMlStatus.data_layer.area_v2_subbasins.length > 0
+      ? dataMlStatus.data_layer.area_v2_subbasins
+      : DEFAULT_25_SUBBASINS;
   const selectedBasinMeta = selectedBasinId
     ? areaSubbasins.find((sb) => sb.area_id === selectedBasinId) ?? null
     : null;

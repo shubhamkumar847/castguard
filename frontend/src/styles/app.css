@@ -576,6 +576,60 @@ summary:focus-visible {
   font-size: 0.96rem;
 }
 
+.kishan-basin-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.kishan-basin-picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.92rem;
+  color: var(--noaa-dark-blue);
+}
+
+.kishan-basin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 4px 2px;
+}
+
+.kishan-basin-chip {
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  line-height: 1.25;
+}
+
+.kishan-basin-chip:hover:not(:disabled) {
+  border-color: #047857;
+  background: #ecfdf5;
+}
+
+.kishan-basin-chip--active {
+  border-color: #047857;
+  background: #047857;
+  color: #ffffff;
+}
+
+.kishan-basin-chip--active:hover:not(:disabled) {
+  background: #065f46;
+}
+
 .kishan-switch-footer {
   display: flex;
   flex-wrap: wrap;

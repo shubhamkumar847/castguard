@@ -390,6 +390,9 @@ describe('CASTGUARD Backend-Frontend Integration & §1–§6 Safety', () => {
 
     await waitFor(() => {
       expect(kishanSelect.querySelectorAll('option').length).toBeGreaterThanOrEqual(28);
+      expect(
+        screen.getByTestId('kishan-25-locations-picker').querySelectorAll('button').length,
+      ).toBe(25);
     });
 
     // Switch to Custom Rain Check inside Kishan Mode

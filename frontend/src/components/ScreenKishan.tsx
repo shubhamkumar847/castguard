@@ -27,6 +27,7 @@ import {
 import {
   AREA_BASIN_OPTION_PREFIX,
   CUSTOM_GEFS_OPTION_ID,
+  DEFAULT_25_SUBBASINS,
   VERIFIED_SMOKE_OPTION_ID,
 } from './ScreenDashboard';
 import {
@@ -79,7 +80,11 @@ export function ScreenKishan({
   const selectedBasinId = isAreaBasin
     ? selectedRecordId.slice(AREA_BASIN_OPTION_PREFIX.length)
     : null;
-  const areaSubbasins = dataMlStatus?.data_layer.area_v2_subbasins ?? [];
+  const areaSubbasins =
+    dataMlStatus?.data_layer.area_v2_subbasins &&
+    dataMlStatus.data_layer.area_v2_subbasins.length > 0
+      ? dataMlStatus.data_layer.area_v2_subbasins
+      : DEFAULT_25_SUBBASINS;
   const selectedBasinMeta = selectedBasinId
     ? areaSubbasins.find((sb) => sb.area_id === selectedBasinId) ?? null
     : null;
@@ -460,6 +465,32 @@ export function ScreenKishan({
             <RefreshCw size={20} aria-hidden="true" />
             {loading && !isVerifiedSmoke ? t.checkingButton : k.checkButton}
           </button>
+
+          <div className="kishan-basin-picker" data-testid="kishan-25-locations-picker">
+            <div className="kishan-basin-picker-head">
+              <strong>{k.areaGroupLabel}</strong>
+              <span className="muted-note">{areaSubbasins.length} locations</span>
+            </div>
+            <div className="kishan-basin-grid" role="group" aria-label={k.areaGroupLabel}>
+              {areaSubbasins.map((sb, idx) => {
+                const optionValue = `${AREA_BASIN_OPTION_PREFIX}${sb.area_id}`;
+                const isSelected = selectedRecordId === optionValue;
+                const shortLabel = sb.area_label.replace(/\s*\([^)]*\)/g, '');
+                return (
+                  <button
+                    key={sb.area_id}
+                    type="button"
+                    className={`kishan-basin-chip${isSelected ? ' kishan-basin-chip--active' : ''}`}
+                    onClick={() => onSelectRecord(optionValue)}
+                    disabled={loading}
+                    title={sb.area_label}
+                  >
+                    {`${idx + 1}. ${shortLabel}`}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
