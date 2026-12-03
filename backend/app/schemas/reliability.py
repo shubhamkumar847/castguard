@@ -9,7 +9,7 @@ import numpy as np
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 ReliabilityState = Literal["TRUST", "CAUTION", "ABSTAIN"]
-APPROVED_TRUST_WORDING: Literal["NO ELEVATED BUST SIGNAL"] = "NO ELEVATED BUST SIGNAL"
+APPROVED_TRUST_WORDING: Literal["No elevated bust signal"] = "No elevated bust signal"
 APPROVED_C1_PRODUCT = "GEFSv12_reforecast"
 APPROVED_C1_MEMBERS: tuple[str, ...] = ("c00", "p01", "p02", "p03", "p04")
 APPROVED_C3_RESOLUTION_DEG = 0.25
@@ -102,8 +102,33 @@ class ReliabilityScoreRequest(BaseModel):
 class ReliabilityScoreResponse(BaseModel):
     """Fail-closed operational reliability response (P(BUST) != flood probability)."""
 
-    model_config = ConfigDict(extra="forbid")
-
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={
+            "examples": [
+                {
+                    "status": "success",
+                    "case_id": "CASE-TEESTA-DEMO-001",
+                    "decision": "ABSTAIN",
+                    "state": "ABSTAIN",
+                    "abstained": True,
+                    "p_bust": None,
+                    "calibrated": False,
+                    "ood_detected": False,
+                    "ood_reasons": [],
+                    "decision_label": "ABSTAIN — INSUFFICIENT OR OUT-OF-SCOPE EVIDENCE",
+                    "label": "ABSTAIN — INSUFFICIENT OR OUT-OF-SCOPE EVIDENCE",
+                    "reason_codes": ["ARTIFACT_MISSING", "POLICY_NOT_APPROVED"],
+                    "abstain_reason": "Artifacts not configured (C4/C5 gates open).",
+                    "evidence": [],
+                    "provenance": {},
+                    "input_provenance_sha256": "0" * 64,
+                    "feature_schema_version": "4.7_feature_schema_v1",
+                    "safety_notice": SAFE_PIPELINE_DISCLAIMER,
+                }
+            ]
+        },
+    )
     decision: ReliabilityState
     decision_label: str
     p_bust: float | None = Field(default=None, ge=0.0, le=1.0)
@@ -146,8 +171,34 @@ class ReliabilityScoreResponse(BaseModel):
 class ReliabilityReadinessResponse(BaseModel):
     """Readiness report detailing component availability, C4/C5 gates, and ABSTAIN safety mode."""
 
-    model_config = ConfigDict(extra="forbid")
-
+    model_config = ConfigDict(
+        extra="forbid",
+        json_schema_extra={
+            "examples": [
+                {
+                    "service_status": "degraded_fail_closed_abstain",
+                    "ready_for_calibrated_scoring": False,
+                    "fallback_mode": "FAIL_CLOSED_ABSTAIN",
+                    "c4_approved": False,
+                    "c5_approved": False,
+                    "model_loaded": False,
+                    "calibration_loaded": False,
+                    "model_version": None,
+                    "calibration_version": None,
+                    "reason": "Artifacts not configured (C4/C5 gates open).",
+                    "safety_notice": SAFE_PIPELINE_DISCLAIMER,
+                    "status": "not_ready",
+                    "api": "healthy",
+                    "case_repository": "healthy",
+                    "model": "unavailable",
+                    "calibrator": "unavailable",
+                    "threshold_policy": "not_approved",
+                    "scoring_ready": False,
+                    "registered_cases_count": 0,
+                }
+            ]
+        },
+    )
     service_status: Literal["ready", "degraded_fail_closed_abstain"]
     ready_for_calibrated_scoring: bool
     fallback_mode: Literal["FAIL_CLOSED_ABSTAIN"] = "FAIL_CLOSED_ABSTAIN"
@@ -181,5 +232,5 @@ class ContractMetadataResponse(BaseModel):
     approved_c2: dict[str, Any]
     approved_c3: dict[str, Any]
     open_gates: dict[str, str]
-    approved_trust_wording: Literal["NO ELEVATED BUST SIGNAL"] = APPROVED_TRUST_WORDING
+    approved_trust_wording: Literal["No elevated bust signal"] = APPROVED_TRUST_WORDING
     safety_notice: str = SAFE_PIPELINE_DISCLAIMER

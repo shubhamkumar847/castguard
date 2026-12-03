@@ -148,7 +148,7 @@ def orchestrate_case_scoring(
         integrity=effective_integrity,
     )
     legacy_label = (
-        "NO ELEVATED BUST SIGNAL"
+        "No elevated bust signal"
         if p6_resp.state == "TRUST"
         else (
             "ELEVATED BUST SIGNAL"

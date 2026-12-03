@@ -88,7 +88,7 @@ const FASTAPI_CONTRACT: ContractMetadataResponse = {
   approved_c2: { lead_days: [1, 9] },
   approved_c3: { domain: 'indian_mainland', resolution_deg: 0.25, reference_valid_cells: 4964 },
   open_gates: { C4: 'OPEN', C5: 'OPEN', 'AUD-013': 'UNRESOLVED' },
-  approved_trust_wording: 'NO ELEVATED BUST SIGNAL',
+  approved_trust_wording: 'No elevated bust signal',
 };
 
 function mockFastApi(scoreOverride?: ReliabilityResponse) {

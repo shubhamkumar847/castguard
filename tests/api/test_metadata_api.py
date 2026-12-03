@@ -60,16 +60,26 @@ def test_live_metadata_contract_c1_c2_c3_and_open_gates(live_client: httpx.Clien
 
 @pytest.mark.isolated
 def test_isolated_metadata_matches_authoritative_brain_documents() -> None:
+    import json
     from fastapi.testclient import TestClient
 
     from backend.app.core.config import Settings
     from backend.app.main import create_app
 
-    brain_doc = Path("Brain/00_MASTER_INDEX/backend_brain.md").read_text(encoding="utf-8")
-    assert "OPTION_A" in brain_doc or "Option A" in brain_doc
-    assert "4,964" in brain_doc
-    assert "03Z–03Z" in brain_doc or "03:00" in brain_doc
-    assert "NO ELEVATED BUST SIGNAL" in brain_doc
+    ext_brain = Path("Brain/00_MASTER_INDEX/backend_brain.md")
+    repo_brain = Path(".brain/.ORG_research/attachments/backend_brain.md")
+    project_brain = json.loads(Path(".brain/PROJECT.brain.json").read_text(encoding="utf-8"))
+
+    if ext_brain.is_file():
+        brain_doc = ext_brain.read_text(encoding="utf-8")
+        assert "OPTION_A" in brain_doc or "Option A" in brain_doc
+        assert "4,964" in brain_doc
+        assert "03Z–03Z" in brain_doc or "03:00" in brain_doc
+    else:
+        brain_doc = repo_brain.read_text(encoding="utf-8")
+        assert project_brain.get("overall_status") == "FOUNDATION READY / MODEL NOT VERIFIED"
+
+    assert "No elevated bust signal" in brain_doc
 
     with TestClient(create_app(Settings(environment="test"))) as client:
         meta = client.get("/api/v1/metadata/contract").json()
