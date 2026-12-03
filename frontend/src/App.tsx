@@ -14,6 +14,7 @@ import { AppHeader } from './components/AppHeader';
 import { ScientificView } from './components/ScientificView';
 import { ScreenCaseHistory } from './components/ScreenCaseHistory';
 import {
+  AREA_BASIN_OPTION_PREFIX,
   CUSTOM_GEFS_OPTION_ID,
   ScreenDashboard,
   VERIFIED_SMOKE_OPTION_ID,
@@ -222,14 +223,9 @@ export function App() {
     void runCheck();
   }, [runCheck]);
 
-  const runMlLayerChecks = useCallback(async () => {
-    setMlProbeLoading(true);
-    setMlProbeError(null);
-    try {
-      const statusData = await fetchDataMlStatus();
-      setDataMlStatus(statusData);
-
-      const subbasins = statusData.data_layer.area_v2_subbasins ?? [];
+  const build25BasinRecords = useCallback(
+    (statusData: DataMlStatusResponse | null) => {
+      const subbasins = statusData?.data_layer.area_v2_subbasins ?? [];
       const fallbackIds = subbasins.length > 0 ? subbasins.map((s) => s.area_id) : ['hybas_l7_4070912240'];
       const recordsByArea: Record<string, Record<string, unknown>> = {};
       for (const areaId of fallbackIds) {
@@ -248,6 +244,18 @@ export function App() {
           fcst_cell_std_mm: 10.6,
         };
       }
+      return recordsByArea;
+    },
+    [],
+  );
+
+  const runMlLayerChecks = useCallback(async () => {
+    setMlProbeLoading(true);
+    setMlProbeError(null);
+    try {
+      const statusData = await fetchDataMlStatus();
+      setDataMlStatus(statusData);
+      const recordsByArea = build25BasinRecords(statusData);
 
       const [synthRes, v21Res] = await Promise.all([
         scoreSyntheticPreview(inlineInput),
@@ -260,7 +268,26 @@ export function App() {
     } finally {
       setMlProbeLoading(false);
     }
-  }, [inlineInput]);
+  }, [build25BasinRecords, inlineInput]);
+
+  const runAreaBasinCheck = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const statusData = dataMlStatus ?? (await fetchDataMlStatus());
+      if (!dataMlStatus) {
+        setDataMlStatus(statusData);
+      }
+      const v21Res = await scoreAreaErrorV21(build25BasinRecords(statusData));
+      setAreaV21Result(v21Res);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : 'Failed scoring 25-sub-basin Area v2.1 check.',
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, [build25BasinRecords, dataMlStatus]);
 
   const switchScreen = useCallback((screen: AppScreen) => {
     setKishanMode(false);
@@ -279,6 +306,10 @@ export function App() {
       void runInlineCheck(inlineInput);
       return;
     }
+    if (recordId.startsWith(AREA_BASIN_OPTION_PREFIX)) {
+      void runAreaBasinCheck();
+      return;
+    }
     setSelectedReplayId(recordId);
     void runCheck(recordId);
   };
@@ -289,6 +320,8 @@ export function App() {
       void runCheck(selectedReplayId);
     } else if (selectedRecordId === CUSTOM_GEFS_OPTION_ID) {
       void runInlineCheck(inlineInput);
+    } else if (selectedRecordId.startsWith(AREA_BASIN_OPTION_PREFIX)) {
+      void runAreaBasinCheck();
     } else {
       void runCheck(selectedReplayId);
     }
@@ -336,6 +369,8 @@ export function App() {
               <ScreenDashboard
                 health={health}
                 readiness={readiness}
+                dataMlStatus={dataMlStatus}
+                areaV21Result={areaV21Result}
                 cases={cases}
                 selectedRecordId={selectedRecordId}
                 onSelectRecord={handleSelectRecord}

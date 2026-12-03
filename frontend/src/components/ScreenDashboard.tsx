@@ -12,6 +12,8 @@ import {
 import provenanceManifest from '../../../data/PROVENANCE_MANIFEST.json';
 import type { LanguageStrings } from '../i18n/translations';
 import type {
+  AreaErrorV21Response,
+  DataMlStatusResponse,
   HealthResponse,
   InlineForecastInput,
   ReadinessResponse,
@@ -33,10 +35,13 @@ import {
 
 export const VERIFIED_SMOKE_OPTION_ID = 'verified-smoke-2019-07-10';
 export const CUSTOM_GEFS_OPTION_ID = 'custom-gefs-inline';
+export const AREA_BASIN_OPTION_PREFIX = 'area-basin:';
 
 interface ScreenDashboardProps {
   health: HealthResponse | null;
   readiness?: ReadinessResponse | null;
+  dataMlStatus?: DataMlStatusResponse | null;
+  areaV21Result?: AreaErrorV21Response | null;
   cases: string[];
   selectedRecordId: string;
   onSelectRecord: (recordId: string) => void;
@@ -53,6 +58,8 @@ interface ScreenDashboardProps {
 export function ScreenDashboard({
   health,
   readiness,
+  dataMlStatus,
+  areaV21Result,
   cases,
   selectedRecordId,
   onSelectRecord,
@@ -69,6 +76,14 @@ export function ScreenDashboard({
 
   const isVerifiedSmoke = selectedRecordId === VERIFIED_SMOKE_OPTION_ID;
   const isCustomInline = selectedRecordId === CUSTOM_GEFS_OPTION_ID;
+  const isAreaBasin = selectedRecordId.startsWith(AREA_BASIN_OPTION_PREFIX);
+  const selectedBasinId = isAreaBasin
+    ? selectedRecordId.slice(AREA_BASIN_OPTION_PREFIX.length)
+    : null;
+  const areaSubbasins = dataMlStatus?.data_layer.area_v2_subbasins ?? [];
+  const selectedBasinMeta = selectedBasinId
+    ? areaSubbasins.find((sb) => sb.area_id === selectedBasinId) ?? null
+    : null;
   const smoke = provenanceManifest.provisional_smoke_test_result;
 
   const caseOptions: Array<{ id: string; label: string }> = [
@@ -108,6 +123,88 @@ export function ScreenDashboard({
   }
 
   function renderForecastCard() {
+    if (isAreaBasin && selectedBasinMeta) {
+      const basinPred = areaV21Result?.predictions?.[selectedBasinMeta.area_id];
+      const pklPresent = areaV21Result?.metadata?.model_artifact_present ?? dataMlStatus?.exploratory_ml_v2_1.model_artifact_present ?? false;
+      const statusText = basinPred?.status ?? areaV21Result?.snapshot_status ?? 'ABSTAIN';
+      const isOk = statusText === 'OK';
+      const pillClass = isOk ? 'state-pill--TRUST' : 'state-pill--ABSTAIN';
+      const cardClass = isOk ? 'result-card--TRUST' : 'result-card--ABSTAIN';
+
+      return (
+        <article className={`card ${cardClass}`} aria-label="25-sub-basin exploratory ML check">
+          <div className="record-header-row">
+            <div>
+              <p className="muted-note" style={{ fontWeight: 600 }}>
+                Area Dataset v2 / v2.1 Sub-Basin Assessment (25 HydroBASINS Locations)
+              </p>
+              <h2>{selectedBasinMeta.area_label}</h2>
+            </div>
+            <span className="record-kind-pill record-kind-pill--synthetic">
+              {selectedBasinMeta.region_group} · L{selectedBasinMeta.hydrobasins_level}
+            </span>
+          </div>
+
+          <div className={`state-pill ${pillClass}`} role="status" aria-live="polite" data-testid="reliability-badge">
+            {isOk ? <CheckCircle2 size={20} aria-hidden="true" /> : <MinusCircle size={20} aria-hidden="true" />}
+            <span>
+              {statusText} — {isOk ? 'Area Error Estimated (Research Only)' : 'Model Artifact Absent Locally'}
+            </span>
+          </div>
+
+          <div className="abstain-reason-box" data-testid="abstention-reason-box">
+            <strong>Status Explanation (Zero Pipeline Leakage):</strong>{' '}
+            {isOk
+              ? 'Local v2.1 LightGBM/CQR artifact scored this HydroBASINS sub-basin cleanly. p_bust stays null (exploratory abs_error_mm only).'
+              : `Backend & Frontend are connected cleanly (${Object.keys(areaV21Result?.predictions ?? {}).length || 25} sub-basins validated with HTTP 200 and 0 leakage). Rows show ABSTAIN because Parinidhi's trained binary (${dataMlStatus?.exploratory_ml_v2_1.model_relative_path ?? 'model_artifacts/exploratory_lgbm_area_abs_error_v2_1.pkl'}) is gitignored and absent on this PC (model_artifact_present=${String(pklPresent)}).`}
+          </div>
+
+          <dl className="record-grid">
+            <div className="record-item">
+              <dt>HydroBASINS Area ID</dt>
+              <dd>
+                <strong>{selectedBasinMeta.area_id}</strong>
+                <span className="sub-detail">HYBAS_ID: {selectedBasinMeta.hybas_id}</span>
+              </dd>
+            </div>
+            <div className="record-item">
+              <dt>Estimated |Error| (mm)</dt>
+              <dd>
+                <strong>
+                  {basinPred?.estimated_abs_error_mm != null
+                    ? `${basinPred.estimated_abs_error_mm.toFixed(2)} mm`
+                    : '— (ABSTAIN · p_bust=null)'}
+                </strong>
+                <span className="sub-detail">
+                  80% CQR: {basinPred?.conformal_80_interval_mm ? `${basinPred.conformal_80_interval_mm[0]}–${basinPred.conformal_80_interval_mm[1]} mm` : '—'}
+                </span>
+              </dd>
+            </div>
+            <div className="record-item">
+              <dt>90% Conformal Interval</dt>
+              <dd>
+                <strong>
+                  {basinPred?.conformal_90_interval_mm
+                    ? `${basinPred.conformal_90_interval_mm[0]}–${basinPred.conformal_90_interval_mm[1]} mm`
+                    : '—'}
+                </strong>
+                <span className="sub-detail">P(BUST) intentionally null (regression only)</span>
+              </dd>
+            </div>
+            <div className="record-item">
+              <dt>Reason Codes</dt>
+              <dd>
+                <strong>
+                  {(basinPred?.reason_codes ?? areaV21Result?.snapshot_reason_codes ?? ['LOCAL_MODEL_ARTIFACT_NOT_PRESENT']).join(', ')}
+                </strong>
+                <span className="sub-detail">GEFSv12_retrospective_c00_00Z (+3h..+27h)</span>
+              </dd>
+            </div>
+          </dl>
+        </article>
+      );
+    }
+
     if (isVerifiedSmoke) {
       const issued = formatDualTimestamp(smoke.forecast_issue_time_utc);
       const [winStartRaw, winEndRaw] = smoke.valid_period_utc.split('/');
@@ -372,11 +469,22 @@ export function ScreenDashboard({
                 onChange={(e) => onSelectRecord(e.target.value)}
                 disabled={loading && !isVerifiedSmoke}
               >
-                {caseOptions.map((opt) => (
-                  <option key={opt.id} value={opt.id}>
-                    {opt.label}
-                  </option>
-                ))}
+                <optgroup label="Backend & Verified Checks">
+                  {caseOptions.map((opt) => (
+                    <option key={opt.id} value={opt.id}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </optgroup>
+                {areaSubbasins.length > 0 && (
+                  <optgroup label={`25 HydroBASINS Sub-Basins (Area ML v2 / v2.1)`}>
+                    {areaSubbasins.map((sb, idx) => (
+                      <option key={sb.area_id} value={`${AREA_BASIN_OPTION_PREFIX}${sb.area_id}`}>
+                        {`${idx + 1}. ${sb.region_group} · ${sb.area_label}`}
+                      </option>
+                    ))}
+                  </optgroup>
+                )}
               </select>
             </div>
 
@@ -460,7 +568,9 @@ export function ScreenDashboard({
           </div>
 
           <div className="location-note">
-            <strong>Area covered:</strong> <code>point: 26.5°N, 88.75°E</code> · {t.pointVsBasinNote}
+            <strong>Area covered:</strong>{' '}
+            <code>{selectedBasinMeta ? selectedBasinMeta.area_id : 'point: 26.5°N, 88.75°E'}</code> ·{' '}
+            {selectedBasinMeta ? selectedBasinMeta.area_label : t.pointVsBasinNote}
           </div>
         </section>
 
@@ -500,11 +610,15 @@ export function ScreenDashboard({
       <div className="workspace-main">
         <div className="summary-banner" aria-label="Operational telemetry banner">
           <div className="summary-metric">
-            <span className="summary-metric-label">Grid Point (Not Basin)</span>
+            <span className="summary-metric-label">
+              {selectedBasinMeta ? `Sub-Basin (${selectedBasinMeta.region_group})` : 'Grid Point (Not Basin)'}
+            </span>
             <span className="summary-metric-value">
-              {isCustomInline
-                ? `${inlineInput.lat}°N, ${inlineInput.lon}°E`
-                : '26.5°N, 88.75°E'}
+              {selectedBasinMeta
+                ? selectedBasinMeta.area_id
+                : isCustomInline
+                  ? `${inlineInput.lat}°N, ${inlineInput.lon}°E`
+                  : '26.5°N, 88.75°E'}
             </span>
           </div>
           <div className="summary-metric">

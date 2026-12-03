@@ -315,6 +315,18 @@ describe('CASTGUARD Backend-Frontend Integration & §1–§6 Safety', () => {
     expect(screen.getByText('42.39 mm')).toBeInTheDocument();
     expect(screen.getAllByText(/43\.46 mm/i).length).toBeGreaterThanOrEqual(2);
 
+    // 25 HydroBASINS sub-basin selection directly from Quick Check dropdown
+    await waitFor(() => {
+      expect(screen.getByRole('option', { name: /1\. Teesta_L7/i })).toBeInTheDocument();
+    });
+    fireEvent.change(screen.getByLabelText(/Choose a sample or verified check/i), {
+      target: { value: 'area-basin:hybas_l7_4070912240' },
+    });
+    await waitFor(() => {
+      expect(screen.getByText(/HYBAS_ID: 4070912240/i)).toBeInTheDocument();
+      expect(screen.getByText(/25 sub-basins validated/i)).toBeInTheDocument();
+    });
+
     // Dataset Status (Scientific Version) & Test ML Layers live bridge across all 25 locations
     fireEvent.click(screen.getByRole('button', { name: 'Scientific Version' }));
     await waitFor(() => {
