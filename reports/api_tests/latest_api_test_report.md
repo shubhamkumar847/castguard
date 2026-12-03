@@ -1,6 +1,6 @@
 # CASTGUARD Automated API Verification Report
 
-**Generated At (UTC):** `2026-12-03T00:36:55.855982+00:00`  
+**Generated At (UTC):** `2026-12-03T00:42:30.057237+00:00`  
 **Target Live Server:** `http://127.0.0.1:8000` (`ONLINE`)  
 **Scope Boundary:** Phase 0–8 verification only (no scientific overrides, no policy approvals, no Phase 9+)
 
@@ -19,6 +19,7 @@
 |---|---|---|---|
 | `GET` | `/api/v1/health` | `HTTP 200` | Liveness JSON + UTC ISO timestamp + sanitized headers |
 | `GET` | `/api/v1/reliability/readiness` | `HTTP 200` | 19 component & governance readiness fields (`FAIL_CLOSED_ABSTAIN`) |
+| `GET` | `/api/v1/cases` | `HTTP 200` | Registered or default synthetic demo replay case ID list |
 | `GET` | `/api/v1/metadata/contract` | `HTTP 200` | Approved `C1–C3` `Option A`, `4,964` cells, `C4`/`C5` `OPEN` |
 | `POST` | `/api/v1/reliability/score` | `HTTP 404` | `CASE-EXAMPLE-001` returns `404 CASE_NOT_FOUND`; valid inline returns `200 ABSTAIN` |
 | `GET` | `/docs` | `HTTP 200` | Swagger UI HTML with `SwaggerUIBundle` |
@@ -29,10 +30,12 @@
 
 ### Mode A — Live HTTP Tests (`http://127.0.0.1:8000`)
 - **Server Availability:** `ONLINE`
-- **Summary:** `total=28`, `PASS=27`, `FAIL=0`, `SKIPPED=1`
+- **Summary:** `total=30`, `PASS=29`, `FAIL=0`, `SKIPPED=1`
 
 | Test Name | Expected Behavior | Actual Behavior | Status |
 |---|---|---|---|
+| `tests.api.test_cases_api::test_live_cases_positive_contract_and_method_guard` | GET /api/v1/cases returns HTTP 200 case list and rejects POST with 405 | Passed assertions | **`PASS`** |
+| `tests.api.test_cases_api::test_live_score_default_teesta_demo_case_abstains_safely` | CASE-TEESTA-DEMO-001 returns 200 fail-closed ABSTAIN with synthetic flag | Passed assertions | **`PASS`** |
 | `tests.api.test_error_handling::test_live_error_envelopes_400_404_422` | 400/404/422 errors return sanitized ErrorResponse with correlation_id | Passed assertions | **`PASS`** |
 | `tests.api.test_health_api::test_live_health_positive_contract` | GET /api/v1/health returns HTTP 200 healthy JSON with UTC timestamp | Passed assertions | **`PASS`** |
 | `tests.api.test_health_api::test_live_health_unsupported_http_methods[POST]` | Unsupported HTTP methods on /health return sanitized 405 | Passed assertions | **`PASS`** |
@@ -63,10 +66,11 @@
 | `tests.api.test_security_boundaries::test_live_security_cors_preflight_and_label_injection_sanitization` | Live label injection returns 422 sanitized; CORS disallows credentials | Passed assertions | **`PASS`** |
 
 ### Mode B — Isolated FastAPI `TestClient` & Dependency Override Tests
-- **Summary:** `total=12`, `PASS=12`, `FAIL=0`, `SKIPPED=0`
+- **Summary:** `total=13`, `PASS=13`, `FAIL=0`, `SKIPPED=0`
 
 | Test Name | Expected Behavior | Actual Behavior | Status |
 |---|---|---|---|
+| `tests.api.test_cases_api::test_isolated_cases_listing_repository_vs_default_demo` | GET /api/v1/cases returns registered cases or default demo when manifest unset | Passed assertions | **`PASS`** |
 | `tests.api.test_error_handling::test_isolated_error_envelopes_503_and_500_without_leaks` | 503 and 500 handlers hide tracebacks, filesystem paths, and secrets | Passed assertions | **`PASS`** |
 | `tests.api.test_health_api::test_isolated_health_provider_failure_returns_sanitized_503` | Health provider error returns sanitized HTTP 503 | Passed assertions | **`PASS`** |
 | `tests.api.test_metadata_api::test_isolated_metadata_matches_authoritative_brain_documents` | Metadata aligns with authoritative Brain index | Passed assertions | **`PASS`** |

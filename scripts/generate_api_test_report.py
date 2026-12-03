@@ -60,6 +60,9 @@ def _parse_junit(xml_path: pathlib.Path) -> tuple[dict[str, int], list[dict[str,
 
 def _expected_behavior_hint(test_name: str) -> str:
     hints = {
+        "test_live_cases_positive_contract_and_method_guard": "GET /api/v1/cases returns HTTP 200 case list and rejects POST with 405",
+        "test_live_score_default_teesta_demo_case_abstains_safely": "CASE-TEESTA-DEMO-001 returns 200 fail-closed ABSTAIN with synthetic flag",
+        "test_isolated_cases_listing_repository_vs_default_demo": "GET /api/v1/cases returns registered cases or default demo when manifest unset",
         "test_live_health_positive_contract": "GET /api/v1/health returns HTTP 200 healthy JSON with UTC timestamp",
         "test_live_health_unsupported_http_methods": "Unsupported HTTP methods on /health return sanitized 405",
         "test_isolated_health_provider_failure_returns_sanitized_503": "Health provider error returns sanitized HTTP 503",
@@ -102,6 +105,7 @@ def _probe_live(base_url: str) -> dict[str, Any]:
             for method, path, kw in [
                 ("GET", "/api/v1/health", {}),
                 ("GET", "/api/v1/reliability/readiness", {}),
+                ("GET", "/api/v1/cases", {}),
                 ("GET", "/api/v1/metadata/contract", {}),
                 ("POST", "/api/v1/reliability/score", {"json": {"case_id": "CASE-EXAMPLE-001", "expected_feature_schema_version": "4.7_feature_schema_v1"}}),
                 ("GET", "/docs", {}),
@@ -174,6 +178,7 @@ def main() -> int:
     for route_key, expected_desc in [
         ("GET /api/v1/health", "Liveness JSON + UTC ISO timestamp + sanitized headers"),
         ("GET /api/v1/reliability/readiness", "19 component & governance readiness fields (`FAIL_CLOSED_ABSTAIN`)"),
+        ("GET /api/v1/cases", "Registered or default synthetic demo replay case ID list"),
         ("GET /api/v1/metadata/contract", "Approved `C1–C3` `Option A`, `4,964` cells, `C4`/`C5` `OPEN`"),
         ("POST /api/v1/reliability/score", "`CASE-EXAMPLE-001` returns `404 CASE_NOT_FOUND`; valid inline returns `200 ABSTAIN`"),
         ("GET /docs", "Swagger UI HTML with `SwaggerUIBundle`"),
