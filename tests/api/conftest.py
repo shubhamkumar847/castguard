@@ -14,10 +14,19 @@ import pytest
 from fastapi.testclient import TestClient
 
 from backend.app.core.config import Settings
+from backend.app.core.security import hash_api_key
 from backend.app.main import create_app
 from backend.app.services.reliability_service import RuntimeArtifactState
 
 DEFAULT_API_BASE_URL = os.environ.get("CASTGUARD_API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
+TEST_READER_KEY = os.environ.get("CASTGUARD_TEST_READER_KEY", "castguard-test-reader-key")
+TEST_SCORER_KEY = os.environ.get("CASTGUARD_TEST_SCORER_KEY", "castguard-test-scorer-key")
+TEST_API_KEY_HASHES = {
+    hash_api_key(TEST_READER_KEY): "reader",
+    hash_api_key(TEST_SCORER_KEY): "scorer",
+}
+TEST_READER_HEADERS = {"Authorization": f"Bearer {TEST_READER_KEY}"}
+TEST_SCORER_HEADERS = {"Authorization": f"Bearer {TEST_SCORER_KEY}"}
 SYNTH_BUNDLE_DIR = Path("data/reports/phase5_synthetic_validation/bundle_v0_1_0_synth")
 APPROVED_C1_MEMBERS = ("c00", "p01", "p02", "p03", "p04")
 
@@ -112,7 +121,12 @@ def api_base_url(request: pytest.FixtureRequest) -> str:
 @pytest.fixture(scope="session")
 def live_client(api_base_url: str) -> httpx.Client:
     """Real HTTP client targeting the live local backend (never falls back to mocks)."""
-    client = httpx.Client(base_url=api_base_url, trust_env=False, timeout=10.0)
+    client = httpx.Client(
+        base_url=api_base_url,
+        headers=TEST_SCORER_HEADERS,
+        trust_env=False,
+        timeout=10.0,
+    )
     try:
         resp = client.get("/api/v1/health")
     except Exception as exc:
@@ -135,10 +149,22 @@ def isolated_app_factory():
         *,
         settings: Settings | None = None,
         artifact_state: RuntimeArtifactState | None = None,
+        default_headers: dict[str, str] | None = None,
+        preserve_settings: bool = False,
     ) -> TestClient:
-        app = create_app(settings or Settings(environment="test"))
+        if settings is None:
+            resolved_settings = Settings(
+                environment="test",
+                api_key_hashes=TEST_API_KEY_HASHES,
+            )
+        elif not preserve_settings and settings.auth_enabled and not settings.api_key_hashes:
+            resolved_settings = settings.model_copy(update={"api_key_hashes": TEST_API_KEY_HASHES})
+        else:
+            resolved_settings = settings
+        app = create_app(resolved_settings)
         if artifact_state is not None:
             app.state.artifact_state = artifact_state
-        return TestClient(app, raise_server_exceptions=False)
+        client_headers = TEST_SCORER_HEADERS if default_headers is None else default_headers
+        return TestClient(app, raise_server_exceptions=False, headers=client_headers)
 
     return _factory

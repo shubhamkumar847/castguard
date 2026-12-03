@@ -10,6 +10,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from backend.app.core.logging import get_correlation_id, reset_correlation_id, set_correlation_id
+from backend.app.core.security import ForbiddenError, UnauthorizedError
 from backend.app.repositories.case_repository import (
     CaseRepositoryError,
     InvalidCaseIdError,
@@ -30,6 +31,34 @@ def _resolve_correlation_id(request: Request) -> str:
 
 def register_exception_handlers(app: FastAPI) -> None:
     """Attach safe, sanitized JSON exception handlers to the FastAPI instance."""
+
+    @app.exception_handler(UnauthorizedError)
+    async def unauthorized_handler(request: Request, _exc: UnauthorizedError) -> JSONResponse:
+        cid = _resolve_correlation_id(request)
+        body = ErrorResponse(
+            code="UNAUTHORIZED",
+            message="Authentication credentials are missing or invalid.",
+            correlation_id=cid,
+        )
+        return JSONResponse(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            content=body.model_dump(),
+            headers={"X-Correlation-ID": cid, "WWW-Authenticate": "Bearer"},
+        )
+
+    @app.exception_handler(ForbiddenError)
+    async def forbidden_handler(request: Request, _exc: ForbiddenError) -> JSONResponse:
+        cid = _resolve_correlation_id(request)
+        body = ErrorResponse(
+            code="FORBIDDEN",
+            message="Insufficient permissions for this endpoint.",
+            correlation_id=cid,
+        )
+        return JSONResponse(
+            status_code=status.HTTP_403_FORBIDDEN,
+            content=body.model_dump(),
+            headers={"X-Correlation-ID": cid},
+        )
 
     @app.exception_handler(RequestValidationError)
     async def validation_exception_handler(request: Request, exc: RequestValidationError) -> JSONResponse:

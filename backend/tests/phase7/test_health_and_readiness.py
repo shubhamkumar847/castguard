@@ -12,14 +12,15 @@ from backend.app.repositories.case_repository import TrustedCaseRepository
 from backend.app.services.reliability_service import RuntimeArtifactState
 from backend.runtime.decision.threshold_policy import build_threshold_policy_artifact
 from backend.runtime.inference.model_loader import TrustedModelLoader
+from backend.tests.auth_helpers import TEST_API_KEY_HASHES, TEST_SCORER_HEADERS
 from backend.tests.phase7.test_case_repository import _sample_sealed_case
 
 SYNTH_BUNDLE_DIR = Path("data/reports/phase5_synthetic_validation/bundle_v0_1_0_synth")
 
 
 def test_liveness_and_component_readiness_without_paths_or_secrets(tmp_path: Path) -> None:
-    app = create_app(Settings(environment="test"))
-    with TestClient(app) as client:
+    app = create_app(Settings(environment="test", api_key_hashes=TEST_API_KEY_HASHES))
+    with TestClient(app, headers=TEST_SCORER_HEADERS) as client:
         # Liveness succeeds independently of scientific artifacts
         h = client.get("/api/v1/health")
         assert h.status_code == 200
@@ -73,8 +74,14 @@ def test_liveness_and_component_readiness_without_paths_or_secrets(tmp_path: Pat
 
     # Corrupt case manifest path on startup -> case_repository reports unavailable cleanly (zero paths leaked)
     bad_manifest = tmp_path / "missing_cases.json"
-    app_bad = create_app(Settings(environment="test", case_manifest_path=bad_manifest))
-    with TestClient(app_bad) as client_bad:
+    app_bad = create_app(
+        Settings(
+            environment="test",
+            api_key_hashes=TEST_API_KEY_HASHES,
+            case_manifest_path=bad_manifest,
+        )
+    )
+    with TestClient(app_bad, headers=TEST_SCORER_HEADERS) as client_bad:
         rd_bad = client_bad.get("/api/v1/reliability/readiness").json()
         assert rd_bad["case_repository"] == "unavailable"
         assert rd_bad["scoring_ready"] is False

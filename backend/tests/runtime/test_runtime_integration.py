@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 
 from backend.app.core.config import Settings
 from backend.app.main import create_app
+from backend.tests.auth_helpers import TEST_API_KEY_HASHES, TEST_SCORER_HEADERS
 from backend.app.services.reliability_service import RuntimeArtifactState
 from backend.runtime.decision.decision_engine import TRUST_EXACT_LABEL
 from backend.runtime.decision.threshold_policy import (
@@ -121,7 +122,7 @@ def test_end_to_end_runtime_engine_fail_closed_and_synthetic_scoring_paths() -> 
 
 
 def test_fastapi_endpoint_serves_phase6_fail_closed_and_synthetic_bundle_path() -> None:
-    app = create_app(Settings(environment="test"))
+    app = create_app(Settings(environment="test", api_key_hashes=TEST_API_KEY_HASHES))
     api_payload = {
         "product": "GEFSv12_reforecast",
         "issue_time_utc": "2019-07-08T00:00:00Z",
@@ -131,7 +132,7 @@ def test_fastapi_endpoint_serves_phase6_fail_closed_and_synthetic_bundle_path() 
         "feature_available_utc": "2019-07-08T00:00:00Z",
         "member_precip_mm": {"c00": 12.0, "p01": 10.5, "p02": 14.0, "p03": 11.2, "p04": 13.1},
     }
-    with TestClient(app) as client:
+    with TestClient(app, headers=TEST_SCORER_HEADERS) as client:
         # Default fail-closed ABSTAIN carries Phase 6 fields alongside Phase 3 contract
         resp = client.post("/api/v1/reliability/score", json=api_payload)
         assert resp.status_code == 200

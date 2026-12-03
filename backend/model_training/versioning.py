@@ -131,7 +131,7 @@ class ImmutableModelRegistry:
             "approval_status": status,
             "is_synthetic_non_production": bundle_manifest.is_synthetic_non_production,
             "bundle_id": bundle_manifest.bundle_id,
-            "bundle_dir": str(bundle_dir),
+            "bundle_dir": bundle_dir.as_posix(),
             "bundle_sha256": bundle_manifest.package_sha256,
             "feature_schema_version": bundle_manifest.feature_schema_version,
             "target_version": bundle_manifest.target_version,
@@ -163,7 +163,7 @@ class ImmutableModelRegistry:
         if not matches:
             raise ContractValidationError(f"UNKNOWN_MODEL_VERSION: '{model_version_tag}' not found.")
         rec = matches[0]
-        bdir = Path(rec.bundle_dir)
+        bdir = Path(rec.bundle_dir.replace("\\", "/"))
         manifest_path = bdir / "bundle_manifest.json"
         if not manifest_path.exists():
             raise ContractValidationError(f"MISSING_BUNDLE_MANIFEST: {manifest_path}")

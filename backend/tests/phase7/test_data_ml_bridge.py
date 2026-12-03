@@ -14,6 +14,7 @@ from backend.app.core.config import Settings
 from backend.app.main import create_app
 from backend.app.schemas.reliability import AreaErrorV21ScoreRequest
 from backend.app.services.data_ml_service import _list_area_v2_subbasins, score_area_error_v21
+from backend.tests.auth_helpers import TEST_API_KEY_HASHES, TEST_SCORER_HEADERS
 from tests.api.conftest import assert_no_sensitive_or_path_leak
 
 
@@ -138,7 +139,10 @@ def _build_25_exact_area_estimator():
 
 
 def test_data_ml_status_reports_all_25_subbasins_and_verified_synthetic_bundle() -> None:
-    with TestClient(create_app(Settings(environment="test"))) as client:
+    with TestClient(
+        create_app(Settings(environment="test", api_key_hashes=TEST_API_KEY_HASHES)),
+        headers=TEST_SCORER_HEADERS,
+    ) as client:
         resp = client.get("/api/v1/metadata/data-ml-status")
         assert resp.status_code == 200
         body = resp.json()
@@ -166,7 +170,10 @@ def test_area_v21_endpoint_all_25_subbasins_abstain_when_pickle_absent_and_block
         for i, sb in enumerate(subbasins)
     }
 
-    with TestClient(create_app(Settings(environment="test"))) as client:
+    with TestClient(
+        create_app(Settings(environment="test", api_key_hashes=TEST_API_KEY_HASHES)),
+        headers=TEST_SCORER_HEADERS,
+    ) as client:
         resp = client.post(
             "/api/v1/ml/area-error-v21",
             json={"records_by_area": all_25_records},
@@ -220,7 +227,10 @@ def test_phase5_synthetic_preview_scores_all_5_basin_regions_while_production_ab
         ("Lower_Ganga", 25.5, 85.25),
         ("Eastern_Plateau_Coastal", 22.75, 86.25),
     ]
-    with TestClient(create_app(Settings(environment="test"))) as client:
+    with TestClient(
+        create_app(Settings(environment="test", api_key_hashes=TEST_API_KEY_HASHES)),
+        headers=TEST_SCORER_HEADERS,
+    ) as client:
         for _, lat, lon in region_coords:
             payload = {
                 "product": "GEFSv12_reforecast",

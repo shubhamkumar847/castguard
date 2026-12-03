@@ -65,6 +65,7 @@ def test_isolated_metadata_matches_authoritative_brain_documents() -> None:
 
     from backend.app.core.config import Settings
     from backend.app.main import create_app
+    from tests.api.conftest import TEST_API_KEY_HASHES, TEST_READER_HEADERS
 
     ext_brain = Path("Brain/00_MASTER_INDEX/backend_brain.md")
     repo_brain = Path(".brain/.ORG_research/attachments/backend_brain.md")
@@ -81,7 +82,10 @@ def test_isolated_metadata_matches_authoritative_brain_documents() -> None:
 
     assert "No elevated bust signal" in brain_doc
 
-    with TestClient(create_app(Settings(environment="test"))) as client:
+    with TestClient(
+        create_app(Settings(environment="test", api_key_hashes=TEST_API_KEY_HASHES)),
+        headers=TEST_READER_HEADERS,
+    ) as client:
         meta = client.get("/api/v1/metadata/contract").json()
         assert meta["approved_c3"]["reference_valid_cells"] == 4964
         assert meta["approved_trust_wording"] in brain_doc

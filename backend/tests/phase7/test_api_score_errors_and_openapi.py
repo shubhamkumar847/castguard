@@ -16,6 +16,7 @@ from backend.runtime.decision.threshold_policy import (
     load_threshold_policy_yaml,
 )
 from backend.runtime.inference.model_loader import TrustedModelLoader
+from backend.tests.auth_helpers import TEST_API_KEY_HASHES, TEST_SCORER_HEADERS
 from backend.tests.phase7.test_case_repository import _sample_sealed_case
 
 SYNTH_BUNDLE_DIR = Path("data/reports/phase5_synthetic_validation/bundle_v0_1_0_synth")
@@ -26,13 +27,13 @@ def test_score_endpoint_case_replay_error_statuses_and_correlation_id() -> None:
     out_of_scope_case = _sample_sealed_case(case_id="CASE-API-OOS", lead_day=12)
     repo = TrustedCaseRepository(cases=[case, out_of_scope_case])
 
-    app = create_app(Settings(environment="test"))
+    app = create_app(Settings(environment="test", api_key_hashes=TEST_API_KEY_HASHES))
     app.state.artifact_state = RuntimeArtifactState(
         case_repository=repo,
         phase6_policy=load_threshold_policy_yaml(),
     )
 
-    with TestClient(app, raise_server_exceptions=False) as client:
+    with TestClient(app, raise_server_exceptions=False, headers=TEST_SCORER_HEADERS) as client:
         # 1. Valid known case while C4/artifacts missing -> 200 ABSTAIN cleanly
         r_abstain = client.post(
             "/api/v1/reliability/score",

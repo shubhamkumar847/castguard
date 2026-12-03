@@ -95,3 +95,46 @@ def test_detects_schema_target_model_and_calibrator_incompatibilities() -> None:
     c_qc = check_runtime_compatibility(bundle.model_copy(update={"model_artifact": bad_feat_model}))
     assert c_qc.compatible is False
     assert "SCHEMA_MISMATCH" in c_qc.reason_codes
+
+
+def test_registry_bundle_dir_portable_separators(tmp_path: Path) -> None:
+    import hashlib
+    import json
+    from backend.model_training.versioning import ImmutableModelRegistry, VERSIONING_MODULE_VERSION
+
+    copy_dir = tmp_path / "bundle_portable"
+    shutil.copytree(SYNTH_BUNDLE_DIR, copy_dir)
+    integrity = load_and_verify_runtime_bundle(
+        copy_dir,
+        runtime_mode="synthetic_test",
+        allow_synthetic_in_test_mode=True,
+    )
+    assert integrity.bundle is not None
+
+    reg_path = tmp_path / "registry.json"
+    registry = ImmutableModelRegistry(reg_path)
+    rec = registry.register_bundle(
+        model_version_tag="v0.1.0-portable-test",
+        bundle_manifest=integrity.bundle.bundle_manifest,
+        bundle_dir=copy_dir,
+    )
+    assert "\\" not in rec.bundle_dir
+    assert rec.bundle_dir == copy_dir.as_posix()
+    loaded = registry.load_and_verify("v0.1.0-portable-test")
+    assert loaded.model_version_tag == "v0.1.0-portable-test"
+
+    # Also verify legacy records stored with Windows backslashes load cleanly
+    raw = json.loads(reg_path.read_text(encoding="utf-8"))
+    win_entry = dict(raw["versions"][0])
+    win_entry["model_version_tag"] = "v0.1.0-winsep-test"
+    win_entry["bundle_dir"] = str(copy_dir).replace("/", "\\")
+    payload_for_hash = {k: v for k, v in win_entry.items() if k != "record_sha256"}
+    win_entry["record_sha256"] = hashlib.sha256(
+        json.dumps(payload_for_hash, sort_keys=True).encode("utf-8")
+    ).hexdigest()
+    raw["versions"].append(win_entry)
+    raw["versioning_contract"] = VERSIONING_MODULE_VERSION
+    reg_path.write_text(json.dumps(raw, indent=2), encoding="utf-8")
+
+    loaded_win = registry.load_and_verify("v0.1.0-winsep-test")
+    assert loaded_win.model_version_tag == "v0.1.0-winsep-test"
