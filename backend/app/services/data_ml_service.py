@@ -47,6 +47,37 @@ def _sha256_file_short(path: Path) -> str | None:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _list_area_v2_subbasins() -> list[dict[str, Any]]:
+    """Return all 25 exact HydroBASINS sub-basins, enriched if local manifest exists."""
+    _ensure_scripts_on_path()
+    from build_area_dataset_v2 import AREA_LABELS, TEESTA_L7_HYBAS_ID
+
+    local_manifest = _read_json_rel("data/processed/area_manifest_v2_25subbasins.json")
+    manifest_by_id: dict[int, dict[str, Any]] = {}
+    if isinstance(local_manifest, dict):
+        for item in local_manifest.get("areas", []):
+            if isinstance(item, dict) and "hybas_id" in item:
+                manifest_by_id[int(item["hybas_id"])] = item
+
+    rows: list[dict[str, Any]] = []
+    for hid, (region_group, area_label) in AREA_LABELS.items():
+        level = 7 if hid == TEESTA_L7_HYBAS_ID else 6
+        extra = manifest_by_id.get(hid, {})
+        rows.append(
+            {
+                "area_id": extra.get("area_id") or f"hybas_l{level}_{hid}",
+                "hybas_id": hid,
+                "hydrobasins_level": level,
+                "region_group": region_group,
+                "area_label": area_label,
+                "centroid_lat": extra.get("centroid_lat"),
+                "centroid_lon": extra.get("centroid_lon"),
+                "imd_valid_cells": extra.get("imd_valid_cells"),
+            }
+        )
+    return rows
+
+
 def build_data_ml_status() -> dict[str, Any]:
     """Return live Data & ML pipeline status using repo-relative paths only."""
     from backend.runtime.inference.model_loader import TrustedModelLoader
@@ -66,6 +97,7 @@ def build_data_ml_status() -> dict[str, Any]:
 
     v21_model_path = REPO_ROOT / AREA_V21_MODEL_REL
     v21_present = v21_model_path.is_file()
+    area_v2_subbasins = _list_area_v2_subbasins()
 
     cov_info = (coverage or {}).get("coverage", {})
     splits_info = (coverage or {}).get("splits_chronological", {})
@@ -103,6 +135,8 @@ def build_data_ml_status() -> dict[str, Any]:
                     "scripts/infer_exploratory_area_v2.py",
                 )
             ),
+            "area_v2_subbasin_count": len(area_v2_subbasins),
+            "area_v2_subbasins": area_v2_subbasins,
         },
         "exploratory_ml_v1": {
             "report_path": "data/EXPLORATORY_MODEL_V1_REPORT.json",
@@ -160,6 +194,23 @@ def score_area_error_v21(
     model_path = REPO_ROOT / AREA_V21_MODEL_REL
     if active_estimator is None:
         if not model_path.is_file():
+            subbasins = _list_area_v2_subbasins()
+            abstain_preds = {
+                sb["area_id"]: {
+                    "area_id": sb["area_id"],
+                    "hybas_id": sb["hybas_id"],
+                    "region_group": sb["region_group"],
+                    "area_label": sb["area_label"],
+                    "status": "ABSTAIN",
+                    "reason_codes": ["LOCAL_MODEL_ARTIFACT_NOT_PRESENT"],
+                    "estimated_abs_error_mm": None,
+                    "conformal_80_interval_mm": None,
+                    "conformal_90_interval_mm": None,
+                    "p_bust": None,
+                }
+                for sb in subbasins
+                if sb["area_id"] in req.records_by_area
+            }
             return {
                 "metadata": {
                     "model_version": "exploratory_lgbm_area_abs_error_v2_1",
@@ -179,7 +230,7 @@ def score_area_error_v21(
                 },
                 "snapshot_status": "ABSTAIN",
                 "snapshot_reason_codes": ["LOCAL_MODEL_ARTIFACT_NOT_PRESENT"],
-                "predictions": {},
+                "predictions": abstain_preds,
                 "p_bust": None,
             }
         active_estimator = AreaErrorEstimatorV21.from_artifact(model_path)
